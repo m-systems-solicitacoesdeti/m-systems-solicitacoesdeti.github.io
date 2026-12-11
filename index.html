@@ -62,10 +62,24 @@
   .sessao-box p strong{color:#fff}
   .sessao-box .btn-sair{width:100%;justify-content:center;background:rgba(255,255,255,.10);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
   .sessao-box .btn-sair:hover{background:rgba(255,255,255,.19)}
-  .side-foot{margin-top:auto;padding-top:18px}
-  .side-foot{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:15px 16px;font-size:12.5px;color:#B9CFE0;line-height:1.6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .side-foot strong{color:#fff;letter-spacing:.3px}
+  .side-foot{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:16px;font-size:12.5px;color:#B9CFE0;line-height:1.5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .sessao-box + .side-foot{margin-top:14px}
+  .flow-title{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#DCE8F2}
+  .flow-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(95,168,211,.55),rgba(255,255,255,0))}
+  .flow-steps{list-style:none;margin:0;padding:0}
+  .flow-step{position:relative;display:flex;gap:11px;padding-bottom:13px}
+  .flow-step:last-child{padding-bottom:0}
+  .flow-step:not(:last-child)::before{content:"";position:absolute;left:11px;top:27px;bottom:1px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(95,168,211,.65),rgba(95,168,211,.18))}
+  .flow-num{position:relative;z-index:1;flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--blue),var(--navy2));color:#fff;font-size:11.5px;font-weight:800;line-height:1;
+    box-shadow:0 6px 14px -6px rgba(46,127,194,.95),inset 0 0 0 1px rgba(255,255,255,.28)}
+  .flow-step-final .flow-num{background:linear-gradient(150deg,#F5B731,#D98E04);box-shadow:0 6px 14px -6px rgba(217,142,4,.95),inset 0 0 0 1px rgba(255,255,255,.35)}
+  .flow-text{min-width:0;padding-top:2px}
+  .flow-name{display:block;font-size:13px;font-weight:700;color:#fff;line-height:1.3}
+  .flow-who{display:block;font-size:11.5px;color:#9FB8CC;line-height:1.35}
+  .flow-note{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:10px 11px;border-radius:12px;
+    background:rgba(245,183,49,.14);border:1px solid rgba(245,183,49,.38);color:#FFE3A8;font-size:12px;font-weight:600;line-height:1.45}
+  .flow-note svg{flex:none;margin-top:1px;color:#F5B731}
 
   /* ---------- topbar / conteúdo ---------- */
   .content{margin-left:272px;min-height:100vh;display:flex;flex-direction:column}
@@ -483,7 +497,16 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
       Sair</button>
   </div>
-  <div class="side-foot"><strong>Fluxo da ficha</strong><br>Líder → Análise da T.I. (David) → Análise da Gestão (Paulo Júnior) → Direção.<br>A compra depende da aprovação da direção.</div>
+  <div class="side-foot">
+    <p class="flow-title">Fluxo da ficha</p>
+    <ol class="flow-steps" aria-label="Etapas da solicitação">
+      <li class="flow-step"><span class="flow-num" aria-hidden="true">1</span><span class="flow-text"><span class="flow-name">Solicitação</span><span class="flow-who">Líder</span></span></li>
+      <li class="flow-step"><span class="flow-num" aria-hidden="true">2</span><span class="flow-text"><span class="flow-name">Análise da T.I.</span><span class="flow-who">David</span></span></li>
+      <li class="flow-step"><span class="flow-num" aria-hidden="true">3</span><span class="flow-text"><span class="flow-name">Análise da Gestão</span><span class="flow-who">Paulo Júnior</span></span></li>
+      <li class="flow-step flow-step-final"><span class="flow-num" aria-hidden="true">4</span><span class="flow-text"><span class="flow-name">Direção</span><span class="flow-who">Decisão final</span></span></li>
+    </ol>
+    <p class="flow-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>A compra depende da aprovação da direção.</span></p>
+  </div>
 </aside>
 
 <div class="content">
