@@ -169,6 +169,15 @@
   .login-box .btn{width:100%;margin-top:16px}
   .login-erro{display:none;background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:12px;text-align:center}
   .lock-row{display:flex;justify-content:flex-end;margin-bottom:8px}
+  .modo-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;margin-top:8px}
+  .modo-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .modo-central{background:#E0F2E6;color:#14532D}
+  .modo-local{background:#FFF1CC;color:#7A5A00}
+  .campo-codigo{background:var(--label-bg) !important;font-weight:700;color:var(--navy)}
+  .hint{font-size:12px;color:var(--muted);margin:5px 0 0}
+  #import-links{min-height:110px}
+  .import-resultado{margin-top:12px;font-size:14px;font-weight:600;color:var(--navy-deep)}
+  .import-resultado:empty{display:none}
   .stage-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
   .stage-num{width:42px;height:42px;border-radius:13px;background:var(--label-bg);color:var(--navy);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
   .stage-card.now .stage-num{background:#FFF1CC;color:#7A5A00}
@@ -283,6 +292,7 @@
       <div>
         <h2 id="page-title">Nova solicitação</h2>
         <p id="page-subtitle">Preencha a ficha e envie o link para a T.I.</p>
+        <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link pelo WhatsApp</span>
       </div>
       <button class="btn" type="button" onclick="showView('nova')">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -299,7 +309,7 @@
       <p class="muted">Preencha os campos abaixo. Os campos com <span style="color:#C62F2F">*</span> são obrigatórios.</p>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#2F5D7A"/></svg>
-        <div><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. pelo WhatsApp para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
+        <div id="nota-modo"><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. pelo WhatsApp para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
       </div>
       <div id="form-erros" class="error" role="alert"></div>
 
@@ -308,7 +318,7 @@
           <div class="form-section-head"><span class="fs-num">1</span><h3>Quem solicita</h3></div>
           <div class="row">
             <div><label for="f-data">Data <span class="req">*</span></label><input type="date" id="f-data" required></div>
-            <div><label for="f-numero">Nº / referência</label><input type="text" id="f-numero" inputmode="numeric"></div>
+            <div><label for="f-numero">Código da solicitação</label><input type="text" id="f-numero" class="campo-codigo" readonly placeholder="Gerado automaticamente ao enviar"><p class="hint">Gerado automaticamente e único — serve para identificar esta solicitação entre várias ao mesmo tempo.</p></div>
           </div>
           <label for="f-unidade">Unidade / setor <span class="req">*</span></label>
           <select id="f-unidade" required>
@@ -429,10 +439,20 @@
         </select>
         <div class="search-wrap">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="text" id="flt-busca" placeholder="Buscar por equipamento, líder ou nº…" oninput="renderPainel()">
+          <input type="text" id="flt-busca" placeholder="Buscar por equipamento, líder ou código…" oninput="renderPainel()">
         </div>
       </div>
       <div id="lista" style="margin-top:18px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Importar links de solicitações</h3>
+      <p class="muted">Cole aqui um ou vários links de solicitação de uma vez — pode colar a conversa do WhatsApp inteira, que o sistema encontra os links sozinho. Solicitações que já estão no painel não são duplicadas.</p>
+      <label for="import-links">Links das solicitações</label>
+      <textarea id="import-links" placeholder="Cole os links aqui, um por linha ou no meio do texto da conversa…"></textarea>
+      <button class="btn" type="button" onclick="importarLinks()">Importar links</button>
+      <button class="btn ghost" type="button" onclick="document.getElementById('import-links').value='';document.getElementById('import-links-resultado').textContent=''">Limpar</button>
+      <p class="import-resultado" id="import-links-resultado" role="status"></p>
     </div>
 
     <div class="card">
@@ -488,6 +508,16 @@
 
 <script>
 "use strict";
+/* ============================================================
+   BANCO CENTRAL (opcional)
+   Para ativar o banco central, preencha os dois valores abaixo
+   com os dados do projeto Supabase (URL do projeto e chave anon).
+   Com os dois preenchidos, as solicitações são salvas também no
+   banco central e o Painel busca todas de lá.
+   Vazios = modo local (funciona como hoje, por link/WhatsApp).
+   ============================================================ */
+var SUPABASE_URL = "";
+var SUPABASE_ANON_KEY = "";
 var LS_KEY = "fichaEquipamento.requests.v1";
 var LS_SEQ = "fichaEquipamento.seq.v1";
 var requests = [];
@@ -517,7 +547,44 @@ function num(v){
   return isNaN(n) ? 0 : n;
 }
 function uid(){
-  return "req-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+  if(window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return "req-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10) + "-" + Math.random().toString(36).slice(2,10);
+}
+function garantirId(req){
+  if(req && !req.id) req.id = uid();
+  return req;
+}
+/* Codigo unico da solicitacao: AAAAMMDD-XXXX (sem 0/O, 1/I/L) */
+function gerarCodigo(dataISO){
+  var base = (dataISO || hojeISO()).replace(/-/g, "");
+  if(!/^\d{8}$/.test(base)) base = hojeISO().replace(/-/g, "");
+  var alfabeto = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var codigo = "";
+  do {
+    var sufixo = "";
+    if(window.crypto && crypto.getRandomValues){
+      var bytes = new Uint8Array(4);
+      crypto.getRandomValues(bytes);
+      for(var i=0;i<4;i++) sufixo += alfabeto[bytes[i] % alfabeto.length];
+    } else {
+      for(var j=0;j<4;j++) sufixo += alfabeto[Math.floor(Math.random() * alfabeto.length)];
+    }
+    codigo = base + "-" + sufixo;
+  } while(requests.some(function(r){ return r.numero === codigo; }));
+  return codigo;
+}
+function chaveDedupe(req){
+  if(req && req.id) return "id:" + req.id;
+  return "cod:" + String((req && req.numero) || "").trim().toLowerCase() + "|" +
+    String((req && req.data) || "") + "|" + String((req && req.lider) || "").trim().toLowerCase();
+}
+function encontrarExistente(req){
+  var chave = chaveDedupe(req);
+  for(var i=0;i<requests.length;i++){
+    if(chaveDedupe(requests[i]) === chave) return requests[i];
+    if(req && req.id && requests[i].id === req.id) return requests[i];
+  }
+  return null;
 }
 function load(){
   try{ requests = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){ requests = []; }
@@ -536,11 +603,91 @@ function getReq(id){
   for(var i=0;i<requests.length;i++){ if(requests[i].id === id) return requests[i]; }
   return null;
 }
-function upsertReq(req){
+function upsertReq(req, opcoes){
+  opcoes = opcoes || {};
+  garantirId(req);
+  if(!opcoes.semTocar) req.updatedAt = new Date().toISOString();
   for(var i=0;i<requests.length;i++){
-    if(requests[i].id === req.id){ requests[i] = req; save(); return; }
+    if(requests[i].id === req.id){ requests[i] = req; save(); if(!opcoes.semCentral) sincronizarCentral(req); return; }
   }
   requests.push(req); save();
+  if(!opcoes.semCentral) sincronizarCentral(req);
+}
+
+/* ---- banco central (Supabase) com fallback local ---- */
+function centralAtivo(){
+  return !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+}
+function cabecalhosCentral(extra){
+  var h = {
+    "apikey": SUPABASE_ANON_KEY,
+    "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+    "Content-Type": "application/json"
+  };
+  if(extra) for(var k in extra) h[k] = extra[k];
+  return h;
+}
+function sincronizarCentral(req){
+  if(!centralAtivo() || !req) return;
+  try {
+    fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/solicitacoes", {
+      method: "POST",
+      headers: cabecalhosCentral({"Prefer": "resolution=merge-duplicates"}),
+      body: JSON.stringify({
+        id: req.id, numero: req.numero, status: req.status,
+        dados: req, updated_at: req.updatedAt || new Date().toISOString()
+      })
+    }).then(function(resp){
+      if(!resp.ok) toast("Salvo neste aparelho, mas não foi possível enviar ao banco central.", "erro");
+    }).catch(function(){
+      toast("Salvo neste aparelho, mas não foi possível enviar ao banco central.", "erro");
+    });
+  } catch(e){
+    toast("Salvo neste aparelho, mas não foi possível enviar ao banco central.", "erro");
+  }
+}
+var buscandoCentral = false;
+function buscarCentral(){
+  if(!centralAtivo() || buscandoCentral) return;
+  buscandoCentral = true;
+  fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/solicitacoes?select=dados&order=updated_at.desc", {
+    headers: cabecalhosCentral()
+  }).then(function(resp){
+    if(!resp.ok) throw new Error("banco central indisponível");
+    return resp.json();
+  }).then(function(linhas){
+    var mudou = false;
+    (linhas || []).forEach(function(linha){
+      var remota = linha && linha.dados;
+      if(!remota || !remota.numero) return;
+      garantirId(remota);
+      var local = encontrarExistente(remota);
+      if(!local){ requests.push(remota); mudou = true; return; }
+      var tRemota = remota.updatedAt || "", tLocal = local.updatedAt || "";
+      if(!tRemota || !tLocal || tRemota > tLocal){
+        var idx = requests.indexOf(local);
+        if(idx >= 0 && JSON.stringify(local) !== JSON.stringify(remota)){ requests[idx] = remota; mudou = true; }
+      }
+    });
+    if(mudou){ save(); renderPainel(); atualizarKpis(false); }
+  }).catch(function(){ /* fallback silencioso: continua no modo local */ })
+  .then(function(){ buscandoCentral = false; });
+}
+function atualizarBadgeModo(){
+  var badge = $("modo-badge");
+  if(badge){
+    if(centralAtivo()){
+      badge.textContent = "Banco central ativo";
+      badge.className = "modo-badge modo-central";
+    } else {
+      badge.textContent = "Modo local — envie o link pelo WhatsApp";
+      badge.className = "modo-badge modo-local";
+    }
+  }
+  var nota = $("nota-modo");
+  if(nota && centralAtivo()){
+    nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central e aparece automaticamente no painel da T.I. Você também pode copiar o link e enviar para a T.I. pelo WhatsApp.";
+  }
 }
 function logHist(req, etapa, responsavel, acao){
   req.historico = req.historico || [];
@@ -587,7 +734,7 @@ function copiarTexto(texto, msg){
 }
 function compartilharWhatsApp(id){
   var req = getReq(id); if(!req) return;
-  var texto = "Solicitação de equipamento nº " + req.numero + " — " + req.equipamento +
+  var texto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento +
     " (" + req.unidade + ") — Status: " + req.status + ". Link: " + shareLink(req);
   window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
 }
@@ -670,7 +817,8 @@ function showView(nome){
     $("page-title").textContent = titulos[nome][0];
     $("page-subtitle").textContent = titulos[nome][1];
   }
-  if(nome === "painel"){ renderPainel(); atualizarKpis(true); }
+  atualizarBadgeModo();
+  if(nome === "painel"){ renderPainel(); atualizarKpis(true); buscarCentral(); }
   window.scrollTo(0,0);
 }
 
@@ -682,9 +830,7 @@ function radioVal(name){
 }
 function initFormNova(){
   $("f-data").value = hojeISO();
-  var seq = 1;
-  try{ seq = parseInt(localStorage.getItem(LS_SEQ) || "1", 10) || 1; }catch(e){}
-  $("f-numero").value = String(seq).padStart(4, "0");
+  $("f-numero").value = "";
 }
 function limparFormNova(){
   $("form-nova").reset();
@@ -697,7 +843,7 @@ function salvarNova(event){
   event.preventDefault();
   var erros = [];
   var data = $("f-data").value;
-  var numero = $("f-numero").value.trim();
+  var numero = $("f-numero").value.trim(); /* vazio = gerar codigo unico ao salvar */
   var unidade = $("f-unidade").value;
   var lider = $("f-lider").value.trim();
   var usuario = $("f-usuario").value.trim();
@@ -731,7 +877,7 @@ function salvarNova(event){
 
   var req = {
     id: uid(),
-    numero: numero || nextNumero(),
+    numero: numero || gerarCodigo(data),
     data: data, unidade: unidade, lider: lider, usuario: usuario,
     equipamento: equip === "Outro" ? "Outro: " + equipOutro : equip,
     quantidade: qtd, motivo: motivo, descricao: descricao, substituicao: subst,
@@ -744,11 +890,12 @@ function salvarNova(event){
   logHist(req, "Solicitação", lider, "Solicitação criada e enviada para a T.I.");
   upsertReq(req);
   currentId = req.id;
-  $("conf-numero").textContent = "nº " + req.numero;
+  $("f-numero").value = req.numero;
+  $("conf-numero").textContent = req.numero;
   $("conf-link").value = shareLink(req);
   $("confirmacao").classList.remove("hidden");
   $("confirmacao").scrollIntoView({behavior:"smooth"});
-  toast("Solicitação nº " + req.numero + " criada. Envie o link para a T.I.");
+  toast("Solicitação " + req.numero + " criada. Envie o link para a T.I.");
   return false;
 }
 
@@ -789,8 +936,8 @@ function renderPainel(){
     return;
   }
   $("lista").innerHTML = lista.map(function(r){
-    return '<article class="req-card ' + statusClasse(r.status) + '" onclick="abrirDetalhe(\'' + esc(r.id) + '\')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')abrirDetalhe(\'" + esc(r.id) + "\')" aria-label="Abrir solicitação nº ' + esc(r.numero) + '">' +
-      '<div class="req-main"><div class="top"><span class="num">Solicitação nº ' + esc(r.numero) + '</span>' + statusBadge(r.status) + '</div>' +
+    return '<article class="req-card ' + statusClasse(r.status) + '" onclick="abrirDetalhe(\'' + esc(r.id) + '\')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')abrirDetalhe(\'" + esc(r.id) + "\')" aria-label="Abrir solicitação ' + esc(r.numero) + '">' +
+      '<div class="req-main"><div class="top"><span class="num">Solicitação ' + esc(r.numero) + '</span>' + statusBadge(r.status) + '</div>' +
       '<div class="req-equip">' + esc(r.equipamento) + '</div>' +
       '<div class="meta"><span>' + esc(r.unidade) + '</span><span>' + esc(r.lider) + '</span><span>' + fmtData(r.data) + '</span>' +
       (r.prioridade === "Urgente" ? '<span class="urg">URGENTE</span>' : "") + '</div></div>' +
@@ -814,13 +961,64 @@ function importarJSON(event){
       var data = JSON.parse(reader.result);
       if(!Array.isArray(data)) throw new Error("formato inválido");
       var novos = 0;
-      data.forEach(function(r){ if(r && r.id && r.numero){ upsertReq(r); novos++; } });
+      data.forEach(function(r){ if(r && r.numero){ garantirId(r); upsertReq(r, {semTocar:true, semCentral:true}); novos++; } });
       toast(novos + " solicitação(ões) importada(s).");
       renderPainel();
     }catch(e){ toast("Não foi possível importar: arquivo JSON inválido.", "erro"); }
   };
   reader.readAsText(file);
   event.target.value = "";
+}
+
+/* ---- importar vários links de uma vez ---- */
+function extrairSolicitacoesDoTexto(texto){
+  var resultado = {validas: [], invalidas: 0};
+  if(!texto) return resultado;
+  var marcadores = (texto.match(/#s=/g) || []).length;
+  var capturas = [];
+  var re = /#s=([A-Za-z0-9\-_]+)/g, m;
+  while((m = re.exec(texto)) !== null) capturas.push(m[1]);
+  resultado.invalidas += Math.max(0, marcadores - capturas.length);
+  capturas.forEach(function(fragmento){
+    try {
+      var req = decodeReq(fragmento);
+      if(!req || typeof req !== "object" || !req.numero) throw new Error("sem código");
+      resultado.validas.push(req);
+    } catch(e){ resultado.invalidas++; }
+  });
+  return resultado;
+}
+function importarLinks(){
+  var campo = $("import-links");
+  var texto = campo ? campo.value : "";
+  var extraido = extrairSolicitacoesDoTexto(texto);
+  var importadas = 0, jaExistiam = 0;
+  extraido.validas.forEach(function(req){
+    var existente = encontrarExistente(req);
+    if(existente){
+      if(JSON.stringify(existente) === JSON.stringify(req)){ jaExistiam++; return; }
+      var tNova = req.updatedAt || "", tVelha = existente.updatedAt || "";
+      if(tNova && tVelha && tNova <= tVelha){ jaExistiam++; return; }
+      garantirId(req);
+      if(!req.id) req.id = existente.id;
+      var idx = requests.indexOf(existente);
+      if(idx >= 0) requests[idx] = req;
+      importadas++;
+      return;
+    }
+    garantirId(req);
+    requests.push(req);
+    importadas++;
+  });
+  if(importadas) save();
+  var msg = importadas + (importadas === 1 ? " solicitação importada" : " solicitações importadas") +
+    ", " + jaExistiam + (jaExistiam === 1 ? " já existia" : " já existiam") +
+    ", " + extraido.invalidas + (extraido.invalidas === 1 ? " inválida" : " inválidas") + ".";
+  var caixa = $("import-links-resultado");
+  if(caixa) caixa.textContent = msg;
+  toast(msg, extraido.invalidas && !importadas && !jaExistiam ? "erro" : undefined);
+  renderPainel();
+  atualizarKpis(false);
 }
 
 /* ---- detalhe ---- */
@@ -906,7 +1104,7 @@ function renderDetalhe(){
     }).join("") + '</div>';
 
   var h = '<div class="card detail-head"><div class="detail-title"><div>' +
-    '<h2>Solicitação nº ' + esc(req.numero) + '</h2>' +
+    '<h2>Solicitação ' + esc(req.numero) + '</h2>' +
     '<p class="muted">' + esc(req.equipamento) + ' · ' + esc(req.unidade) + ' · ' + esc(req.lider) + ' · ' + fmtData(req.data) +
     (req.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</p></div>' +
     statusBadge(req.status) + '</div>' + stepper +
@@ -928,7 +1126,7 @@ function renderDetalhe(){
     corpo1 = etapa1Form(req);
   } else {
     corpo1 = kvTable([
-      ["Data", fmtData(req.data)], ["Nº / referência", req.numero], ["Unidade / setor", req.unidade],
+      ["Data", fmtData(req.data)], ["Código da solicitação", req.numero], ["Unidade / setor", req.unidade],
       ["Líder solicitante", req.lider], ["Usuário / local", req.usuario || "—"],
       ["Equipamento", req.equipamento], ["Quantidade", String(req.quantidade)],
       ["Motivo", req.motivo], ["O que precisa e por quê?", req.descricao],
@@ -1009,7 +1207,7 @@ function etapa1Form(req){
   var unidades = ["Bodega do Sertão","Janga Praia","Micale","Janga Parque","Maceió","Jangas","Casa de Produção","Administrativo"];
   var opts = unidades.map(function(u){ return '<option' + (u === req.unidade ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join("");
   return '<div class="row"><div><label>Data</label><input type="date" id="e1-data" value="' + esc(req.data) + '"></div>' +
-    '<div><label>Nº / referência</label><input type="text" id="e1-numero" value="' + esc(req.numero) + '"></div></div>' +
+    '<div><label>Código da solicitação</label><input type="text" id="e1-numero" class="campo-codigo" readonly value="' + esc(req.numero) + '"></div></div>' +
     '<label>Unidade / setor</label><select id="e1-unidade">' + opts + '</select>' +
     '<div class="row"><div><label>Líder solicitante</label><input type="text" id="e1-lider" value="' + esc(req.lider) + '"></div>' +
     '<div><label>Usuário / local</label><input type="text" id="e1-usuario" value="' + esc(req.usuario) + '"></div></div>' +
@@ -1217,9 +1415,9 @@ function imprimirFicha(){
   var total = a.investimentoTotal != null ? a.investimentoTotal : ((Number(a.qtdComprar)||0)*(Number(a.custoUnitario)||0) + (Number(a.frete)||0));
   function row(k, val){ return "<tr><th>" + esc(k) + "</th><td>" + esc(val == null || val === "" ? "—" : val) + "</td></tr>"; }
   var html = "<h1>SOLICITAÇÃO DE EQUIPAMENTO</h1><p>T.I. · Uma ficha por equipamento</p>" +
-    "<p><strong>Solicitação nº " + esc(req.numero) + "</strong> · Status: " + esc(req.status) + "</p>" +
+    "<p><strong>Código da solicitação: " + esc(req.numero) + "</strong> · Status: " + esc(req.status) + "</p>" +
     "<h2>1. Solicitação — líder</h2><table>" +
-    row("Data", fmtData(req.data)) + row("Nº / referência", req.numero) + row("Unidade / setor", req.unidade) +
+    row("Data", fmtData(req.data)) + row("Código da solicitação", req.numero) + row("Unidade / setor", req.unidade) +
     row("Líder solicitante", req.lider) + row("Usuário / local", req.usuario) +
     row("Equipamento", req.equipamento) + row("Quantidade", String(req.quantidade)) +
     row("Motivo", req.motivo) + row("O que precisa e por quê?", req.descricao) +
@@ -1254,6 +1452,7 @@ function imprimirFicha(){
 document.addEventListener("DOMContentLoaded", function(){
   load();
   initFormNova();
+  atualizarBadgeModo();
   var equipRadios = document.getElementsByName("equip");
   for(var i=0;i<equipRadios.length;i++){
     equipRadios[i].addEventListener("change", function(){
@@ -1270,8 +1469,14 @@ document.addEventListener("DOMContentLoaded", function(){
   if(window.location.hash && window.location.hash.indexOf("#s=") === 0){
     try{
       var req = decodeReq(window.location.hash.slice(3));
-      if(req && req.id && req.numero){
-        upsertReq(req);
+      if(req && req.numero){
+        garantirId(req);
+        var existenteLink = encontrarExistente(req);
+        if(existenteLink && existenteLink.updatedAt && req.updatedAt && existenteLink.updatedAt > req.updatedAt){
+          req = existenteLink;
+        } else {
+          upsertReq(req, {semTocar:true, semCentral:true});
+        }
         currentId = req.id;
         if(window.history && window.history.replaceState){
           window.history.replaceState(null, "", window.location.pathname + window.location.search);
