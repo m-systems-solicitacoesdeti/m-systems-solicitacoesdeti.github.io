@@ -60,7 +60,7 @@
 
   label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px;color:var(--navy)}
   label .req{color:var(--bad)}
-  input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:11px 13px;border:1.5px solid #C6D4DF;border-radius:11px;font-size:15px;font-family:inherit;background:#FBFDFE;color:var(--text);transition:border-color .15s,box-shadow .15s,background .15s}
+  input[type=text],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;padding:11px 13px;border:1.5px solid #C6D4DF;border-radius:11px;font-size:15px;font-family:inherit;background:#FBFDFE;color:var(--text);transition:border-color .15s,box-shadow .15s,background .15s}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);background:#fff;box-shadow:0 0 0 4px rgba(47,93,122,.15)}
   textarea{min-height:92px;resize:vertical}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -234,6 +234,22 @@
   .step-card h4{margin:0 0 6px;font-size:14.5px;color:var(--navy-deep)}
   .step-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
 
+  /* ---------- excluir solicitação (somente T.I.) ---------- */
+  .btn.danger{background:linear-gradient(180deg,#D64545,var(--bad));box-shadow:0 10px 20px -10px rgba(198,47,47,.6)}
+  .btn-excluir{display:inline-flex;align-items:center;gap:6px;flex:none;background:#fff;color:var(--bad);border:1.5px solid #F0C4C4;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+  .btn-excluir:hover,.btn-excluir:focus-visible{background:#FDECEC;border-color:var(--bad);outline:none;transform:translateY(-1px)}
+  .btn-excluir svg{flex:none}
+  .modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(15,42,68,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal{background:#fff;border-radius:18px;box-shadow:0 30px 60px -20px rgba(15,42,68,.55);max-width:440px;width:100%;padding:26px;animation:pop .25s ease both;max-height:92vh;overflow-y:auto}
+  .modal-ico{width:50px;height:50px;border-radius:15px;background:#FDECEC;color:var(--bad);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .modal h3{margin:0 0 8px;font-size:18px;color:var(--navy-deep)}
+  .modal .modal-aviso{margin:0 0 14px;font-size:14px;color:var(--text)}
+  .modal-resumo{background:#F6F9FB;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:6px}
+  .modal-resumo strong{color:var(--navy-deep)}
+  .modal-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .modal-acoes .btn{margin:0;flex:1;justify-content:center}
+  .modal .login-erro{margin-top:14px}
+
   /* ---------- toast ---------- */
   #toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,460px)}
   .toast{display:flex;align-items:center;gap:11px;background:var(--navy-deep);color:#fff;padding:14px 18px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:0 20px 40px -14px rgba(15,42,68,.55);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;width:100%}
@@ -283,7 +299,7 @@
   #print-area{display:none}
   @media print{
     body{background:#fff}
-    .sidebar,.topbar,.bottom-nav,main,#toast-wrap,.no-print{display:none !important}
+    .sidebar,.topbar,.bottom-nav,main,#toast-wrap,.modal-backdrop,.no-print{display:none !important}
     .content{margin:0}
     #print-area{display:block !important;color:#000;font-size:12px;padding:0}
     #print-area h1{font-size:18px;color:#16324F;margin:0}
@@ -589,6 +605,28 @@
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
     Como funciona</button>
 </nav>
+
+<div id="modal-excluir" class="modal-backdrop hidden" onclick="if(event.target===this)fecharModalExcluir()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-excluir-titulo" aria-describedby="modal-excluir-aviso">
+    <div class="modal-ico" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+    </div>
+    <h3 id="modal-excluir-titulo">Excluir solicitação</h3>
+    <p class="modal-aviso" id="modal-excluir-aviso">A exclusão é <strong>definitiva e não pode ser desfeita</strong>. Somente o usuário da <strong>Análise da T.I.</strong> pode excluir — confirme com usuário e senha.</p>
+    <div class="modal-resumo" id="modal-excluir-resumo"></div>
+    <form onsubmit="confirmarExclusao(event)">
+      <label for="excl-user">Usuário</label>
+      <input type="text" id="excl-user" autocomplete="username" required>
+      <label for="excl-pass">Senha</label>
+      <input type="password" id="excl-pass" autocomplete="current-password" required>
+      <div class="login-erro" id="excl-erro" role="alert">Usuário ou senha incorretos. Somente o usuário da T.I. pode excluir solicitações.</div>
+      <div class="modal-acoes">
+        <button class="btn ghost" type="button" onclick="fecharModalExcluir()">Cancelar</button>
+        <button class="btn danger" type="submit">Excluir definitivamente</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div id="toast-wrap" aria-live="polite"></div>
 <div id="print-area" aria-hidden="true"></div>
@@ -1053,6 +1091,9 @@ function renderPainel(){
       '<div class="req-equip">' + esc(r.equipamento) + '</div>' +
       '<div class="meta"><span>' + esc(r.unidade) + '</span><span>' + esc(r.lider) + '</span><span>' + fmtData(r.data) + '</span>' +
       (r.prioridade === "Urgente" ? '<span class="urg">URGENTE</span>' : "") + '</div></div>' +
+      '<button class="btn-excluir" type="button" aria-label="Excluir solicitação ' + esc(r.numero) + '" onclick="event.stopPropagation();pedirExclusao(\'' + esc(r.id) + '\')" onkeydown="event.stopPropagation()">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
+      'Excluir</button>' +
       '<span class="req-arrow" aria-hidden="true">›</span></article>';
   }).join("");
 }
@@ -1213,6 +1254,87 @@ async function tentarLogin(role, event, contexto){
   toast("Usuário ou senha incorretos. Tente novamente.", "erro");
 }
 
+/* ---- excluir solicitação: somente o usuário da T.I. ----
+   A senha é pedida na hora da exclusão, mesmo com a etapa já
+   desbloqueada na sessão, e só o acesso da T.I. autoriza. */
+var exclusaoId = null;
+var exclusaoDoDetalhe = false;
+function pedirExclusao(id){
+  var req = getReq(id);
+  if(!req){ toast("Solicitação não encontrada.", "erro"); return; }
+  exclusaoId = id;
+  exclusaoDoDetalhe = (currentId === id && !$("view-detalhe").classList.contains("hidden"));
+  $("modal-excluir-resumo").innerHTML =
+    "<strong>Solicitação " + esc(req.numero) + "</strong><br>" +
+    esc(req.equipamento) + " · " + esc(req.unidade);
+  $("excl-user").value = "";
+  $("excl-pass").value = "";
+  $("excl-erro").style.display = "none";
+  $("modal-excluir").classList.remove("hidden");
+  $("excl-user").focus();
+}
+function fecharModalExcluir(){
+  $("modal-excluir").classList.add("hidden");
+  $("excl-pass").value = "";
+  exclusaoId = null;
+  exclusaoDoDetalhe = false;
+}
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape" && !$("modal-excluir").classList.contains("hidden")) fecharModalExcluir();
+});
+function excluirCentral(req){
+  if(!centralAtivo()) return Promise.resolve(true);
+  return fetch(SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/solicitacoes?id=eq." + encodeURIComponent(req.id), {
+    method: "DELETE",
+    headers: cabecalhosCentral({"Prefer": "return=representation"})
+  }).then(function(resp){
+    if(!resp.ok) return false;
+    return resp.json().then(function(linhas){
+      /* sem política de exclusão no banco, nenhuma linha volta: não removeu */
+      return Array.isArray(linhas) && linhas.length > 0;
+    }).catch(function(){ return true; });
+  }).catch(function(){ return false; });
+}
+async function confirmarExclusao(event){
+  event.preventDefault();
+  var req = getReq(exclusaoId);
+  if(!req){ fecharModalExcluir(); toast("Solicitação não encontrada.", "erro"); return; }
+  var user = $("excl-user").value.trim().toLowerCase();
+  var pass = $("excl-pass").value;
+  var autorizado = false;
+  try {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user + ":" + pass));
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+    autorizado = (hex === ACESSOS.ti.hash);
+  } catch(e){ autorizado = false; }
+  if(!autorizado){
+    $("excl-erro").style.display = "block";
+    $("excl-pass").value = "";
+    $("excl-pass").focus();
+    toast("Somente o usuário da T.I. pode excluir solicitações.", "erro");
+    return;
+  }
+  var codigo = req.numero;
+  var doDetalhe = exclusaoDoDetalhe;
+  requests = requests.filter(function(r){ return r.id !== req.id; });
+  save();
+  fecharModalExcluir();
+  if(currentId === req.id) currentId = null;
+  if(window.location.hash && window.location.hash.indexOf("#s=") === 0 &&
+     window.history && window.history.replaceState){
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  if(doDetalhe){ showView("painel"); }
+  else { renderPainel(); atualizarKpis(false); }
+  atualizarInicio();
+  toast("Solicitação " + codigo + " excluída.");
+  excluirCentral(req).then(function(removeuCentral){
+    if(!removeuCentral){
+      toast("Excluída neste aparelho, mas a cópia no banco central não pôde ser removida e pode reaparecer ao sincronizar o painel.", "erro");
+    }
+  });
+}
+
 /* ---- tela inicial: escolha de acesso ---- */
 function atualizarInicio(){
   var img = $("home-logo");
@@ -1286,7 +1408,10 @@ function renderDetalhe(){
     '<button class="btn small" type="button" onclick="copiarTexto(document.getElementById(\'det-link\').value,\'Link copiado!\')">Copiar link</button></div>' +
     '<div class="share-actions"><button class="btn small" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>' +
     '<button class="btn small btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>' +
-    '<button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button></div>' +
+    '<button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button>' +
+    '<button class="btn small danger" type="button" onclick="pedirExclusao(currentId)" aria-label="Excluir solicitação ' + esc(req.numero) + '">' +
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
+    'Excluir solicitação</button></div>' +
     '<p class="muted share-hint">Depois de cada etapa, envie este link atualizado para a próxima pessoa — é ele que faz a solicitação andar.</p></div></div>';
 
   function stageCard(num, titulo, responsavel, corpo){
