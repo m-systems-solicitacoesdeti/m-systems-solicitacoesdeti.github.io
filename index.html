@@ -1159,9 +1159,9 @@ function kvTable(rows){
 
 /* Acesso restrito por etapa (trava de tela; site estatico, sem servidor) */
 var ACESSOS = {
-  ti:      { nome: "Análise da T.I.", status: "Aguardando T.I.", titulo: "Análise da T.I. — David", hash: "b1054cfc4346edb6dda5dfaa305ab81abd781906c18f8d5e64151e017d84fa5e" },
+  ti:      { nome: "Análise da T.I.", status: "Aguardando T.I.", titulo: "Análise da T.I. — David", hash: "eb2c82f01184a6fab6b92928c3f5e8a667fb460eb96fc352a63e3ac397511aed" },
   paulo:   { nome: "Análise da Gestão", status: "Aguardando Paulo", titulo: "Análise da Gestão — Paulo Júnior", hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" },
-  direcao: { nome: "Direção", status: "Aguardando direção", titulo: "Direção", hash: "cd95547dd5dcb33f0fd1255f2411ac5b97b6b672fe7a0bcf62266e4eddb76c76" }
+  direcao: { nome: "Direção", status: "Aguardando direção", titulo: "Direção", hash: "cd8ee4aec85135a3f6408c44ad101f418bf784b3dab4908bea5d21dfa09a7f6c" }
 };
 function desbloqueado(role){
   try { return sessionStorage.getItem("fichaEquipamento.unlock." + role) === "1"; } catch(e){ return false; }
