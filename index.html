@@ -83,6 +83,33 @@
   .btn.small{padding:9px 15px;font-size:13.5px;margin-top:10px;border-radius:10px}
   .topbar .btn{margin:0;flex:none}
 
+
+  /* ---------- tela inicial de escolha de acesso ---------- */
+  .home-hero{background:linear-gradient(135deg,var(--navy-deep),var(--navy) 60%,#1B4066);color:#fff;border-radius:20px;padding:34px 30px 28px;text-align:center;box-shadow:var(--shadow-hover);margin-bottom:18px}
+  .home-logo{background:#fff;border-radius:16px;padding:12px 18px;display:inline-flex;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}
+  .home-logo img{max-height:64px;max-width:220px;display:block}
+  .home-hero h2{margin:18px 0 4px;font-size:27px;letter-spacing:-.3px;color:#fff}
+  .home-hero p{margin:0 auto;color:#B9CFE0;font-size:15px;max-width:520px}
+  .home-hero .modo-badge{margin-top:16px}
+  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .access-card{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;font-family:inherit;width:100%}
+  .access-card:hover,.access-card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--navy2);outline:none}
+  .access-ico{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .access-sol{background:#E0F2E6;color:var(--ok)}
+  .access-ti{background:#E3EDF6;color:var(--navy2)}
+  .access-gestao{background:#FFF1CC;color:#8A6400}
+  .access-dir{background:#E9E4F8;color:#4A3A8C}
+  .access-card h3{margin:0 0 5px;font-size:18px;color:var(--navy-deep)}
+  .access-card p{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .access-hint{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--label-bg);color:var(--navy)}
+  .access-hint.livre{background:#E0F2E6;color:#14532D}
+  .access-badge{position:absolute;top:18px;right:18px;background:var(--bad);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;box-shadow:0 8px 16px -6px rgba(198,47,47,.6)}
+  .access-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#EAF2FA;border:1px solid #CBE0F2;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:14px;color:#274A66}
+  .access-bar .btn{margin-top:0}
+  .access-login-wrap{max-width:460px;margin:0 auto}
+  .access-login-wrap .card{text-align:center}
+  .access-login-wrap .login-box{margin-top:16px;text-align:left}
+
   /* ---------- confirmação ---------- */
   .okbox{margin-top:22px;border-radius:16px;padding:26px;background:linear-gradient(135deg,#EAF7EF,#F2FAF5);border:1px solid #B5DFC6;text-align:left;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
   .okbox .ok-ico{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 22px -10px rgba(30,122,76,.7);margin-bottom:12px}
@@ -239,6 +266,10 @@
     .kpi{padding:15px}
     .kpi-num{font-size:25px}
     .steps-grid{grid-template-columns:1fr}
+    .access-grid{grid-template-columns:1fr}
+    .home-hero{padding:26px 20px 22px}
+    .home-hero h2{font-size:23px}
+    .bottom-nav button{font-size:10.5px}
     .step-label{font-size:10.5px}
     .linkbox{flex-direction:column}
     .linkbox .btn{justify-content:center}
@@ -273,7 +304,10 @@
     <p>T.I. · Uma ficha por equipamento</p>
   </div>
   <nav class="side-nav" aria-label="Navegação principal">
-    <button id="tab-nova" data-nav="nova" class="active" type="button" onclick="showView('nova')">
+    <button id="tab-inicio" data-nav="inicio" class="active" type="button" onclick="showView('inicio')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      Início</button>
+    <button id="tab-nova" data-nav="nova" type="button" onclick="showView('nova')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
       Nova solicitação</button>
     <button id="tab-painel" data-nav="painel" type="button" onclick="showView('painel')">
@@ -283,15 +317,15 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
       Como funciona</button>
   </nav>
-  <div class="side-foot"><strong>Fluxo da ficha</strong><br>Líder → T.I. (David) → Paulo Júnior → Direção.<br>A compra depende da aprovação da direção.</div>
+  <div class="side-foot"><strong>Fluxo da ficha</strong><br>Líder → Análise da T.I. (David) → Análise da Gestão (Paulo Júnior) → Direção.<br>A compra depende da aprovação da direção.</div>
 </aside>
 
 <div class="content">
   <header class="topbar">
     <div class="topbar-inner">
       <div>
-        <h2 id="page-title">Nova solicitação</h2>
-        <p id="page-subtitle">Preencha a ficha e envie o link para a T.I.</p>
+        <h2 id="page-title">Início</h2>
+        <p id="page-subtitle">Escolha como você quer entrar.</p>
         <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
       </div>
       <button class="btn" type="button" onclick="showView('nova')">
@@ -302,8 +336,52 @@
 
   <main id="app">
 
+  <!-- ============ INÍCIO: ESCOLHA DE ACESSO ============ -->
+  <section id="view-inicio">
+    <div class="home-hero">
+      <span class="home-logo"><img id="home-logo" alt="Solicitação de Equipamento"></span>
+      <h2>Solicitação de Equipamento</h2>
+      <p>Escolha o seu acesso para continuar. Líderes fazem a solicitação sem login; cada etapa de análise entra com o seu usuário e senha.</p>
+      <span id="modo-badge-home" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
+    </div>
+    <div class="access-grid">
+      <button class="access-card" type="button" onclick="showView('nova')">
+        <span class="access-ico access-sol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M12 9v6M9 12h6"/></svg></span>
+        <h3>Solicitações</h3>
+        <p>Para os líderes: abrir uma nova solicitação de equipamento para a sua unidade.</p>
+        <span class="access-hint livre">Sem login</span>
+      </button>
+      <button class="access-card" type="button" onclick="acessarEtapa('ti')">
+        <span class="access-badge hidden" id="badge-ti"></span>
+        <span class="access-ico access-ti"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="m10 8-2 2 2 2M14 8l2 2-2 2"/></svg></span>
+        <h3>Análise da T.I.</h3>
+        <p>Análise técnica, consulta ao estoque, alternativa e custos da solicitação.</p>
+        <span class="access-hint">Requer login</span>
+      </button>
+      <button class="access-card" type="button" onclick="acessarEtapa('paulo')">
+        <span class="access-badge hidden" id="badge-paulo"></span>
+        <span class="access-ico access-gestao"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="m9.5 14 2 2 3.5-4"/></svg></span>
+        <h3>Análise da Gestão</h3>
+        <p>Validação da gestão: encaminhar à direção, devolver para ajuste ou atender por estoque.</p>
+        <span class="access-hint">Requer login</span>
+      </button>
+      <button class="access-card" type="button" onclick="acessarEtapa('direcao')">
+        <span class="access-badge hidden" id="badge-direcao"></span>
+        <span class="access-ico access-dir"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+        <h3>Direção</h3>
+        <p>Decisão final da solicitação. A compra depende desta aprovação.</p>
+        <span class="access-hint">Requer login</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN DO ACESSO ============ -->
+  <section id="view-acesso" class="hidden">
+    <div class="access-login-wrap"><div id="acesso-card"></div></div>
+  </section>
+
   <!-- ============ NOVA SOLICITAÇÃO ============ -->
-  <section id="view-nova">
+  <section id="view-nova" class="hidden">
     <div class="card">
       <h2>1. Solicitação — preenchimento do líder</h2>
       <p class="muted">Preencha os campos abaixo. Os campos com <span style="color:#C62F2F">*</span> são obrigatórios.</p>
@@ -388,7 +466,7 @@
         <div class="ok-ico">✓</div>
         <h3>Solicitação enviada com sucesso!</h3>
         <p class="muted" style="margin:0">Solicitação <span class="conf-num" id="conf-numero"></span></p>
-        <p>Status: <strong>Aguardando T.I.</strong> — agora envie o link abaixo para a T.I. (David) por e-mail, para a solicitação avançar para a análise.</p>
+        <p>Status: <strong>Aguardando Análise da T.I.</strong> — agora envie o link abaixo para a T.I. (David) por e-mail, para a solicitação avançar para a análise.</p>
         <div class="linkbox">
           <input type="text" id="conf-link" readonly aria-label="Link da solicitação">
           <button class="btn small" type="button" onclick="copiarTexto(document.getElementById('conf-link').value,'Link copiado!')">Copiar link</button>
@@ -396,17 +474,22 @@
         <button class="btn" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>
         <button class="btn btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>
         <button class="btn ghost" type="button" onclick="abrirDetalhe(currentId)">Ver solicitação</button>
+        <button class="btn ghost" type="button" onclick="showView('inicio')">Voltar ao início</button>
       </div>
     </div>
   </section>
 
   <!-- ============ PAINEL ============ -->
   <section id="view-painel" class="hidden">
+    <div id="painel-acesso" class="access-bar hidden">
+      <div id="painel-acesso-texto"></div>
+      <div><button class="btn small ghost" type="button" onclick="limparFiltroAcesso()">Ver todas</button> <button class="btn small ghost" type="button" onclick="bloquearAcesso()">Bloquear etapa</button></div>
+    </div>
     <div class="kpi-row">
       <div class="kpi"><div class="kpi-chip chip-total"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="kpi-num" id="kpi-total">0</div><div class="kpi-label">Total de solicitações</div></div>
-      <div class="kpi"><div class="kpi-chip chip-ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="kpi-num" id="kpi-ti">0</div><div class="kpi-label">Aguardando T.I.</div></div>
-      <div class="kpi"><div class="kpi-chip chip-paulo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="m15.5 11.5 2 2 3.5-4"/></svg></div><div class="kpi-num" id="kpi-paulo">0</div><div class="kpi-label">Aguardando Paulo</div></div>
-      <div class="kpi"><div class="kpi-chip chip-dir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/></svg></div><div class="kpi-num" id="kpi-dir">0</div><div class="kpi-label">Aguardando direção</div></div>
+      <div class="kpi"><div class="kpi-chip chip-ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="kpi-num" id="kpi-ti">0</div><div class="kpi-label">Aguardando Análise da T.I.</div></div>
+      <div class="kpi"><div class="kpi-chip chip-paulo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="m15.5 11.5 2 2 3.5-4"/></svg></div><div class="kpi-num" id="kpi-paulo">0</div><div class="kpi-label">Aguardando Análise da Gestão</div></div>
+      <div class="kpi"><div class="kpi-chip chip-dir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/></svg></div><div class="kpi-num" id="kpi-dir">0</div><div class="kpi-label">Aguardando Direção</div></div>
       <div class="kpi"><div class="kpi-chip chip-ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></div><div class="kpi-num" id="kpi-aprovadas">0</div><div class="kpi-label">Aprovadas</div></div>
     </div>
 
@@ -415,9 +498,9 @@
       <p class="muted">Solicitações salvas neste aparelho e as abertas por link. Clique numa solicitação para ver o detalhe e avançar as etapas.</p>
       <div class="status-pills" style="margin-top:16px">
         <button class="status-pill active" data-status="" type="button" onclick="setStatusFilter(this,'')">Todas</button>
-        <button class="status-pill" data-status="Aguardando T.I." type="button" onclick="setStatusFilter(this,'Aguardando T.I.')">Aguardando T.I.</button>
-        <button class="status-pill" data-status="Aguardando Paulo" type="button" onclick="setStatusFilter(this,'Aguardando Paulo')">Aguardando Paulo</button>
-        <button class="status-pill" data-status="Aguardando direção" type="button" onclick="setStatusFilter(this,'Aguardando direção')">Aguardando direção</button>
+        <button class="status-pill" data-status="Aguardando T.I." type="button" onclick="setStatusFilter(this,'Aguardando T.I.')">Aguardando Análise da T.I.</button>
+        <button class="status-pill" data-status="Aguardando Paulo" type="button" onclick="setStatusFilter(this,'Aguardando Paulo')">Aguardando Análise da Gestão</button>
+        <button class="status-pill" data-status="Aguardando direção" type="button" onclick="setStatusFilter(this,'Aguardando direção')">Aguardando Direção</button>
         <button class="status-pill" data-status="Aprovada" type="button" onclick="setStatusFilter(this,'Aprovada')">Aprovadas</button>
         <button class="status-pill" data-status="Devolvida para ajuste" type="button" onclick="setStatusFilter(this,'Devolvida para ajuste')">Devolvidas</button>
         <button class="status-pill" data-status="Atendida por estoque" type="button" onclick="setStatusFilter(this,'Atendida por estoque')">Por estoque</button>
@@ -472,13 +555,13 @@
       <p class="muted">Uma ficha por equipamento, em quatro passos — cada pessoa faz a sua etapa e passa o link para a próxima.</p>
       <div class="steps-grid">
         <div class="step-card"><span class="stage-num">1</span><h4>Solicitação — o líder</h4><p>Preenche o que precisa, o motivo, a prioridade e a data necessária, e envia.</p></div>
-        <div class="step-card"><span class="stage-num">2</span><h4>Análise e custos — David / T.I.</h4><p>Valida a necessidade, consulta o estoque, define a alternativa e lança os custos. O investimento total é calculado automaticamente.</p></div>
-        <div class="step-card"><span class="stage-num">3</span><h4>Validação — Paulo Júnior</h4><p>Decide: encaminhar à direção, devolver para ajuste ou atender por estoque / remanejamento. A assinatura dele autoriza o encaminhamento.</p></div>
+        <div class="step-card"><span class="stage-num">2</span><h4>Análise da T.I. — David</h4><p>Valida a necessidade, consulta o estoque, define a alternativa e lança os custos. O investimento total é calculado automaticamente.</p></div>
+        <div class="step-card"><span class="stage-num">3</span><h4>Análise da Gestão — Paulo Júnior</h4><p>Decide: encaminhar à direção, devolver para ajuste ou atender por estoque / remanejamento. A assinatura dele autoriza o encaminhamento.</p></div>
         <div class="step-card"><span class="stage-num">4</span><h4>Direção</h4><p>Registra a decisão final — Aprovado ou Não aprovado. <strong>A compra depende da aprovação da direção.</strong></p></div>
       </div>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        <div><strong>O link é o que faz a solicitação andar.</strong> Este sistema é hospedado numa página estática e <strong>não tem servidor central nem login</strong>: o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. por e-mail</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale do David para o Paulo, e do Paulo para a direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</div>
+        <div><strong>O link é o que faz a solicitação andar.</strong> Este sistema é hospedado numa página estática e <strong>não tem servidor central</strong> (o líder entra sem login; Análise da T.I., Análise da Gestão e Direção têm login próprio): o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. por e-mail</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale da Análise da T.I. para a Análise da Gestão, e da Gestão para a Direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</div>
       </div>
       <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
     </div>
@@ -493,7 +576,10 @@
 </div>
 
 <nav class="bottom-nav" aria-label="Navegação principal">
-  <button data-nav="nova" class="active" type="button" onclick="showView('nova')">
+  <button data-nav="inicio" class="active" type="button" onclick="showView('inicio')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    Início</button>
+  <button data-nav="nova" type="button" onclick="showView('nova')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
     Nova</button>
   <button data-nav="painel" type="button" onclick="showView('painel')">
@@ -524,6 +610,7 @@ var LS_SEQ = "fichaEquipamento.seq.v1";
 var requests = [];
 var currentId = null;
 var editandoEtapa1 = false;
+var acessoAtual = null; /* etapa pela qual a pessoa entrou (ti/paulo/direcao) */
 
 function $(id){ return document.getElementById(id); }
 function esc(s){
@@ -675,8 +762,9 @@ function buscarCentral(){
   .then(function(){ buscandoCentral = false; });
 }
 function atualizarBadgeModo(){
-  var badge = $("modo-badge");
-  if(badge){
+  ["modo-badge", "modo-badge-home"].forEach(function(id){
+    var badge = $(id);
+    if(!badge) return;
     if(centralAtivo()){
       badge.textContent = "Banco central ativo";
       badge.className = "modo-badge modo-central";
@@ -684,7 +772,7 @@ function atualizarBadgeModo(){
       badge.textContent = "Modo local — envie o link por e-mail";
       badge.className = "modo-badge modo-local";
     }
-  }
+  });
   var nota = $("nota-modo");
   if(nota && centralAtivo()){
     nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central e aparece automaticamente no painel da T.I. Você também pode copiar o link e enviar para a T.I. por e-mail.";
@@ -704,7 +792,13 @@ function statusClasse(s){
   if(s === "Atendida por estoque") return "st-estoque";
   return "st-ti";
 }
-function statusBadge(s){ return '<span class="badge ' + statusClasse(s) + '">' + esc(s) + "</span>"; }
+function rotuloStatus(s){
+  if(s === "Aguardando T.I.") return "Aguardando Análise da T.I.";
+  if(s === "Aguardando Paulo") return "Aguardando Análise da Gestão";
+  if(s === "Aguardando direção") return "Aguardando Direção";
+  return s;
+}
+function statusBadge(s){ return '<span class="badge ' + statusClasse(s) + '">' + esc(rotuloStatus(s)) + "</span>"; }
 
 /* ---- link com a solicitação embutida ---- */
 function encodeReq(req){
@@ -736,7 +830,7 @@ function copiarTexto(texto, msg){
 function compartilharWhatsApp(id){
   var req = getReq(id); if(!req) return;
   var texto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento +
-    " (" + req.unidade + ") — Status: " + req.status + ". Link: " + shareLink(req);
+    " (" + req.unidade + ") — Status: " + rotuloStatus(req.status) + ". Link: " + shareLink(req);
   window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
 }
 function compartilharEmail(id){
@@ -747,7 +841,7 @@ function compartilharEmail(id){
     "Equipamento: " + req.equipamento + "\n" +
     "Unidade / setor: " + req.unidade + "\n" +
     "Líder solicitante: " + req.lider + "\n" +
-    "Status atual: " + req.status + "\n\n" +
+    "Status atual: " + rotuloStatus(req.status) + "\n\n" +
     "Abra o link abaixo para ver a solicitação e avançar a etapa:\n" + shareLink(req) + "\n\n" +
     "Depois de concluir a etapa, envie o link atualizado por e-mail para a próxima pessoa.";
   window.location.href = "mailto:?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
@@ -771,6 +865,7 @@ function toast(msg, tipo){
 function setStatusFilter(btn, valor){
   $("flt-status").value = valor;
   renderPainel();
+  atualizarBarraAcesso();
 }
 function syncStatusPills(){
   var atual = $("flt-status") ? $("flt-status").value : "";
@@ -809,12 +904,14 @@ function atualizarKpis(animar){
 /* ---- navegação ---- */
 function showView(nome){
   var titulos = {
+    inicio: ["Início", "Escolha como você quer entrar."],
+    acesso: ["Acesso restrito", "Faça login para continuar."],
     nova: ["Nova solicitação", "Preencha a ficha e envie o link para a T.I."],
     painel: ["Painel de solicitações", "Acompanhe o status de cada solicitação neste aparelho."],
     como: ["Como funciona", "O fluxo da ficha, do líder até a direção."],
-    detalhe: ["Detalhe da solicitação", "Etapas, custos, validação e histórico."]
+    detalhe: ["Detalhe da solicitação", "Etapas, custos, análise da gestão e histórico."]
   };
-  ["nova","painel","como","detalhe"].forEach(function(v){
+  ["inicio","acesso","nova","painel","como","detalhe"].forEach(function(v){
     var sec = $("view-" + v);
     sec.classList.toggle("hidden", v !== nome);
     if(v === nome){
@@ -825,14 +922,15 @@ function showView(nome){
   });
   var navs = document.querySelectorAll("[data-nav]");
   for(var i=0;i<navs.length;i++){
-    navs[i].classList.toggle("active", navs[i].getAttribute("data-nav") === nome);
+    navs[i].classList.toggle("active", navs[i].getAttribute("data-nav") === (nome === "acesso" ? "inicio" : nome));
   }
   if(titulos[nome]){
     $("page-title").textContent = titulos[nome][0];
     $("page-subtitle").textContent = titulos[nome][1];
   }
   atualizarBadgeModo();
-  if(nome === "painel"){ renderPainel(); atualizarKpis(true); buscarCentral(); }
+  if(nome === "inicio"){ atualizarInicio(); }
+  if(nome === "painel"){ renderPainel(); atualizarKpis(true); buscarCentral(); atualizarBarraAcesso(); }
   window.scrollTo(0,0);
 }
 
@@ -1061,9 +1159,9 @@ function kvTable(rows){
 
 /* Acesso restrito por etapa (trava de tela; site estatico, sem servidor) */
 var ACESSOS = {
-  ti:      { titulo: "Análise e custos — David / T.I.", hash: "b1054cfc4346edb6dda5dfaa305ab81abd781906c18f8d5e64151e017d84fa5e" },
-  paulo:   { titulo: "Validação — Paulo Júnior",       hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" },
-  direcao: { titulo: "Direção",                         hash: "cd95547dd5dcb33f0fd1255f2411ac5b97b6b672fe7a0bcf62266e4eddb76c76" }
+  ti:      { nome: "Análise da T.I.", status: "Aguardando T.I.", titulo: "Análise da T.I. — David", hash: "b1054cfc4346edb6dda5dfaa305ab81abd781906c18f8d5e64151e017d84fa5e" },
+  paulo:   { nome: "Análise da Gestão", status: "Aguardando Paulo", titulo: "Análise da Gestão — Paulo Júnior", hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" },
+  direcao: { nome: "Direção", status: "Aguardando direção", titulo: "Direção", hash: "cd95547dd5dcb33f0fd1255f2411ac5b97b6b672fe7a0bcf62266e4eddb76c76" }
 };
 function desbloqueado(role){
   try { return sessionStorage.getItem("fichaEquipamento.unlock." + role) === "1"; } catch(e){ return false; }
@@ -1072,43 +1170,105 @@ function bloquear(role){
   try { sessionStorage.removeItem("fichaEquipamento.unlock." + role); } catch(e){}
   renderDetalhe();
 }
-function loginForm(role){
+function loginForm(role, contexto){
   var a = ACESSOS[role];
-  return '<form class="login-box" onsubmit="tentarLogin(\'' + role + '\', event)">' +
+  var pre = contexto === "acesso" ? "acesso-" : "login-";
+  var ctx = contexto === "acesso" ? ", 'acesso'" : "";
+  return '<form class="login-box" onsubmit="tentarLogin(\'' + role + '\', event' + ctx + ')">' +
     '<div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>' +
-    '<h4>Área restrita</h4><p>' + a.titulo + '<br>Faça login para preencher esta etapa.</p>' +
-    '<label for="login-' + role + '-user">Usuário</label>' +
-    '<input type="text" id="login-' + role + '-user" autocomplete="username" required>' +
-    '<label for="login-' + role + '-pass">Senha</label>' +
-    '<input type="password" id="login-' + role + '-pass" autocomplete="current-password" required>' +
+    '<h4>Área restrita</h4><p>' + a.titulo + '<br>' +
+    (contexto === "acesso" ? "Faça login para ver as solicitações desta etapa." : "Faça login para preencher esta etapa.") + '</p>' +
+    '<label for="' + pre + role + '-user">Usuário</label>' +
+    '<input type="text" id="' + pre + role + '-user" autocomplete="username" required>' +
+    '<label for="' + pre + role + '-pass">Senha</label>' +
+    '<input type="password" id="' + pre + role + '-pass" autocomplete="current-password" required>' +
     '<button class="btn" type="submit">Entrar</button>' +
-    '<div class="login-erro" id="login-' + role + '-erro">Usuário ou senha incorretos. Tente novamente.</div>' +
+    '<div class="login-erro" id="' + pre + role + '-erro">Usuário ou senha incorretos. Tente novamente.</div>' +
     '</form>';
 }
 function lockRow(role){
   return '<div class="lock-row"><button class="btn small ghost" type="button" onclick="bloquear(\'' + role + '\')">Bloquear etapa</button></div>';
 }
-async function tentarLogin(role, event){
+async function tentarLogin(role, event, contexto){
   event.preventDefault();
-  var user = document.getElementById("login-" + role + "-user").value.trim().toLowerCase();
-  var pass = document.getElementById("login-" + role + "-pass").value;
-  var erro = document.getElementById("login-" + role + "-erro");
+  var pre = contexto === "acesso" ? "acesso-" : "login-";
+  var user = document.getElementById(pre + role + "-user").value.trim().toLowerCase();
+  var pass = document.getElementById(pre + role + "-pass").value;
+  var erro = document.getElementById(pre + role + "-erro");
   try {
     var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user + ":" + pass));
     var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
     if(hex === ACESSOS[role].hash){
       try { sessionStorage.setItem("fichaEquipamento.unlock." + role, "1"); } catch(e){}
-      renderDetalhe();
+      if(contexto === "acesso"){
+        toast("Login feito. Bem-vindo(a) à " + ACESSOS[role].nome + ".");
+        entrarPainelEtapa(role);
+      } else {
+        renderDetalhe();
+      }
       return;
     }
   } catch(e){}
   if(erro) erro.style.display = "block";
+  toast("Usuário ou senha incorretos. Tente novamente.", "erro");
+}
+
+/* ---- tela inicial: escolha de acesso ---- */
+function atualizarInicio(){
+  var img = $("home-logo");
+  var logoSide = document.querySelector(".logo-card img");
+  if(img && logoSide && !img.getAttribute("src")) img.src = logoSide.src;
+  ["ti", "paulo", "direcao"].forEach(function(role){
+    var badge = $("badge-" + role);
+    if(!badge) return;
+    var n = contarStatus(ACESSOS[role].status);
+    badge.textContent = n + (n === 1 ? " aguardando" : " aguardando");
+    badge.classList.toggle("hidden", n === 0);
+  });
+  atualizarBadgeModo();
+}
+function acessarEtapa(role){
+  if(desbloqueado(role)){ entrarPainelEtapa(role); return; }
+  $("acesso-card").innerHTML = '<div class="card"><h2>Acesso — ' + ACESSOS[role].nome + '</h2>' +
+    '<p class="muted">Entre com o usuário e a senha desta etapa para ver as solicitações aguardando.</p>' +
+    loginForm(role, "acesso") +
+    '<button class="btn ghost" type="button" onclick="showView(\'inicio\')">Voltar</button></div>';
+  showView("acesso");
+  var campo = $("acesso-" + role + "-user");
+  if(campo) campo.focus();
+}
+function entrarPainelEtapa(role){
+  acessoAtual = role;
+  $("flt-status").value = ACESSOS[role].status;
+  showView("painel");
+}
+function atualizarBarraAcesso(){
+  var barra = $("painel-acesso");
+  if(!barra) return;
+  if(!acessoAtual){ barra.classList.add("hidden"); return; }
+  var a = ACESSOS[acessoAtual];
+  var filtrado = $("flt-status") && $("flt-status").value === a.status;
+  $("painel-acesso-texto").innerHTML = "Acesso: <strong>" + a.nome + "</strong> — " +
+    (filtrado ? "mostrando as solicitações aguardando esta etapa." : "mostrando todas as solicitações (filtro limpo).");
+  barra.classList.remove("hidden");
+}
+function limparFiltroAcesso(){
+  $("flt-status").value = "";
+  renderPainel();
+  atualizarBarraAcesso();
+}
+function bloquearAcesso(){
+  if(!acessoAtual) return;
+  try { sessionStorage.removeItem("fichaEquipamento.unlock." + acessoAtual); } catch(e){}
+  acessoAtual = null;
+  toast("Etapa bloqueada.");
+  showView("inicio");
 }
 function renderDetalhe(){
   var req = getReq(currentId);
   if(!req){ $("detalhe-card").innerHTML = '<div class="card"><p>Solicitação não encontrada.</p></div>'; return; }
   var idx = etapaIndex(req);
-  var passos = ["Solicitação","Análise e custos","Validação","Direção"];
+  var passos = ["Solicitação","Análise da T.I.","Análise da Gestão","Direção"];
   var progresso = Math.round(((idx - 1) / 3) * 100);
   var stepper = '<div class="stepper" style="--progress:' + progresso + '%"><div class="stepper-track"><div class="stepper-fill"></div></div>' +
     passos.map(function(p, i){
@@ -1169,7 +1329,7 @@ function renderDetalhe(){
   } else {
     corpo2 = lockRow("ti") + etapa2Form(null);
   }
-  h += stageCard(2, "Análise técnica e custos", "David / T.I.", corpo2);
+  h += stageCard(2, "Análise da T.I.", "David — análise técnica e custos", corpo2);
 
   /* Etapa 3 */
   var corpo3;
@@ -1183,9 +1343,9 @@ function renderDetalhe(){
   } else if(req.analise){
     corpo3 = lockRow("paulo") + etapa3Form();
   } else {
-    corpo3 = '<p class="muted">Aguardando a análise da T.I. para liberar a validação.</p>';
+    corpo3 = '<p class="muted">Aguardando a Análise da T.I. para liberar a Análise da Gestão.</p>';
   }
-  h += stageCard(3, "Validação", "Paulo Júnior", corpo3);
+  h += stageCard(3, "Análise da Gestão", "Paulo Júnior", corpo3);
 
   /* Direção */
   var corpo4;
@@ -1199,7 +1359,7 @@ function renderDetalhe(){
   } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
     corpo4 = lockRow("direcao") + direcaoForm();
   } else {
-    corpo4 = '<p class="muted">A decisão da direção só é registrada depois que o Paulo encaminha a solicitação.</p>';
+    corpo4 = '<p class="muted">A decisão da direção só é registrada depois que a Análise da Gestão encaminha a solicitação.</p>';
   }
   h += stageCard(4, "Direção", "Decisão final — a compra depende desta aprovação", corpo4);
 
@@ -1313,7 +1473,7 @@ function etapa2Form(a){
     '<label><input type="radio" name="d2-inf" value="Pendente"' + (a.informadoLider==="Pendente"?" checked":"") + '> Pendente</label></div></div></div>' +
     '<label>Data em que foi informado ao líder</label><input type="date" id="d2-inf-data" value="' + esc(a.informadoData || "") + '">' +
     '<div id="d2-erros" class="error"></div>' +
-    '<button class="btn" type="submit">Salvar análise e enviar para o Paulo</button>' +
+    '<button class="btn" type="submit">Salvar análise e enviar para a Gestão</button>' +
     (a.validada ? ' <button class="btn ghost" type="button" onclick="editandoAnalise=false;renderDetalhe()">Cancelar edição</button>' : '') +
     '</form>';
 }
@@ -1355,7 +1515,7 @@ function salvarEtapa2(event){
     informadoLider: radioVal("d2-inf") || "Pendente", informadoData: $("d2-inf-data").value
   };
   req.status = "Aguardando Paulo";
-  logHist(req, "Análise — T.I.", "David", "Análise concluída (" + alternativa + "); investimento total " + fmtBRL(req.analise.investimentoTotal) + ". Enviado para o Paulo.");
+  logHist(req, "Análise da T.I.", "David", "Análise concluída (" + alternativa + "); investimento total " + fmtBRL(req.analise.investimentoTotal) + ". Enviado para a Análise da Gestão.");
   upsertReq(req);
   editandoAnalise = false;
   renderDetalhe();
@@ -1371,7 +1531,7 @@ function etapa3Form(){
     '<div class="row"><div><label>Validado por *</label><input type="text" id="d3-nome" value="Paulo Júnior"></div>' +
     '<div><label>Data *</label><input type="date" id="d3-data" value="' + hojeISO() + '"></div></div>' +
     '<div id="d3-erros" class="error"></div>' +
-    '<button class="btn" type="submit">Salvar validação</button></form>' +
+    '<button class="btn" type="submit">Salvar análise da gestão</button></form>' +
     '<p class="muted">A assinatura de Paulo Júnior autoriza o encaminhamento à direção; a compra depende da aprovação da direção.</p>';
 }
 function salvarEtapa3(event){
@@ -1389,7 +1549,7 @@ function salvarEtapa3(event){
   if(decisao === "Encaminhar à direção") req.status = "Aguardando direção";
   else if(decisao === "Devolver para ajuste") req.status = "Devolvida para ajuste";
   else req.status = "Atendida por estoque";
-  logHist(req, "Validação", nome, "Decisão: " + decisao + ".");
+  logHist(req, "Análise da Gestão", nome, "Decisão: " + decisao + ".");
   upsertReq(req);
   renderDetalhe();
   return false;
@@ -1501,7 +1661,7 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     }catch(e){ /* link inválido: ignora e abre a página normal */ }
   }
-  showView("nova");
+  showView("inicio");
 });
 </script>
 </body>
