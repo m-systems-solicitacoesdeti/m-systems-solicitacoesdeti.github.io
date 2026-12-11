@@ -32,6 +32,14 @@
   .side-nav button.active{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
   .side-foot{margin-top:auto;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-size:12.5px;color:#B9CFE0;line-height:1.55}
   .side-foot strong{color:#fff}
+  .sessao-box{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+  .sessao-box p{margin:0 0 10px;font-size:12.5px;color:#B9CFE0;line-height:1.45}
+  .sessao-box p strong{color:#fff}
+  .sessao-box .btn-sair{width:100%;justify-content:center;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .sessao-box .btn-sair:hover{background:rgba(255,255,255,.18)}
+  .topbar-acoes{display:flex;align-items:center;gap:10px;flex:none}
+  .sessao-chip{font-size:12.5px;font-weight:700;color:var(--navy);background:var(--label-bg);border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  .topbar .btn-sair{margin:0}
   .content{margin-left:264px;min-height:100vh;display:flex;flex-direction:column}
   .topbar{position:sticky;top:0;z-index:30;background:rgba(238,242,246,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(209,221,231,.7)}
   .topbar-inner{max-width:1080px;margin:0 auto;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -275,6 +283,7 @@
     .topbar h2{font-size:19px}
     .topbar .btn span{display:none}
     .topbar .btn{padding:11px 14px}
+    .sessao-chip{display:none}
     main{padding:18px 16px 104px}
     .card{padding:20px 18px;border-radius:14px}
     .row,.row3{grid-template-columns:1fr}
@@ -333,6 +342,12 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
       Como funciona</button>
   </nav>
+  <div id="sessao-box" class="sessao-box hidden">
+    <p id="sessao-texto" aria-live="polite"></p>
+    <button class="btn small btn-sair" type="button" onclick="sairDoSistema()" aria-label="Sair e bloquear todos os acessos">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+      Sair</button>
+  </div>
   <div class="side-foot"><strong>Fluxo da ficha</strong><br>Líder → Análise da T.I. (David) → Análise da Gestão (Paulo Júnior) → Direção.<br>A compra depende da aprovação da direção.</div>
 </aside>
 
@@ -344,9 +359,15 @@
         <p id="page-subtitle">Escolha como você quer entrar.</p>
         <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
       </div>
+      <div class="topbar-acoes">
+      <span id="sessao-chip" class="sessao-chip hidden" aria-live="polite"></span>
+      <button id="btn-sair-topo" class="btn ghost btn-sair hidden" type="button" onclick="sairDoSistema()" aria-label="Sair e bloquear todos os acessos">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span>Sair</span></button>
       <button class="btn" type="button" onclick="showView('nova')">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         <span>Nova solicitação</span></button>
+      </div>
     </div>
   </header>
 
@@ -967,6 +988,7 @@ function showView(nome){
     $("page-subtitle").textContent = titulos[nome][1];
   }
   atualizarBadgeModo();
+  atualizarSessao();
   if(nome === "inicio"){ atualizarInicio(); }
   if(nome === "painel"){ renderPainel(); atualizarKpis(true); buscarCentral(); atualizarBarraAcesso(); }
   window.scrollTo(0,0);
@@ -1209,7 +1231,41 @@ function desbloqueado(role){
 }
 function bloquear(role){
   try { sessionStorage.removeItem("fichaEquipamento.unlock." + role); } catch(e){}
+  atualizarSessao();
   renderDetalhe();
+}
+/* Sessao: mostra quem esta logado e o botao Sair (bloqueia tudo) */
+function acessosLogados(){
+  return ["ti","paulo","direcao"].filter(function(role){ return desbloqueado(role); });
+}
+function atualizarSessao(){
+  var logados = acessosLogados();
+  var nomes = logados.map(function(role){ return ACESSOS[role].nome; }).join(" · ");
+  var caixa = $("sessao-box");
+  if(caixa){
+    caixa.classList.toggle("hidden", logados.length === 0);
+    var texto = $("sessao-texto");
+    if(texto) texto.innerHTML = logados.length ? "Logado: <strong>" + esc(nomes) + "</strong>" : "";
+  }
+  var chip = $("sessao-chip");
+  if(chip){
+    chip.classList.toggle("hidden", logados.length === 0);
+    chip.textContent = logados.length ? "Logado: " + nomes : "";
+  }
+  var btnTopo = $("btn-sair-topo");
+  if(btnTopo) btnTopo.classList.toggle("hidden", logados.length === 0);
+}
+function sairDoSistema(){
+  ["ti","paulo","direcao"].forEach(function(role){
+    try { sessionStorage.removeItem("fichaEquipamento.unlock." + role); } catch(e){}
+  });
+  acessoAtual = null;
+  var filtro = $("flt-status");
+  if(filtro) filtro.value = "";
+  atualizarSessao();
+  atualizarBarraAcesso();
+  showView("inicio");
+  toast("Você saiu. Nenhum acesso ficou logado neste aparelho.");
 }
 function loginForm(role, contexto){
   var a = ACESSOS[role];
@@ -1241,6 +1297,7 @@ async function tentarLogin(role, event, contexto){
     var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
     if(hex === ACESSOS[role].hash){
       try { sessionStorage.setItem("fichaEquipamento.unlock." + role, "1"); } catch(e){}
+      atualizarSessao();
       if(contexto === "acesso"){
         toast("Login feito. Bem-vindo(a) à " + ACESSOS[role].nome + ".");
         entrarPainelEtapa(role);
@@ -1383,6 +1440,7 @@ function bloquearAcesso(){
   if(!acessoAtual) return;
   try { sessionStorage.removeItem("fichaEquipamento.unlock." + acessoAtual); } catch(e){}
   acessoAtual = null;
+  atualizarSessao();
   toast("Etapa bloqueada.");
   showView("inicio");
 }
@@ -1753,6 +1811,7 @@ document.addEventListener("DOMContentLoaded", function(){
   load();
   initFormNova();
   atualizarBadgeModo();
+  atualizarSessao();
   var equipRadios = document.getElementsByName("equip");
   for(var i=0;i<equipRadios.length;i++){
     equipRadios[i].addEventListener("change", function(){
