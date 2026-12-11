@@ -292,7 +292,7 @@
       <div>
         <h2 id="page-title">Nova solicitação</h2>
         <p id="page-subtitle">Preencha a ficha e envie o link para a T.I.</p>
-        <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link pelo WhatsApp</span>
+        <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
       </div>
       <button class="btn" type="button" onclick="showView('nova')">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -309,7 +309,7 @@
       <p class="muted">Preencha os campos abaixo. Os campos com <span style="color:#C62F2F">*</span> são obrigatórios.</p>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#2F5D7A"/></svg>
-        <div id="nota-modo"><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. pelo WhatsApp para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
+        <div id="nota-modo"><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. por e-mail para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
       </div>
       <div id="form-erros" class="error" role="alert"></div>
 
@@ -388,11 +388,12 @@
         <div class="ok-ico">✓</div>
         <h3>Solicitação enviada com sucesso!</h3>
         <p class="muted" style="margin:0">Solicitação <span class="conf-num" id="conf-numero"></span></p>
-        <p>Status: <strong>Aguardando T.I.</strong> — agora envie o link abaixo para a T.I. (David) pelo WhatsApp, para a solicitação avançar para a análise.</p>
+        <p>Status: <strong>Aguardando T.I.</strong> — agora envie o link abaixo para a T.I. (David) por e-mail, para a solicitação avançar para a análise.</p>
         <div class="linkbox">
           <input type="text" id="conf-link" readonly aria-label="Link da solicitação">
           <button class="btn small" type="button" onclick="copiarTexto(document.getElementById('conf-link').value,'Link copiado!')">Copiar link</button>
         </div>
+        <button class="btn" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>
         <button class="btn btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>
         <button class="btn ghost" type="button" onclick="abrirDetalhe(currentId)">Ver solicitação</button>
       </div>
@@ -447,7 +448,7 @@
 
     <div class="card">
       <h3>Importar links de solicitações</h3>
-      <p class="muted">Cole aqui um ou vários links de solicitação de uma vez — pode colar a conversa do WhatsApp inteira, que o sistema encontra os links sozinho. Solicitações que já estão no painel não são duplicadas.</p>
+      <p class="muted">Cole aqui um ou vários links de solicitação de uma vez — pode colar os e-mails recebidos inteiros, que o sistema encontra os links sozinho. Solicitações que já estão no painel não são duplicadas.</p>
       <label for="import-links">Links das solicitações</label>
       <textarea id="import-links" placeholder="Cole os links aqui, um por linha ou no meio do texto da conversa…"></textarea>
       <button class="btn" type="button" onclick="importarLinks()">Importar links</button>
@@ -477,7 +478,7 @@
       </div>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        <div><strong>O link é o que faz a solicitação andar.</strong> Este sistema é hospedado numa página estática e <strong>não tem servidor central nem login</strong>: o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. pelo WhatsApp</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale do David para o Paulo, e do Paulo para a direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</div>
+        <div><strong>O link é o que faz a solicitação andar.</strong> Este sistema é hospedado numa página estática e <strong>não tem servidor central nem login</strong>: o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. por e-mail</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale do David para o Paulo, e do Paulo para a direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</div>
       </div>
       <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
     </div>
@@ -514,7 +515,7 @@
    com os dados do projeto Supabase (URL do projeto e chave anon).
    Com os dois preenchidos, as solicitações são salvas também no
    banco central e o Painel busca todas de lá.
-   Vazios = modo local (funciona como hoje, por link/WhatsApp).
+   Vazios = modo local (funciona como hoje, por link/e-mail).
    ============================================================ */
 var SUPABASE_URL = "";
 var SUPABASE_ANON_KEY = "";
@@ -680,13 +681,13 @@ function atualizarBadgeModo(){
       badge.textContent = "Banco central ativo";
       badge.className = "modo-badge modo-central";
     } else {
-      badge.textContent = "Modo local — envie o link pelo WhatsApp";
+      badge.textContent = "Modo local — envie o link por e-mail";
       badge.className = "modo-badge modo-local";
     }
   }
   var nota = $("nota-modo");
   if(nota && centralAtivo()){
-    nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central e aparece automaticamente no painel da T.I. Você também pode copiar o link e enviar para a T.I. pelo WhatsApp.";
+    nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central e aparece automaticamente no painel da T.I. Você também pode copiar o link e enviar para a T.I. por e-mail.";
   }
 }
 function logHist(req, etapa, responsavel, acao){
@@ -737,6 +738,19 @@ function compartilharWhatsApp(id){
   var texto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento +
     " (" + req.unidade + ") — Status: " + req.status + ". Link: " + shareLink(req);
   window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+}
+function compartilharEmail(id){
+  var req = getReq(id); if(!req) return;
+  var assunto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento + " (" + req.unidade + ")";
+  var corpo = "Olá,\n\nSegue a solicitação de equipamento para a próxima etapa.\n\n" +
+    "Código: " + req.numero + "\n" +
+    "Equipamento: " + req.equipamento + "\n" +
+    "Unidade / setor: " + req.unidade + "\n" +
+    "Líder solicitante: " + req.lider + "\n" +
+    "Status atual: " + req.status + "\n\n" +
+    "Abra o link abaixo para ver a solicitação e avançar a etapa:\n" + shareLink(req) + "\n\n" +
+    "Depois de concluir a etapa, envie o link atualizado por e-mail para a próxima pessoa.";
+  window.location.href = "mailto:?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
 }
 
 
@@ -1110,7 +1124,8 @@ function renderDetalhe(){
     statusBadge(req.status) + '</div>' + stepper +
     '<div class="share-bar"><div class="linkbox"><input type="text" id="det-link" readonly value="' + esc(shareLink(req)) + '" aria-label="Link da solicitação">' +
     '<button class="btn small" type="button" onclick="copiarTexto(document.getElementById(\'det-link\').value,\'Link copiado!\')">Copiar link</button></div>' +
-    '<div class="share-actions"><button class="btn small btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>' +
+    '<div class="share-actions"><button class="btn small" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>' +
+    '<button class="btn small btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>' +
     '<button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button></div>' +
     '<p class="muted share-hint">Depois de cada etapa, envie este link atualizado para a próxima pessoa — é ele que faz a solicitação andar.</p></div></div>';
 
