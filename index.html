@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitação de Equipamento — T.I. Grupo Cevar</title>
+<style>
+  :root{--navy:#16324F;--navy2:#2F5D7A;--navy3:#5B7A8C;--bg:#F2F5F7;--line:#D8E0E6;--label-bg:#EAF0F5;--text:#1F2A33;--muted:#5A6B77;--ok:#1E7A4C;--warn:#B7791F;--bad:#B3261E;--radius:10px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+  header.topbar{background:var(--navy);color:#fff;padding:14px 16px}
+  header.topbar .wrap{max-width:960px;margin:0 auto}
+  header.topbar h1{margin:0;font-size:20px;letter-spacing:.3px}
+  header.topbar p{margin:2px 0 0;font-size:13px;color:#C7D6E0}
+  nav.tabs{max-width:960px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+  nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 14px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer}
+  nav.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  main{max-width:960px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;color:var(--navy);font-size:18px}
+  .card h3{margin:18px 0 8px;color:var(--navy);font-size:15px;border-bottom:2px solid var(--navy);padding-bottom:4px}
+  .muted{color:var(--muted);font-size:13px}
+  .note{background:#FFF7E0;border:1px solid #E8D9A0;border-radius:8px;padding:10px 12px;font-size:13px;margin:0 0 14px}
+  .note strong{color:var(--navy)}
+  label{display:block;font-weight:bold;font-size:13px;margin:12px 0 4px;color:var(--navy)}
+  label .req{color:var(--bad)}
+  input[type=text],input[type=date],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid #B9C6CF;border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media (max-width:640px){.row,.row3{grid-template-columns:1fr}}
+  .choice{display:flex;gap:14px;flex-wrap:wrap;padding:6px 0}
+  .choice label{display:inline-flex;align-items:center;gap:6px;font-weight:normal;color:var(--text);margin:0;font-size:14px}
+  .choice input{width:auto}
+  .btn{display:inline-block;border:none;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer;background:var(--navy);color:#fff;margin:6px 6px 0 0}
+  .btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .btn.ghost{background:#EAF0F5;color:var(--navy)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.small{padding:7px 12px;font-size:13px}
+  .hidden{display:none !important}
+  .error{color:var(--bad);font-size:13px;margin-top:4px}
+  .okbox{background:#E6F4EC;border:1px solid #9ED0B2;border-radius:8px;padding:14px;margin-top:14px}
+  .okbox h3{margin:0 0 6px;color:var(--ok);border:none;font-size:16px}
+  .linkbox{display:flex;gap:8px;margin-top:8px}
+  .linkbox input{flex:1}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold;white-space:nowrap}
+  .st-ti{background:#EAF0F5;color:var(--navy)}
+  .st-paulo{background:#FFF1CC;color:#7A5A00}
+  .st-dir{background:#E8E4F5;color:#4A3A8C}
+  .st-ok{background:#E6F4EC;color:var(--ok)}
+  .st-bad{background:#FDE8E6;color:var(--bad)}
+  .st-dev{background:#FDE8E6;color:#8A4B00}
+  .st-estoque{background:#E6F4EC;color:#0E5A34}
+  .urg{color:var(--bad);font-weight:bold}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filters select,.filters input{flex:1;min-width:140px}
+  .req-card{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+  .req-card:hover{border-color:var(--navy)}
+  .req-card .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .req-card .num{font-weight:bold;color:var(--navy);font-size:16px}
+  .req-card .meta{color:var(--muted);font-size:13px;margin-top:4px}
+  .stepper{display:flex;gap:0;margin:6px 0 16px;flex-wrap:wrap}
+  .step{flex:1;min-width:120px;text-align:center;padding:10px 6px;font-size:12px;font-weight:bold;border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .step:first-child{border-radius:8px 0 0 8px}
+  .step:last-child{border-radius:0 8px 8px 0}
+  .step.done{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .step.now{background:#FFF1CC;color:#7A5A00;border-color:#E8D9A0}
+  table.kv{width:100%;border-collapse:collapse;font-size:14px}
+  table.kv th,table.kv td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  table.kv th{background:var(--label-bg);color:var(--navy);width:32%}
+  table.costs{width:100%;border-collapse:collapse;font-size:14px}
+  table.costs th,table.costs td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  table.costs th{background:var(--navy);color:#fff}
+  .total-line{font-size:16px;font-weight:bold;color:var(--navy);margin:8px 0}
+  .hist{font-size:13px;color:var(--muted)}
+  .hist li{margin-bottom:4px}
+  .steps-list li{margin-bottom:8px}
+  #print-area{display:none}
+  @media print{
+    body{background:#fff}
+    header.topbar,nav.tabs,main,.no-print{display:none !important}
+    #print-area{display:block !important;color:#000;font-size:12px;padding:0}
+    #print-area h1{font-size:18px;color:#16324F;margin:0}
+    #print-area h2{font-size:13px;color:#16324F;border-bottom:1px solid #16324F;padding-bottom:3px;margin:14px 0 6px}
+    #print-area table{width:100%;border-collapse:collapse;font-size:11.5px}
+    #print-area th,#print-area td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}
+    #print-area th{background:#EAF0F5;width:30%}
+    #print-area .foot{font-style:italic;font-size:11px;margin-top:12px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>SOLICITAÇÃO DE EQUIPAMENTO</h1>
+    <p>T.I. — Grupo Cevar &nbsp;·&nbsp; Uma ficha por equipamento</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Navegação principal">
+  <button id="tab-nova" class="active" type="button" onclick="showView('nova')">Nova solicitação</button>
+  <button id="tab-painel" type="button" onclick="showView('painel')">Painel</button>
+  <button id="tab-como" type="button" onclick="showView('como')">Como funciona</button>
+</nav>
+
+<main id="app">
+
+  <!-- ============ NOVA SOLICITAÇÃO ============ -->
+  <section id="view-nova">
+    <div class="card">
+      <h2>1. Solicitação — preenchimento do líder</h2>
+      <p class="muted">Preencha os campos abaixo. Os campos com <span style="color:#B3261E">*</span> são obrigatórios.</p>
+      <div class="note"><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. pelo WhatsApp para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
+      <div id="form-erros" class="error" role="alert"></div>
+
+      <form id="form-nova" onsubmit="return salvarNova(event)">
+        <div class="row">
+          <div><label for="f-data">Data <span class="req">*</span></label><input type="date" id="f-data" required></div>
+          <div><label for="f-numero">Nº / referência</label><input type="text" id="f-numero" inputmode="numeric"></div>
+        </div>
+        <label for="f-unidade">Unidade / setor <span class="req">*</span></label>
+        <select id="f-unidade" required>
+          <option value="">Selecione…</option>
+          <option>Bodega do Sertão</option><option>Cevar</option><option>Janga Praia</option>
+          <option>Micale</option><option>Janga Parque</option><option>Maceió</option>
+          <option>Jangas</option><option>Casa de Produção</option><option>Administrativo</option>
+        </select>
+        <div class="row">
+          <div><label for="f-lider">Líder solicitante <span class="req">*</span></label><input type="text" id="f-lider" required></div>
+          <div><label for="f-usuario">Usuário / local</label><input type="text" id="f-usuario"></div>
+        </div>
+
+        <label>Equipamento <span class="req">*</span></label>
+        <div class="choice" id="f-equip">
+          <label><input type="radio" name="equip" value="Celular"> Celular</label>
+          <label><input type="radio" name="equip" value="Tablet"> Tablet</label>
+          <label><input type="radio" name="equip" value="Impressora"> Impressora</label>
+          <label><input type="radio" name="equip" value="Computador"> Computador</label>
+          <label><input type="radio" name="equip" value="Outro"> Outro</label>
+        </div>
+        <div id="f-equip-outro-wrap" class="hidden"><label for="f-equip-outro">Qual equipamento?</label><input type="text" id="f-equip-outro"></div>
+
+        <div class="row">
+          <div><label for="f-qtd">Quantidade <span class="req">*</span></label><input type="number" id="f-qtd" min="1" step="1" value="1" required></div>
+          <div>
+            <label>Motivo <span class="req">*</span></label>
+            <div class="choice">
+              <label><input type="radio" name="motivo" value="Novo posto / demanda"> Novo posto / demanda</label>
+              <label><input type="radio" name="motivo" value="Substituição"> Substituição</label>
+              <label><input type="radio" name="motivo" value="Ampliação"> Ampliação</label>
+              <label><input type="radio" name="motivo" value="Outro"> Outro</label>
+            </div>
+          </div>
+        </div>
+
+        <label for="f-descricao">O que precisa e por quê? <span class="req">*</span></label>
+        <textarea id="f-descricao" required placeholder="Características, uso e impacto se não atender"></textarea>
+
+        <label for="f-subst">Se substituição — equipamento atual / patrimônio e defeito</label>
+        <input type="text" id="f-subst">
+
+        <div class="row">
+          <div>
+            <label>Prioridade <span class="req">*</span></label>
+            <div class="choice">
+              <label><input type="radio" name="prio" value="Normal" checked> Normal</label>
+              <label><input type="radio" name="prio" value="Urgente"> Urgente</label>
+            </div>
+          </div>
+          <div><label for="f-data-nec">Data necessária <span class="req">*</span></label><input type="date" id="f-data-nec" required></div>
+        </div>
+        <div id="f-urgencia-wrap" class="hidden">
+          <label for="f-urgencia">Se urgente, por quê? <span class="req">*</span></label>
+          <input type="text" id="f-urgencia">
+        </div>
+
+        <button class="btn" type="submit">Enviar solicitação</button>
+        <button class="btn secondary" type="button" onclick="limparFormNova()">Limpar</button>
+      </form>
+
+      <div id="confirmacao" class="okbox hidden">
+        <h3>Solicitação enviada com sucesso!</h3>
+        <p>Solicitação <strong id="conf-numero"></strong> — status: <strong>Aguardando T.I.</strong></p>
+        <p class="muted">Agora envie o link abaixo para a T.I. (David) pelo WhatsApp, para a solicitação avançar para a análise.</p>
+        <div class="linkbox">
+          <input type="text" id="conf-link" readonly aria-label="Link da solicitação">
+          <button class="btn small" type="button" onclick="copiarTexto(document.getElementById('conf-link').value,'Link copiado!')">Copiar link</button>
+        </div>
+        <button class="btn" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>
+        <button class="btn ghost" type="button" onclick="abrirDetalhe(currentId)">Ver solicitação</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAINEL ============ -->
+  <section id="view-painel" class="hidden">
+    <div class="card">
+      <h2>Painel de solicitações</h2>
+      <p class="muted">Solicitações salvas neste aparelho e as abertas por link. Clique numa solicitação para ver o detalhe e avançar as etapas.</p>
+      <div class="filters">
+        <select id="flt-status" onchange="renderPainel()">
+          <option value="">Todos os status</option>
+          <option>Aguardando T.I.</option><option>Aguardando Paulo</option><option>Aguardando direção</option>
+          <option>Devolvida para ajuste</option><option>Atendida por estoque</option><option>Aprovada</option><option>Não aprovada</option>
+        </select>
+        <select id="flt-unidade" onchange="renderPainel()">
+          <option value="">Todas as unidades</option>
+          <option>Bodega do Sertão</option><option>Cevar</option><option>Janga Praia</option>
+          <option>Micale</option><option>Janga Parque</option><option>Maceió</option>
+          <option>Jangas</option><option>Casa de Produção</option><option>Administrativo</option>
+        </select>
+        <select id="flt-prio" onchange="renderPainel()">
+          <option value="">Todas as prioridades</option><option>Normal</option><option>Urgente</option>
+        </select>
+        <input type="text" id="flt-busca" placeholder="Buscar por equipamento, líder ou nº…" oninput="renderPainel()">
+      </div>
+      <div id="lista"></div>
+      <hr>
+      <button class="btn secondary" type="button" onclick="exportarJSON()">Exportar tudo (JSON)</button>
+      <button class="btn secondary" type="button" onclick="document.getElementById('import-file').click()">Importar JSON</button>
+      <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importarJSON(event)">
+      <p class="muted">Exportar/importar serve para fazer backup ou passar as solicitações para outro aparelho.</p>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section id="view-como" class="hidden">
+    <div class="card">
+      <h2>Como funciona</h2>
+      <ol class="steps-list">
+        <li><strong>1. Solicitação — o líder</strong> preenche o que precisa, o motivo, a prioridade e a data necessária, e envia. Uma ficha por equipamento.</li>
+        <li><strong>2. Análise e custos — David / T.I.</strong> valida a necessidade, consulta o estoque, define a alternativa (estoque / remanejamento, reparo ou compra) e lança os custos. O investimento total é calculado automaticamente.</li>
+        <li><strong>3. Validação — Paulo Júnior</strong> decide: encaminhar à direção, devolver para ajuste ou atender por estoque / remanejamento. A assinatura dele autoriza o encaminhamento à direção.</li>
+        <li><strong>Direção:</strong> registra a decisão final — Aprovado ou Não aprovado. <strong>A compra depende da aprovação da direção.</strong></li>
+      </ol>
+      <h3>O link é o que faz a solicitação andar</h3>
+      <p>Este sistema é hospedado numa página estática e <strong>não tem servidor central nem login</strong>: o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. pelo WhatsApp</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale do David para o Paulo, e do Paulo para a direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</p>
+      <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
+    </div>
+  </section>
+
+  <!-- ============ DETALHE ============ -->
+  <section id="view-detalhe" class="hidden">
+    <div class="card" id="detalhe-card"></div>
+  </section>
+
+</main>
+
+<div id="print-area" aria-hidden="true"></div>
+
+<script>
+"use strict";
+var LS_KEY = "fichaEquipamento.requests.v1";
+var LS_SEQ = "fichaEquipamento.seq.v1";
+var requests = [];
+var currentId = null;
+var editandoEtapa1 = false;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function hojeISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function fmtData(iso){
+  if(!iso) return "—";
+  var p = iso.split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+}
+function fmtBRL(n){
+  n = Number(n) || 0;
+  return "R$ " + n.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function num(v){
+  if(v === "" || v == null) return 0;
+  var n = parseFloat(String(v).replace(/\./g,"").replace(",","."));
+  return isNaN(n) ? 0 : n;
+}
+function uid(){
+  return "req-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+}
+function load(){
+  try{ requests = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }catch(e){ requests = []; }
+  if(!Array.isArray(requests)) requests = [];
+}
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(requests)); }catch(e){ /* armazenamento indisponível */ }
+}
+function nextNumero(){
+  var seq = 1;
+  try{ seq = parseInt(localStorage.getItem(LS_SEQ) || "1", 10) || 1; }catch(e){}
+  try{ localStorage.setItem(LS_SEQ, String(seq + 1)); }catch(e){}
+  return String(seq).padStart(4, "0");
+}
+function getReq(id){
+  for(var i=0;i<requests.length;i++){ if(requests[i].id === id) return requests[i]; }
+  return null;
+}
+function upsertReq(req){
+  for(var i=0;i<requests.length;i++){
+    if(requests[i].id === req.id){ requests[i] = req; save(); return; }
+  }
+  requests.push(req); save();
+}
+function logHist(req, etapa, responsavel, acao){
+  req.historico = req.historico || [];
+  req.historico.push({data: hojeISO(), etapa: etapa, responsavel: responsavel, acao: acao});
+}
+function statusClasse(s){
+  if(s === "Aguardando T.I.") return "st-ti";
+  if(s === "Aguardando Paulo") return "st-paulo";
+  if(s === "Aguardando direção") return "st-dir";
+  if(s === "Aprovada") return "st-ok";
+  if(s === "Não aprovada") return "st-bad";
+  if(s === "Devolvida para ajuste") return "st-dev";
+  if(s === "Atendida por estoque") return "st-estoque";
+  return "st-ti";
+}
+function statusBadge(s){ return '<span class="badge ' + statusClasse(s) + '">' + esc(s) + "</span>"; }
+
+/* ---- link com a solicitação embutida ---- */
+function encodeReq(req){
+  var json = JSON.stringify(req);
+  var b64 = btoa(unescape(encodeURIComponent(json)));
+  return b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeReq(b64){
+  b64 = b64.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length % 4) b64 += "=";
+  return JSON.parse(decodeURIComponent(escape(atob(b64))));
+}
+function shareLink(req){
+  var base = window.location.href.split("#")[0];
+  return base + "#s=" + encodeReq(req);
+}
+function copiarTexto(texto, msg){
+  function done(){ alert(msg || "Copiado!"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = texto; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ alert("Não foi possível copiar. Copie o link manualmente."); }
+    document.body.removeChild(ta);
+  }
+}
+function compartilharWhatsApp(id){
+  var req = getReq(id); if(!req) return;
+  var texto = "Solicitação de equipamento nº " + req.numero + " — " + req.equipamento +
+    " (" + req.unidade + ") — Status: " + req.status + ". Link: " + shareLink(req);
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+}
+
+/* ---- navegação ---- */
+function showView(nome){
+  ["nova","painel","como","detalhe"].forEach(function(v){
+    $("view-" + v).classList.toggle("hidden", v !== nome);
+    var tab = $("tab-" + v);
+    if(tab) tab.classList.toggle("active", v === nome);
+  });
+  if(nome === "painel") renderPainel();
+  window.scrollTo(0,0);
+}
+
+/* ---- etapa 1: nova solicitação ---- */
+function radioVal(name){
+  var els = document.getElementsByName(name);
+  for(var i=0;i<els.length;i++){ if(els[i].checked) return els[i].value; }
+  return "";
+}
+function initFormNova(){
+  $("f-data").value = hojeISO();
+  var seq = 1;
+  try{ seq = parseInt(localStorage.getItem(LS_SEQ) || "1", 10) || 1; }catch(e){}
+  $("f-numero").value = String(seq).padStart(4, "0");
+}
+function limparFormNova(){
+  $("form-nova").reset();
+  $("confirmacao").classList.add("hidden");
+  $("f-equip-outro-wrap").classList.add("hidden");
+  $("f-urgencia-wrap").classList.add("hidden");
+  initFormNova();
+}
+function salvarNova(event){
+  event.preventDefault();
+  var erros = [];
+  var data = $("f-data").value;
+  var numero = $("f-numero").value.trim();
+  var unidade = $("f-unidade").value;
+  var lider = $("f-lider").value.trim();
+  var usuario = $("f-usuario").value.trim();
+  var equip = radioVal("equip");
+  var equipOutro = $("f-equip-outro").value.trim();
+  var qtd = parseInt($("f-qtd").value, 10);
+  var motivo = radioVal("motivo");
+  var descricao = $("f-descricao").value.trim();
+  var subst = $("f-subst").value.trim();
+  var prio = radioVal("prio");
+  var urgencia = $("f-urgencia").value.trim();
+  var dataNec = $("f-data-nec").value;
+
+  if(!data) erros.push("Informe a data.");
+  if(!unidade) erros.push("Selecione a unidade / setor.");
+  if(!lider) erros.push("Informe o líder solicitante.");
+  if(!equip) erros.push("Selecione o equipamento.");
+  if(equip === "Outro" && !equipOutro) erros.push("Informe qual é o equipamento (Outro).");
+  if(!qtd || qtd < 1) erros.push("Informe a quantidade (mínimo 1).");
+  if(!motivo) erros.push("Selecione o motivo.");
+  if(!descricao) erros.push("Descreva o que precisa e por quê.");
+  if(!prio) erros.push("Selecione a prioridade.");
+  if(prio === "Urgente" && !urgencia) erros.push("Prioridade urgente: informe o porquê.");
+  if(!dataNec) erros.push("Informe a data necessária.");
+
+  if(erros.length){
+    $("form-erros").innerHTML = erros.map(esc).join("<br>");
+    return false;
+  }
+  $("form-erros").innerHTML = "";
+
+  var req = {
+    id: uid(),
+    numero: numero || nextNumero(),
+    data: data, unidade: unidade, lider: lider, usuario: usuario,
+    equipamento: equip === "Outro" ? "Outro: " + equipOutro : equip,
+    quantidade: qtd, motivo: motivo, descricao: descricao, substituicao: subst,
+    prioridade: prio, urgenciaMotivo: prio === "Urgente" ? urgencia : "",
+    dataNecessaria: dataNec,
+    status: "Aguardando T.I.",
+    analise: null, validacao: null, direcao: null,
+    historico: []
+  };
+  logHist(req, "Solicitação", lider, "Solicitação criada e enviada para a T.I.");
+  upsertReq(req);
+  currentId = req.id;
+  $("conf-numero").textContent = "nº " + req.numero;
+  $("conf-link").value = shareLink(req);
+  $("confirmacao").classList.remove("hidden");
+  $("confirmacao").scrollIntoView({behavior:"smooth"});
+  return false;
+}
+
+/* ---- painel ---- */
+function renderPainel(){
+  var st = $("flt-status").value, un = $("flt-unidade").value, pr = $("flt-prio").value;
+  var busca = ($("flt-busca").value || "").toLowerCase();
+  var lista = requests.slice().sort(function(a,b){ return (b.data||"").localeCompare(a.data||"") || (b.numero||"").localeCompare(a.numero||""); });
+  lista = lista.filter(function(r){
+    if(st && r.status !== st) return false;
+    if(un && r.unidade !== un) return false;
+    if(pr && r.prioridade !== pr) return false;
+    if(busca){
+      var hay = (r.numero + " " + r.equipamento + " " + r.lider + " " + r.unidade).toLowerCase();
+      if(hay.indexOf(busca) === -1) return false;
+    }
+    return true;
+  });
+  if(!lista.length){
+    $("lista").innerHTML = '<p class="muted">Nenhuma solicitação por aqui ainda. Crie a primeira em “Nova solicitação” ou abra uma solicitação recebida por link.</p>';
+    return;
+  }
+  $("lista").innerHTML = lista.map(function(r){
+    return '<div class="req-card" onclick="abrirDetalhe(\'' + esc(r.id) + '\')">' +
+      '<div class="top"><span class="num">Solicitação nº ' + esc(r.numero) + '</span>' + statusBadge(r.status) + '</div>' +
+      '<div class="meta">' + esc(r.equipamento) + ' · ' + esc(r.unidade) + ' · ' + esc(r.lider) +
+      ' · ' + fmtData(r.data) + (r.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</div>' +
+      '</div>';
+  }).join("");
+}
+function exportarJSON(){
+  var blob = new Blob([JSON.stringify(requests, null, 2)], {type: "application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "solicitacoes-equipamento.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+function importarJSON(event){
+  var file = event.target.files && event.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(reader.result);
+      if(!Array.isArray(data)) throw new Error("formato inválido");
+      var novos = 0;
+      data.forEach(function(r){ if(r && r.id && r.numero){ upsertReq(r); novos++; } });
+      alert(novos + " solicitação(ões) importada(s).");
+      renderPainel();
+    }catch(e){ alert("Não foi possível importar: arquivo JSON inválido."); }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+/* ---- detalhe ---- */
+var editandoAnalise = false;
+function abrirDetalhe(id){
+  currentId = id;
+  editandoEtapa1 = false;
+  editandoAnalise = false;
+  renderDetalhe();
+  showView("detalhe");
+}
+function etapaIndex(req){
+  if(req.direcao) return 4;
+  if(req.status === "Aprovada" || req.status === "Não aprovada") return 4;
+  if(req.validacao) return 3;
+  if(req.status === "Aguardando direção" || req.status === "Atendida por estoque" || req.status === "Devolvida para ajuste") return 3;
+  if(req.analise) return 2;
+  if(req.status === "Aguardando Paulo") return 2;
+  return 1;
+}
+function kvTable(rows){
+  return '<table class="kv">' + rows.map(function(r){
+    return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]).replace(/\n/g,"<br>") + "</td></tr>";
+  }).join("") + "</table>";
+}
+function renderDetalhe(){
+  var req = getReq(currentId);
+  if(!req){ $("detalhe-card").innerHTML = "<p>Solicitação não encontrada.</p>"; return; }
+  var idx = etapaIndex(req);
+  var passos = ["Solicitação","Análise e custos","Validação","Direção"];
+  var stepper = '<div class="stepper">' + passos.map(function(p, i){
+    var cls = i + 1 < idx ? "done" : (i + 1 === idx ? "now" : "");
+    return '<div class="step ' + cls + '">' + (i+1) + ' · ' + p + '</div>';
+  }).join("") + '</div>';
+
+  var h = '<h2>Solicitação nº ' + esc(req.numero) + ' ' + statusBadge(req.status) + '</h2>' +
+    '<p class="muted">' + esc(req.equipamento) + ' · ' + esc(req.unidade) + ' · ' + esc(req.lider) + ' · ' + fmtData(req.data) +
+    (req.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</p>' + stepper;
+
+  h += '<div class="linkbox"><input type="text" id="det-link" readonly value="' + esc(shareLink(req)) + '" aria-label="Link da solicitação">' +
+    '<button class="btn small" type="button" onclick="copiarTexto(document.getElementById(\'det-link\').value,\'Link copiado!\')">Copiar link</button></div>' +
+    '<button class="btn small" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>' +
+    '<button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button>' +
+    '<p class="muted">Depois de cada etapa, envie este link atualizado para a próxima pessoa — é ele que faz a solicitação andar.</p>';
+
+  /* Etapa 1 */
+  h += '<h3>1. Solicitação — líder</h3>';
+  if(editandoEtapa1){
+    h += etapa1Form(req);
+  } else {
+    h += kvTable([
+      ["Data", fmtData(req.data)], ["Nº / referência", req.numero], ["Unidade / setor", req.unidade],
+      ["Líder solicitante", req.lider], ["Usuário / local", req.usuario || "—"],
+      ["Equipamento", req.equipamento], ["Quantidade", String(req.quantidade)],
+      ["Motivo", req.motivo], ["O que precisa e por quê?", req.descricao],
+      ["Se substituição", req.substituicao || "—"],
+      ["Prioridade", req.prioridade + (req.prioridade === "Urgente" && req.urgenciaMotivo ? " — " + req.urgenciaMotivo : "")],
+      ["Data necessária", fmtData(req.dataNecessaria)]
+    ]);
+    if(req.status === "Aguardando T.I."){
+      h += '<button class="btn small secondary" type="button" onclick="editandoEtapa1=true;renderDetalhe()">Editar solicitação</button>';
+    }
+  }
+
+  /* Etapa 2 */
+  h += '<h3>2. Análise técnica e custos — David / T.I.</h3>';
+  if(req.analise && !editandoAnalise){
+    h += analiseResumo(req.analise);
+    if(req.status === "Aguardando Paulo"){
+      h += '<button class="btn small secondary" type="button" onclick="editandoAnalise=true;renderDetalhe()">Editar análise</button>';
+    }
+  } else if(editandoAnalise && req.analise){
+    h += etapa2Form(req.analise);
+  } else {
+    h += etapa2Form(null);
+  }
+
+  /* Etapa 3 */
+  h += '<h3>3. Validação — Paulo Júnior</h3>';
+  if(req.validacao){
+    h += kvTable([
+      ["Decisão", req.validacao.decisao], ["Observação", req.validacao.observacao || "—"],
+      ["Validado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
+    ]);
+  } else if(req.analise){
+    h += etapa3Form();
+  } else {
+    h += '<p class="muted">Aguardando a análise da T.I. para liberar a validação.</p>';
+  }
+
+  /* Direção */
+  h += '<h3>Direção</h3>';
+  if(req.direcao){
+    h += kvTable([
+      ["Decisão da direção", req.direcao.decisao], ["Observação", req.direcao.observacao || "—"],
+      ["Data", fmtData(req.direcao.data)]
+    ]);
+  } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
+    h += direcaoForm();
+  } else {
+    h += '<p class="muted">A decisão da direção só é registrada depois que o Paulo encaminha a solicitação.</p>';
+  }
+
+  /* Histórico */
+  h += '<h3>Histórico</h3>';
+  if(req.historico && req.historico.length){
+    h += '<ul class="hist">' + req.historico.map(function(x){
+      return "<li>" + fmtData(x.data) + " — <strong>" + esc(x.etapa) + "</strong> — " + esc(x.responsavel) + ": " + esc(x.acao) + "</li>";
+    }).join("") + "</ul>";
+  } else {
+    h += '<p class="muted">Sem registros ainda.</p>';
+  }
+
+  $("detalhe-card").innerHTML = h;
+  bindCalc();
+}
+function etapa1Form(req){
+  var unidades = ["Bodega do Sertão","Cevar","Janga Praia","Micale","Janga Parque","Maceió","Jangas","Casa de Produção","Administrativo"];
+  var opts = unidades.map(function(u){ return '<option' + (u === req.unidade ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join("");
+  return '<div class="row"><div><label>Data</label><input type="date" id="e1-data" value="' + esc(req.data) + '"></div>' +
+    '<div><label>Nº / referência</label><input type="text" id="e1-numero" value="' + esc(req.numero) + '"></div></div>' +
+    '<label>Unidade / setor</label><select id="e1-unidade">' + opts + '</select>' +
+    '<div class="row"><div><label>Líder solicitante</label><input type="text" id="e1-lider" value="' + esc(req.lider) + '"></div>' +
+    '<div><label>Usuário / local</label><input type="text" id="e1-usuario" value="' + esc(req.usuario) + '"></div></div>' +
+    '<label>Equipamento</label><input type="text" id="e1-equip" value="' + esc(req.equipamento) + '">' +
+    '<div class="row"><div><label>Quantidade</label><input type="number" id="e1-qtd" min="1" value="' + esc(req.quantidade) + '"></div>' +
+    '<div><label>Motivo</label><input type="text" id="e1-motivo" value="' + esc(req.motivo) + '"></div></div>' +
+    '<label>O que precisa e por quê?</label><textarea id="e1-desc">' + esc(req.descricao) + '</textarea>' +
+    '<label>Se substituição</label><input type="text" id="e1-subst" value="' + esc(req.substituicao) + '">' +
+    '<div class="row"><div><label>Prioridade</label><select id="e1-prio"><option' + (req.prioridade==="Normal"?" selected":"") + '>Normal</option><option' + (req.prioridade==="Urgente"?" selected":"") + '>Urgente</option></select></div>' +
+    '<div><label>Data necessária</label><input type="date" id="e1-datanec" value="' + esc(req.dataNecessaria) + '"></div></div>' +
+    '<label>Se urgente, por quê?</label><input type="text" id="e1-urg" value="' + esc(req.urgenciaMotivo) + '">' +
+    '<button class="btn" type="button" onclick="salvarEtapa1()">Salvar alterações</button> ' +
+    '<button class="btn ghost" type="button" onclick="editandoEtapa1=false;renderDetalhe()">Cancelar</button>';
+}
+function salvarEtapa1(){
+  var req = getReq(currentId); if(!req) return;
+  req.data = $("e1-data").value || req.data;
+  req.numero = $("e1-numero").value.trim() || req.numero;
+  req.unidade = $("e1-unidade").value;
+  req.lider = $("e1-lider").value.trim() || req.lider;
+  req.usuario = $("e1-usuario").value.trim();
+  req.equipamento = $("e1-equip").value.trim() || req.equipamento;
+  req.quantidade = parseInt($("e1-qtd").value, 10) || req.quantidade;
+  req.motivo = $("e1-motivo").value.trim() || req.motivo;
+  req.descricao = $("e1-desc").value.trim();
+  req.substituicao = $("e1-subst").value.trim();
+  req.prioridade = $("e1-prio").value;
+  req.dataNecessaria = $("e1-datanec").value || req.dataNecessaria;
+  req.urgenciaMotivo = $("e1-urg").value.trim();
+  logHist(req, "Solicitação", req.lider, "Solicitação editada antes da análise.");
+  upsertReq(req);
+  editandoEtapa1 = false;
+  renderDetalhe();
+}
+function analiseResumo(a){
+  var total = (Number(a.qtdComprar)||0) * (Number(a.custoUnitario)||0) + (Number(a.frete)||0);
+  var h = kvTable([
+    ["Necessidade validada?", a.validada], ["Data", fmtData(a.data)],
+    ["Parecer / especificação", a.parecer || "—"],
+    ["Estoque", a.estoque + (a.qtdDisponivel ? " — Qtd. disponível: " + a.qtdDisponivel : "")],
+    ["Local / patrimônio", a.localPatrimonio || "—"],
+    ["Alternativa", a.alternativa], ["Encaminhamento", a.encaminhamento || "—"]
+  ]);
+  h += '<table class="costs"><tr><th>Qtd. a comprar</th><th>Custo médio unitário</th><th>Custo total</th><th>Frete / instalação / acessórios</th></tr>' +
+    '<tr><td>' + esc(a.qtdComprar || "—") + '</td><td>' + fmtBRL(a.custoUnitario) + '</td><td>' + fmtBRL((Number(a.qtdComprar)||0)*(Number(a.custoUnitario)||0)) + '</td><td>' + fmtBRL(a.frete) + '</td></tr></table>' +
+    '<p class="total-line">Investimento total estimado: ' + fmtBRL(a.investimentoTotal != null ? a.investimentoTotal : total) + '</p>' +
+    kvTable([
+      ["Custos recorrentes", (a.custoRecorrente ? fmtBRL(a.custoRecorrente) : "—") + (a.periodicidade ? " — " + a.periodicidade : "")],
+      ["Fornecedores / base", a.fornecedores || "—"],
+      ["Orçamentos anexos", a.orcamentos],
+      ["Prazo de entrega", a.prazo || "—"], ["Validade", a.validade || "—"],
+      ["Investimento informado ao líder em", a.informadoLider + (a.informadoData ? " — " + fmtData(a.informadoData) : "")]
+    ]);
+  return h;
+}
+
+function etapa2Form(a){
+  a = a || {};
+  return '<form onsubmit="return salvarEtapa2(event)">' +
+    '<div class="row"><div><label>Necessidade validada? *</label><div class="choice">' +
+    '<label><input type="radio" name="d2-validada" value="Sim"' + (a.validada==="Sim"?" checked":"") + '> Sim</label>' +
+    '<label><input type="radio" name="d2-validada" value="Pendente"' + (a.validada==="Pendente"?" checked":"") + '> Pendente</label></div></div>' +
+    '<div><label>Data</label><input type="date" id="d2-data" value="' + esc(a.data || hojeISO()) + '"></div></div>' +
+    '<label>Parecer / especificação</label><textarea id="d2-parecer">' + esc(a.parecer || "") + '</textarea>' +
+    '<div class="row"><div><label>Estoque</label><select id="d2-estoque">' +
+    ["Disponível","Parcial","Indisponível"].map(function(o){ return '<option' + (a.estoque===o?" selected":"") + '>' + o + '</option>'; }).join("") + '</select></div>' +
+    '<div><label>Qtd. disponível</label><input type="number" id="d2-qtd-disp" min="0" value="' + esc(a.qtdDisponivel || "") + '"></div></div>' +
+    '<label>Local / patrimônio</label><input type="text" id="d2-local" value="' + esc(a.localPatrimonio || "") + '">' +
+    '<label>Alternativa *</label><div class="choice">' +
+    ["Estoque / remanejamento","Reparo","Compra"].map(function(o){ return '<label><input type="radio" name="d2-alt" value="' + o + '"' + (a.alternativa===o?" checked":"") + '> ' + o + '</label>'; }).join("") + '</div>' +
+    '<label>Encaminhamento</label><input type="text" id="d2-enc" value="' + esc(a.encaminhamento || "") + '">' +
+    '<h3>Custos</h3>' +
+    '<div class="row3">' +
+    '<div><label>Qtd. a comprar</label><input type="number" id="d2-qtd-comprar" min="0" step="1" value="' + esc(a.qtdComprar || "") + '" oninput="calcTotal()"></div>' +
+    '<div><label>Custo médio unitário (R$)</label><input type="text" id="d2-custo-unit" inputmode="decimal" value="' + esc(a.custoUnitario != null ? a.custoUnitario : "") + '" oninput="calcTotal()"></div>' +
+    '<div><label>Frete / instalação / acessórios (R$)</label><input type="text" id="d2-frete" inputmode="decimal" value="' + esc(a.frete != null ? a.frete : "") + '" oninput="calcTotal()"></div></div>' +
+    '<p class="total-line">Investimento total estimado: <span id="d2-total">—</span></p>' +
+    '<div class="row"><div><label>Custos recorrentes (R$)</label><input type="text" id="d2-rec" inputmode="decimal" value="' + esc(a.custoRecorrente != null ? a.custoRecorrente : "") + '"></div>' +
+    '<div><label>Periodicidade</label><input type="text" id="d2-period" placeholder="ex.: mensal" value="' + esc(a.periodicidade || "") + '"></div></div>' +
+    '<label>Fornecedores / base</label><input type="text" id="d2-forn" value="' + esc(a.fornecedores || "") + '">' +
+    '<div class="row"><div><label>Orçamentos anexos</label><div class="choice">' +
+    '<label><input type="radio" name="d2-orc" value="Sim"' + (a.orcamentos==="Sim"?" checked":"") + '> Sim</label>' +
+    '<label><input type="radio" name="d2-orc" value="Não"' + (a.orcamentos==="Não"?" checked":"") + '> Não</label></div></div>' +
+    '<div><label>Prazo de entrega</label><input type="text" id="d2-prazo" value="' + esc(a.prazo || "") + '"></div></div>' +
+    '<div class="row"><div><label>Validade</label><input type="text" id="d2-validade" value="' + esc(a.validade || "") + '"></div>' +
+    '<div><label>Investimento informado ao líder em</label><div class="choice">' +
+    '<label><input type="radio" name="d2-inf" value="Sim"' + (a.informadoLider==="Sim"?" checked":"") + '> Sim</label>' +
+    '<label><input type="radio" name="d2-inf" value="Pendente"' + (a.informadoLider==="Pendente"?" checked":"") + '> Pendente</label></div></div></div>' +
+    '<label>Data em que foi informado ao líder</label><input type="date" id="d2-inf-data" value="' + esc(a.informadoData || "") + '">' +
+    '<div id="d2-erros" class="error"></div>' +
+    '<button class="btn" type="submit">Salvar análise e enviar para o Paulo</button>' +
+    (a.validada ? ' <button class="btn ghost" type="button" onclick="editandoAnalise=false;renderDetalhe()">Cancelar edição</button>' : '') +
+    '</form>';
+}
+function calcTotal(){
+  var qtd = num($("d2-qtd-comprar") ? $("d2-qtd-comprar").value : 0);
+  var unit = num($("d2-custo-unit") ? $("d2-custo-unit").value : 0);
+  var frete = num($("d2-frete") ? $("d2-frete").value : 0);
+  var el = $("d2-total");
+  if(el) el.textContent = fmtBRL(qtd * unit + frete);
+}
+function bindCalc(){
+  if($("d2-qtd-comprar")) calcTotal();
+}
+function salvarEtapa2(event){
+  event.preventDefault();
+  var req = getReq(currentId); if(!req) return false;
+  var validada = radioVal("d2-validada");
+  var alternativa = radioVal("d2-alt");
+  var erros = [];
+  if(!validada) erros.push("Informe se a necessidade foi validada.");
+  if(!alternativa) erros.push("Selecione a alternativa (estoque / remanejamento, reparo ou compra).");
+  if(alternativa === "Compra" && (!num($("d2-custo-unit").value) || !num($("d2-qtd-comprar").value))) erros.push("Para compra, informe a quantidade e o custo médio unitário.");
+  if(erros.length){ $("d2-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  var qtd = num($("d2-qtd-comprar").value);
+  var unit = num($("d2-custo-unit").value);
+  var frete = num($("d2-frete").value);
+  req.analise = {
+    validada: validada, data: $("d2-data").value,
+    parecer: $("d2-parecer").value.trim(),
+    estoque: $("d2-estoque").value, qtdDisponivel: $("d2-qtd-disp").value,
+    localPatrimonio: $("d2-local").value.trim(),
+    alternativa: alternativa, encaminhamento: $("d2-enc").value.trim(),
+    qtdComprar: qtd, custoUnitario: unit, frete: frete,
+    investimentoTotal: qtd * unit + frete,
+    custoRecorrente: num($("d2-rec").value), periodicidade: $("d2-period").value.trim(),
+    fornecedores: $("d2-forn").value.trim(),
+    orcamentos: radioVal("d2-orc") || "Não",
+    prazo: $("d2-prazo").value.trim(), validade: $("d2-validade").value.trim(),
+    informadoLider: radioVal("d2-inf") || "Pendente", informadoData: $("d2-inf-data").value
+  };
+  req.status = "Aguardando Paulo";
+  logHist(req, "Análise — T.I.", "David", "Análise concluída (" + alternativa + "); investimento total " + fmtBRL(req.analise.investimentoTotal) + ". Enviado para o Paulo.");
+  upsertReq(req);
+  editandoAnalise = false;
+  renderDetalhe();
+  return false;
+}
+function etapa3Form(){
+  return '<form onsubmit="return salvarEtapa3(event)">' +
+    '<label>Decisão *</label><div class="choice">' +
+    ["Encaminhar à direção","Devolver para ajuste","Atender por estoque / remanejamento"].map(function(o){
+      return '<label><input type="radio" name="d3-dec" value="' + o + '"> ' + o + '</label>';
+    }).join("") + '</div>' +
+    '<label>Observação</label><textarea id="d3-obs"></textarea>' +
+    '<div class="row"><div><label>Validado por *</label><input type="text" id="d3-nome" value="Paulo Júnior"></div>' +
+    '<div><label>Data *</label><input type="date" id="d3-data" value="' + hojeISO() + '"></div></div>' +
+    '<div id="d3-erros" class="error"></div>' +
+    '<button class="btn" type="submit">Salvar validação</button></form>' +
+    '<p class="muted">A assinatura de Paulo Júnior autoriza o encaminhamento à direção; a compra depende da aprovação da direção.</p>';
+}
+function salvarEtapa3(event){
+  event.preventDefault();
+  var req = getReq(currentId); if(!req) return false;
+  var decisao = radioVal("d3-dec");
+  var nome = $("d3-nome").value.trim();
+  var data = $("d3-data").value;
+  var erros = [];
+  if(!decisao) erros.push("Selecione a decisão.");
+  if(!nome) erros.push("Informe quem validou.");
+  if(!data) erros.push("Informe a data.");
+  if(erros.length){ $("d3-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  req.validacao = {decisao: decisao, observacao: $("d3-obs").value.trim(), nome: nome, data: data};
+  if(decisao === "Encaminhar à direção") req.status = "Aguardando direção";
+  else if(decisao === "Devolver para ajuste") req.status = "Devolvida para ajuste";
+  else req.status = "Atendida por estoque";
+  logHist(req, "Validação", nome, "Decisão: " + decisao + ".");
+  upsertReq(req);
+  renderDetalhe();
+  return false;
+}
+function direcaoForm(){
+  return '<form onsubmit="return salvarDirecao(event)">' +
+    '<label>Decisão da direção *</label><div class="choice">' +
+    '<label><input type="radio" name="dd-dec" value="Aprovado"> Aprovado</label>' +
+    '<label><input type="radio" name="dd-dec" value="Não aprovado"> Não aprovado</label></div>' +
+    '<label>Observação</label><textarea id="dd-obs"></textarea>' +
+    '<label>Data *</label><input type="date" id="dd-data" value="' + hojeISO() + '">' +
+    '<div id="dd-erros" class="error"></div>' +
+    '<button class="btn" type="submit">Registrar decisão da direção</button></form>';
+}
+function salvarDirecao(event){
+  event.preventDefault();
+  var req = getReq(currentId); if(!req) return false;
+  var decisao = radioVal("dd-dec");
+  var data = $("dd-data").value;
+  var erros = [];
+  if(!decisao) erros.push("Selecione a decisão da direção.");
+  if(!data) erros.push("Informe a data.");
+  if(erros.length){ $("dd-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  req.direcao = {decisao: decisao, observacao: $("dd-obs").value.trim(), data: data};
+  req.status = decisao === "Aprovado" ? "Aprovada" : "Não aprovada";
+  logHist(req, "Direção", "Direção", "Decisão da direção: " + decisao + ".");
+  upsertReq(req);
+  renderDetalhe();
+  return false;
+}
+
+/* ---- impressão ---- */
+function imprimirFicha(){
+  var req = getReq(currentId); if(!req) return;
+  var a = req.analise || {};
+  var v = req.validacao || {};
+  var d = req.direcao || {};
+  var total = a.investimentoTotal != null ? a.investimentoTotal : ((Number(a.qtdComprar)||0)*(Number(a.custoUnitario)||0) + (Number(a.frete)||0));
+  function row(k, val){ return "<tr><th>" + esc(k) + "</th><td>" + esc(val == null || val === "" ? "—" : val) + "</td></tr>"; }
+  var html = "<h1>SOLICITAÇÃO DE EQUIPAMENTO</h1><p>T.I. — Grupo Cevar · Uma ficha por equipamento</p>" +
+    "<p><strong>Solicitação nº " + esc(req.numero) + "</strong> · Status: " + esc(req.status) + "</p>" +
+    "<h2>1. Solicitação — líder</h2><table>" +
+    row("Data", fmtData(req.data)) + row("Nº / referência", req.numero) + row("Unidade / setor", req.unidade) +
+    row("Líder solicitante", req.lider) + row("Usuário / local", req.usuario) +
+    row("Equipamento", req.equipamento) + row("Quantidade", String(req.quantidade)) +
+    row("Motivo", req.motivo) + row("O que precisa e por quê?", req.descricao) +
+    row("Se substituição", req.substituicao) +
+    row("Prioridade", req.prioridade + (req.urgenciaMotivo ? " — " + req.urgenciaMotivo : "")) +
+    row("Data necessária", fmtData(req.dataNecessaria)) + "</table>" +
+    "<h2>2. Análise técnica e custos — David / T.I.</h2><table>" +
+    row("Necessidade validada?", a.validada) + row("Data", fmtData(a.data)) +
+    row("Parecer / especificação", a.parecer) +
+    row("Estoque", a.estoque ? a.estoque + (a.qtdDisponivel ? " — Qtd. disponível: " + a.qtdDisponivel : "") : "") +
+    row("Local / patrimônio", a.localPatrimonio) + row("Alternativa", a.alternativa) +
+    row("Encaminhamento", a.encaminhamento) +
+    row("Qtd. a comprar", a.qtdComprar) + row("Custo médio unitário", a.custoUnitario != null ? fmtBRL(a.custoUnitario) : "") +
+    row("Custo total", fmtBRL((Number(a.qtdComprar)||0)*(Number(a.custoUnitario)||0))) +
+    row("Frete / instalação / acessórios", fmtBRL(a.frete)) +
+    row("Investimento total estimado", fmtBRL(total)) +
+    row("Custos recorrentes", a.custoRecorrente ? fmtBRL(a.custoRecorrente) + (a.periodicidade ? " — " + a.periodicidade : "") : "") +
+    row("Fornecedores / base", a.fornecedores) + row("Orçamentos anexos", a.orcamentos) +
+    row("Prazo de entrega", a.prazo) + row("Validade", a.validade) +
+    row("Investimento informado ao líder em", a.informadoLider ? a.informadoLider + (a.informadoData ? " — " + fmtData(a.informadoData) : "") : "") + "</table>" +
+    "<h2>3. Validação — Paulo Júnior</h2><table>" +
+    row("Decisão", v.decisao) + row("Observação", v.observacao) +
+    row("Validado por", v.nome) + row("Data", fmtData(v.data)) + "</table>" +
+    "<h2>Direção</h2><table>" +
+    row("Decisão da direção", d.decisao) + row("Observação", d.observacao) + row("Data", fmtData(d.data)) + "</table>" +
+    "<p class=\"foot\">A assinatura de Paulo Júnior autoriza o encaminhamento à direção; a compra depende da aprovação da direção.</p>";
+  $("print-area").innerHTML = html;
+  window.print();
+}
+
+/* ---- arranque ---- */
+document.addEventListener("DOMContentLoaded", function(){
+  load();
+  initFormNova();
+  var equipRadios = document.getElementsByName("equip");
+  for(var i=0;i<equipRadios.length;i++){
+    equipRadios[i].addEventListener("change", function(){
+      $("f-equip-outro-wrap").classList.toggle("hidden", radioVal("equip") !== "Outro");
+    });
+  }
+  var prioRadios = document.getElementsByName("prio");
+  for(var j=0;j<prioRadios.length;j++){
+    prioRadios[j].addEventListener("change", function(){
+      $("f-urgencia-wrap").classList.toggle("hidden", radioVal("prio") !== "Urgente");
+    });
+  }
+  // abrir solicitação vinda por link (#s=...)
+  if(window.location.hash && window.location.hash.indexOf("#s=") === 0){
+    try{
+      var req = decodeReq(window.location.hash.slice(3));
+      if(req && req.id && req.numero){
+        upsertReq(req);
+        currentId = req.id;
+        if(window.history && window.history.replaceState){
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        abrirDetalhe(req.id);
+        return;
+      }
+    }catch(e){ /* link inválido: ignora e abre a página normal */ }
+  }
+  showView("nova");
+});
+</script>
+</body>
+</html>
