@@ -160,6 +160,15 @@
   .share-bar .linkbox{margin-top:0}
   .share-actions{display:flex;gap:4px;flex-wrap:wrap}
   .share-hint{margin:10px 0 0}
+
+  .login-box{max-width:380px;margin:6px auto 4px;background:var(--label-bg);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .login-box .lock{width:46px;height:46px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+  .login-box h4{text-align:center;font-size:15.5px;margin:0 0 4px}
+  .login-box p{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
+  .login-box label{margin-top:10px}
+  .login-box .btn{width:100%;margin-top:16px}
+  .login-erro{display:none;background:#FDECEC;color:#9B1C1C;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:12px;text-align:center}
+  .lock-row{display:flex;justify-content:flex-end;margin-bottom:8px}
   .stage-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
   .stage-num{width:42px;height:42px;border-radius:13px;background:var(--label-bg);color:var(--navy);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
   .stage-card.now .stage-num{background:#FFF1CC;color:#7A5A00}
@@ -837,6 +846,52 @@ function kvTable(rows){
     return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]).replace(/\n/g,"<br>") + "</td></tr>";
   }).join("") + "</table>";
 }
+
+/* Acesso restrito por etapa (trava de tela; site estatico, sem servidor) */
+var ACESSOS = {
+  ti:      { titulo: "Análise e custos — David / T.I.", hash: "b1054cfc4346edb6dda5dfaa305ab81abd781906c18f8d5e64151e017d84fa5e" },
+  paulo:   { titulo: "Validação — Paulo Júnior",       hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" },
+  direcao: { titulo: "Direção",                         hash: "cd95547dd5dcb33f0fd1255f2411ac5b97b6b672fe7a0bcf62266e4eddb76c76" }
+};
+function desbloqueado(role){
+  try { return sessionStorage.getItem("fichaEquipamento.unlock." + role) === "1"; } catch(e){ return false; }
+}
+function bloquear(role){
+  try { sessionStorage.removeItem("fichaEquipamento.unlock." + role); } catch(e){}
+  renderDetalhe();
+}
+function loginForm(role){
+  var a = ACESSOS[role];
+  return '<form class="login-box" onsubmit="tentarLogin(\'' + role + '\', event)">' +
+    '<div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>' +
+    '<h4>Área restrita</h4><p>' + a.titulo + '<br>Faça login para preencher esta etapa.</p>' +
+    '<label for="login-' + role + '-user">Usuário</label>' +
+    '<input type="text" id="login-' + role + '-user" autocomplete="username" required>' +
+    '<label for="login-' + role + '-pass">Senha</label>' +
+    '<input type="password" id="login-' + role + '-pass" autocomplete="current-password" required>' +
+    '<button class="btn" type="submit">Entrar</button>' +
+    '<div class="login-erro" id="login-' + role + '-erro">Usuário ou senha incorretos. Tente novamente.</div>' +
+    '</form>';
+}
+function lockRow(role){
+  return '<div class="lock-row"><button class="btn small ghost" type="button" onclick="bloquear(\'' + role + '\')">Bloquear etapa</button></div>';
+}
+async function tentarLogin(role, event){
+  event.preventDefault();
+  var user = document.getElementById("login-" + role + "-user").value.trim().toLowerCase();
+  var pass = document.getElementById("login-" + role + "-pass").value;
+  var erro = document.getElementById("login-" + role + "-erro");
+  try {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user + ":" + pass));
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+    if(hex === ACESSOS[role].hash){
+      try { sessionStorage.setItem("fichaEquipamento.unlock." + role, "1"); } catch(e){}
+      renderDetalhe();
+      return;
+    }
+  } catch(e){}
+  if(erro) erro.style.display = "block";
+}
 function renderDetalhe(){
   var req = getReq(currentId);
   if(!req){ $("detalhe-card").innerHTML = '<div class="card"><p>Solicitação não encontrada.</p></div>'; return; }
@@ -894,10 +949,12 @@ function renderDetalhe(){
     if(req.status === "Aguardando Paulo"){
       corpo2 += '<button class="btn small secondary" type="button" onclick="editandoAnalise=true;renderDetalhe()">Editar análise</button>';
     }
+  } else if(!desbloqueado("ti")){
+    corpo2 = loginForm("ti");
   } else if(editandoAnalise && req.analise){
-    corpo2 = etapa2Form(req.analise);
+    corpo2 = lockRow("ti") + etapa2Form(req.analise);
   } else {
-    corpo2 = etapa2Form(null);
+    corpo2 = lockRow("ti") + etapa2Form(null);
   }
   h += stageCard(2, "Análise técnica e custos", "David / T.I.", corpo2);
 
@@ -908,8 +965,10 @@ function renderDetalhe(){
       ["Decisão", req.validacao.decisao], ["Observação", req.validacao.observacao || "—"],
       ["Validado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
     ]);
+  } else if(req.analise && !desbloqueado("paulo")){
+    corpo3 = loginForm("paulo");
   } else if(req.analise){
-    corpo3 = etapa3Form();
+    corpo3 = lockRow("paulo") + etapa3Form();
   } else {
     corpo3 = '<p class="muted">Aguardando a análise da T.I. para liberar a validação.</p>';
   }
@@ -922,8 +981,10 @@ function renderDetalhe(){
       ["Decisão da direção", req.direcao.decisao], ["Observação", req.direcao.observacao || "—"],
       ["Data", fmtData(req.direcao.data)]
     ]);
+  } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção" && !desbloqueado("direcao")){
+    corpo4 = loginForm("direcao");
   } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
-    corpo4 = direcaoForm();
+    corpo4 = lockRow("direcao") + direcaoForm();
   } else {
     corpo4 = '<p class="muted">A decisão da direção só é registrada depois que o Paulo encaminha a solicitação.</p>';
   }
