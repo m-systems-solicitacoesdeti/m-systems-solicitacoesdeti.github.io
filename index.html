@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0C2238">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Equip. T.I.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Solicitação de Equipamento — T.I.</title>
 <style>
   /* ============================================================
@@ -452,6 +460,39 @@
     table.kv th{width:38%}
   }
 
+  /* ---------- PWA: instalar aplicativo ---------- */
+  .install-card{display:flex;align-items:center;gap:16px;margin-top:16px;padding:18px 20px;border-radius:20px;
+    background:linear-gradient(138deg,#0A1F33 0%,var(--navy-deep) 45%,var(--navy) 100%);color:#fff;
+    border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 44px -22px rgba(12,34,56,.65);
+    animation:fadeUp .55s var(--ease) .32s both}
+  .install-ico{width:52px;height:52px;flex:none;border-radius:15px;background:linear-gradient(180deg,#FFFFFF,#F2F7FB);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+  .install-ico img{width:44px;height:44px;object-fit:contain;display:block}
+  .install-txt{flex:1;min-width:0}
+  .install-txt h3{margin:0 0 3px;font-size:16.5px;font-weight:800;letter-spacing:-.2px;color:#fff}
+  .install-txt p{margin:0;font-size:13.5px;line-height:1.55;color:#C2D8EA}
+  .install-btn{flex:none;min-height:48px;padding:12px 22px;border:none;border-radius:13px;cursor:pointer;
+    font-family:inherit;font-size:14.5px;font-weight:800;color:var(--navy-deep);
+    background:linear-gradient(160deg,#FFFFFF,#DCEAF6);box-shadow:0 12px 24px -12px rgba(0,0,0,.55);
+    transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+  .install-btn:hover,.install-btn:focus-visible{transform:translateY(-2px);outline:none}
+  .install-btn:active{transform:scale(.97)}
+  .install-fechar{flex:none;width:44px;height:44px;border:none;border-radius:12px;cursor:pointer;font-size:17px;
+    background:rgba(255,255,255,.1);color:#C2D8EA;display:flex;align-items:center;justify-content:center;
+    transition:background .16s var(--ease),color .16s var(--ease)}
+  .install-fechar:hover,.install-fechar:focus-visible{background:rgba(255,255,255,.2);color:#fff;outline:none}
+  .modal-ico.install-modal-ico{background:linear-gradient(150deg,#EAF2FA,#DCEAF6);color:var(--navy2);box-shadow:0 0 0 8px rgba(46,127,194,.1)}
+  .install-passos{margin:0;padding:0;list-style:none;counter-reset:passo}
+  .install-passos li{counter-increment:passo;position:relative;padding:0 0 14px 44px;font-size:14.5px;line-height:1.6;color:var(--text)}
+  .install-passos li:last-child{padding-bottom:2px}
+  .install-passos li::before{content:counter(passo);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -8px rgba(22,50,79,.6)}
+  @media (max-width:640px){
+    .install-card{flex-wrap:wrap;padding:16px}
+    .install-btn{flex:1 1 100%;order:3}
+  }
+
   /* ---------- impressão: ficha limpa em papel ---------- */
   #print-area{display:none}
   @media print{
@@ -567,6 +608,15 @@
         <p>Decisão final da solicitação. A compra depende desta aprovação.</p>
         <span class="access-hint">Requer login</span>
       </button>
+    </div>
+    <div id="install-card" class="install-card hidden">
+      <span class="install-ico"><img src="icon-192.png" alt="" aria-hidden="true"></span>
+      <div class="install-txt">
+        <h3>Instalar aplicativo</h3>
+        <p>Deixe o sistema na tela inicial do celular ou tablet, abrindo como um app — sem precisar procurar o link.</p>
+      </div>
+      <button class="install-btn" type="button" onclick="pwaInstalar()">Instalar</button>
+      <button class="install-fechar" type="button" aria-label="Não mostrar de novo" title="Não mostrar de novo" onclick="pwaDispensar()">✕</button>
     </div>
   </section>
 
@@ -804,6 +854,24 @@
         <button class="btn danger" type="submit">Excluir definitivamente</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div id="modal-instalar-ios" class="modal-backdrop hidden" onclick="if(event.target===this)pwaFecharIos()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-instalar-titulo">
+    <div class="modal-ico install-modal-ico" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    </div>
+    <h3 id="modal-instalar-titulo">Instalar no iPhone ou iPad</h3>
+    <p class="modal-aviso">No Safari, a instalação é feita em três toques:</p>
+    <ol class="install-passos">
+      <li>Toque no botão <strong>Compartilhar</strong> (o quadrado com a seta para cima).</li>
+      <li>Escolha <strong>“Adicionar à Tela de Início”</strong>.</li>
+      <li>Toque em <strong>“Adicionar”</strong> — o ícone <strong>Equip. T.I.</strong> aparece na tela inicial, abrindo como um app.</li>
+    </ol>
+    <div class="modal-acoes">
+      <button class="btn" type="button" onclick="pwaFecharIos()">Entendi</button>
+    </div>
   </div>
 </div>
 
@@ -2005,6 +2073,89 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   showView("inicio");
 });
+</script>
+<script>
+"use strict";
+/* ============================================================
+   PWA — aplicativo instalável (adição isolada; não altera o app)
+   - Registra o service worker (só em https ou localhost).
+   - Mostra o cartão "Instalar aplicativo" na tela inicial quando
+     o aparelho permite instalar; some se já estiver instalado
+     (modo standalone) ou se a pessoa dispensar o cartão.
+   ============================================================ */
+(function(){
+  var CHAVE_DISPENSA = "fichaEquipamento.installDismissed.v1";
+  var promptInstalacao = null;
+
+  if ("serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+       window.location.hostname === "localhost" ||
+       window.location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){ /* sem SW, o site segue normal */ });
+    });
+  }
+
+  function jaInstalado(){
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+           window.navigator.standalone === true;
+  }
+  function dispensado(){
+    try { return window.localStorage.getItem(CHAVE_DISPENSA) === "1"; }
+    catch(e){ return false; }
+  }
+  function ehIos(){
+    var ua = window.navigator.userAgent || "";
+    return /iPhone|iPad|iPod/i.test(ua) ||
+           (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+  }
+  function cartao(){ return document.getElementById("install-card"); }
+  function mostrarCartao(){
+    var el = cartao();
+    if (el && !jaInstalado() && !dispensado()) el.classList.remove("hidden");
+  }
+  function esconderCartao(){
+    var el = cartao();
+    if (el) el.classList.add("hidden");
+  }
+
+  // Android/Chrome: guarda o convite nativo e mostra o cartão.
+  window.addEventListener("beforeinstallprompt", function(event){
+    event.preventDefault();
+    promptInstalacao = event;
+    mostrarCartao();
+  });
+  window.addEventListener("appinstalled", function(){
+    promptInstalacao = null;
+    esconderCartao();
+  });
+
+  window.pwaInstalar = function(){
+    if (promptInstalacao) {
+      promptInstalacao.prompt();
+      if (promptInstalacao.userChoice) {
+        promptInstalacao.userChoice.then(function(escolha){
+          if (escolha && escolha.outcome === "accepted") esconderCartao();
+          promptInstalacao = null;
+        }).catch(function(){ promptInstalacao = null; });
+      }
+    } else if (ehIos()) {
+      var modal = document.getElementById("modal-instalar-ios");
+      if (modal) modal.classList.remove("hidden");
+    }
+  };
+  window.pwaDispensar = function(){
+    try { window.localStorage.setItem(CHAVE_DISPENSA, "1"); } catch(e){}
+    esconderCartao();
+  };
+  window.pwaFecharIos = function(){
+    var modal = document.getElementById("modal-instalar-ios");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  // iPhone/iPad não tem convite automático: mostra o cartão com instruções.
+  if (ehIos()) mostrarCartao();
+})();
 </script>
 </body>
 </html>
