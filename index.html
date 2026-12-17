@@ -440,7 +440,7 @@
   table.costs tbody tr:nth-child(even) td{background:#FAFBFC}
   .empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
   .empty-state svg{opacity:.55;filter:grayscale(.4)}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 11";display:block;text-align:center;
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 12";display:block;text-align:center;
     margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -514,7 +514,7 @@
   .sessao-chip{background:var(--inset);border-color:var(--line);color:var(--cream)}
   .sessao-chip::before{background:var(--accent)}
   main{max-width:1120px;padding:26px 24px 52px}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 11";border-top-color:var(--line);color:var(--faint)}
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 12";border-top-color:var(--line);color:var(--faint)}
 
   /* cartões */
   .card{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
@@ -855,7 +855,7 @@
     <button id="tab-nova" data-nav="nova" type="button" onclick="showView('nova')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
       Nova solicitação</button>
-    <button id="tab-painel" data-nav="painel" type="button" onclick="showView('painel')">
+    <button id="tab-painel" data-nav="painel" class="hidden" type="button" onclick="showView('painel')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
       Painel</button>
     <button id="tab-como" data-nav="como" type="button" onclick="showView('como')">
@@ -1150,7 +1150,7 @@
   <button data-nav="nova" type="button" onclick="showView('nova')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
     Nova</button>
-  <button data-nav="painel" type="button" onclick="showView('painel')">
+  <button data-nav="painel" class="hidden" type="button" onclick="showView('painel')">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
     Painel</button>
   <button data-nav="como" type="button" onclick="showView('como')">
@@ -1567,7 +1567,17 @@ function atualizarKpis(animar){
 }
 
 /* ---- navegação ---- */
-function showView(nome){
+function showView(nome, opcoes){
+  opcoes = opcoes || {};
+  /* Painel somente com sessao logada (Analise da T.I. ou da Gestao). */
+  if(nome === "painel" && !sessaoLogada()){
+    nome = "inicio";
+    if(!opcoes.semAvisoPainel){
+      setTimeout(function(){
+        toast("Faça login na Análise da T.I. ou Análise da Gestão para acessar o painel.", "erro");
+      }, 60);
+    }
+  }
   var titulos = {
     inicio: ["Início", "Escolha como você quer entrar."],
     acesso: ["Acesso restrito", "Faça login para continuar."],
@@ -2047,6 +2057,12 @@ function abrirDetalhe(id, opcoes){
 }
 function mostrarPainelRestaurando(){
   detalheHistoricoAtivo = false;
+  if(!sessaoLogada()){
+    /* Sem login (ex.: lider pelo link #s=): voltar vai ao inicio. */
+    painelScrollY = null;
+    showView("inicio", {semAvisoPainel:true});
+    return;
+  }
   if(window.location.hash && window.location.hash.indexOf("#s=") === 0 &&
      window.history && window.history.replaceState){
     try {
@@ -2060,6 +2076,22 @@ function mostrarPainelRestaurando(){
     painelScrollY = null;
     requestAnimationFrame(function(){ window.scrollTo(0, y); });
   }
+}
+function voltarAoInicio(){
+  detalheHistoricoAtivo = false;
+  painelScrollY = null;
+  if(window.history && window.history.replaceState){
+    try {
+      window.history.replaceState({fichaView:"inicio"}, "",
+        window.location.pathname + window.location.search);
+    } catch(e){}
+  }
+  showView("inicio", {semAvisoPainel:true});
+}
+function botaoVoltarDetalhe(){
+  return sessaoLogada()
+    ? '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoPainel()">← Voltar ao painel</button>'
+    : '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoInicio()">← Voltar ao início</button>';
 }
 function voltarAoPainel(){
   var estado = window.history ? window.history.state : null;
@@ -2118,8 +2150,23 @@ function atualizarFerramentasTI(){
   var els = document.querySelectorAll(".ti-admin-only");
   for(var i=0;i<els.length;i++){ els[i].classList.toggle("hidden", !mostrar); }
 }
+function sessaoLogada(){
+  return desbloqueado("ti") || desbloqueado("paulo");
+}
+/* Item Painel do menu (lateral e inferior): so aparece logado. */
+function atualizarNavPainel(){
+  var mostrar = sessaoLogada();
+  var els = document.querySelectorAll('[data-nav="painel"]');
+  for(var i=0;i<els.length;i++){ els[i].classList.toggle("hidden", !mostrar); }
+}
 function atualizarSessao(){
   atualizarFerramentasTI();
+  atualizarNavPainel();
+  /* Se a sessao acabou (Sair/Bloquear) estando no painel, volta ao inicio. */
+  var painel = $("view-painel");
+  if(!sessaoLogada() && painel && !painel.classList.contains("hidden")){
+    showView("inicio", {semAvisoPainel:true});
+  }
   var logados = acessosLogados();
   var nomes = logados.map(function(role){ return ACESSOS[role].nome; }).join(" · ");
   var caixa = $("sessao-box");
@@ -2281,7 +2328,7 @@ async function confirmarExclusao(event){
         window.location.pathname + window.location.search);
     } catch(e){}
   }
-  if(doDetalhe){ detalheHistoricoAtivo = false; painelScrollY = null; showView("painel"); }
+  if(doDetalhe){ detalheHistoricoAtivo = false; painelScrollY = null; showView(sessaoLogada() ? "painel" : "inicio", {semAvisoPainel:true}); }
   else { renderPainel(); atualizarKpis(false); }
   atualizarInicio();
   toast("Solicitação " + codigo + " excluída.");
@@ -2349,7 +2396,7 @@ function bloquearAcesso(){
 function renderDetalhe(){
   var req = getReq(currentId);
   if(!req){ $("detalhe-card").innerHTML = '<div class="card">' +
-    '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoPainel()">← Voltar ao painel</button>' +
+    botaoVoltarDetalhe() +
     '<p>Solicitação não encontrada.</p></div>'; return; }
   var idx = etapaIndex(req);
   var passos = ["Solicitação","Análise da T.I.","Análise da Gestão"];
@@ -2362,7 +2409,7 @@ function renderDetalhe(){
     }).join("") + '</div>';
 
   var h = '<div class="card detail-head">' +
-    '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoPainel()">← Voltar ao painel</button>' +
+    botaoVoltarDetalhe() +
     '<div class="detail-title"><div>' +
     '<h2>Solicitação ' + esc(req.numero) + '</h2>' +
     '<p class="muted">' + esc(req.equipamento) + ' · ' + esc(req.unidade) + ' · ' + esc(req.lider) + ' · ' + fmtData(req.data) +
@@ -3254,7 +3301,7 @@ document.addEventListener("DOMContentLoaded", function(){
         currentId = req.id;
         if(window.history && window.history.replaceState){
           try {
-            window.history.replaceState({fichaView:"painel"}, "",
+            window.history.replaceState({fichaView: sessaoLogada() ? "painel" : "inicio"}, "",
               window.location.pathname + window.location.search);
           } catch(e){}
         }
