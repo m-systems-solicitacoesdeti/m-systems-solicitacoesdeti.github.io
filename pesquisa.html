@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b4a">
+<title>Pesquisa de Satisfação — T.I.</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4efe7;color:#17323c;min-height:100vh}
+  header{background:linear-gradient(135deg,#0b3b4a,#0e5a6d);color:#fff;padding:34px 20px 30px;text-align:center}
+  header .badge{display:inline-block;background:rgba(201,162,39,.18);color:#e8c766;border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+  header h1{font-size:28px;line-height:1.2}
+  header p{margin-top:8px;color:#cfe3e8;font-size:15px}
+  main{max-width:640px;margin:-18px auto 40px;padding:0 16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(11,59,74,.12);padding:24px 22px;margin-bottom:16px}
+  .card h2{font-size:17px;color:#0b3b4a;margin-bottom:4px}
+  .card .hint{font-size:13px;color:#6b828b;margin-bottom:16px}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  label .opt{font-weight:400;color:#8aa0a8;font-size:12px}
+  input[type=text],select,textarea{width:100%;border:1.5px solid #d8e2e5;border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;background:#fbfdfd;color:#17323c}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#0e5a6d}
+  textarea{resize:vertical;min-height:84px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid #d8e2e5;background:#fbfdfd;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit;color:#17323c}
+  .chip.sel{background:#0b3b4a;color:#fff;border-color:#0b3b4a}
+  .q{padding:14px 0;border-bottom:1px solid #eef3f4}
+  .q:last-child{border-bottom:none}
+  .q p{font-size:15px;font-weight:600}
+  .q small{display:block;font-weight:400;color:#6b828b;font-size:13px;margin-top:2px}
+  .stars{display:flex;gap:6px;margin-top:8px}
+  .star{font-size:34px;line-height:1;background:none;border:none;cursor:pointer;color:#d9dee0;padding:2px}
+  .star.on{color:#c9a227}
+  .nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:10px}
+  .nps button{padding:11px 0;border:1.5px solid #d8e2e5;background:#fbfdfd;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;color:#17323c}
+  .nps button.sel{background:#c9a227;border-color:#c9a227;color:#fff}
+  .nps-labels{display:flex;justify-content:space-between;font-size:12px;color:#8aa0a8;margin-top:6px}
+  .send{width:100%;background:linear-gradient(135deg,#0b3b4a,#0e5a6d);color:#fff;border:none;border-radius:14px;padding:17px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+  .alt{display:block;text-align:center;margin-top:12px;font-size:14px;color:#0e5a6d}
+  .err{display:none;background:#fdecec;color:#9b2c2c;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  #ok{display:none;text-align:center;padding:44px 24px}
+  #ok .big{font-size:56px}
+  #ok h2{font-size:24px;margin:12px 0 8px;color:#0b3b4a}
+  #ok p{color:#5b737c;font-size:15px;line-height:1.5}
+  footer{text-align:center;color:#93a7ad;font-size:12px;padding:0 20px 34px}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Equipe de T.I.</span>
+  <h1>Pesquisa de Satisfação</h1>
+  <p>Sua opinião ajuda a melhorar nosso atendimento.<br>Leva menos de 1 minuto.</p>
+</header>
+<main>
+  <form id="form" novalidate>
+    <div class="err" id="err"></div>
+    <section class="card">
+      <h2>Sobre você</h2>
+      <p class="hint">O nome é opcional — pode responder de forma anônima.</p>
+      <label>Unidade *</label>
+      <div class="chips" id="unidade">
+        <button type="button" class="chip">Bodega</button>
+        <button type="button" class="chip">Micale</button>
+        <button type="button" class="chip">Janga Praia</button>
+        <button type="button" class="chip">Janga Parque</button>
+        <button type="button" class="chip">Janga Maceió</button>
+        <button type="button" class="chip">Administrativo</button>
+      </div>
+      <label>Seu nome <span class="opt">(opcional)</span></label>
+      <input type="text" id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+      <label>Setor <span class="opt">(opcional)</span></label>
+      <input type="text" id="setor" placeholder="Ex.: Salão, Cozinha, Caixa, Financeiro">
+      <label>Você está avaliando *</label>
+      <div class="chips" id="tipo">
+        <button type="button" class="chip">Atendimento de chamado</button>
+        <button type="button" class="chip">Visita preventiva</button>
+        <button type="button" class="chip">Outro atendimento</button>
+      </div>
+      <label>Quem te atendeu?</label>
+      <div class="chips" id="tecnico">
+        <button type="button" class="chip">David</button>
+        <button type="button" class="chip">Victor</button>
+        <button type="button" class="chip">Os dois</button>
+        <button type="button" class="chip">Não sei</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Como foi o atendimento?</h2>
+      <p class="hint">Toque nas estrelas: 1 = muito ruim, 5 = excelente.</p>
+      <div id="perguntas"></div>
+    </section>
+    <section class="card">
+      <h2>Recomendação</h2>
+      <p class="hint">De 0 a 10, quanto você recomendaria o atendimento da nossa T.I. para um colega?</p>
+      <div class="nps" id="nps"></div>
+      <div class="nps-labels"><span>Não recomendaria</span><span>Recomendaria com certeza</span></div>
+    </section>
+    <section class="card">
+      <h2>Quer contar mais?</h2>
+      <label>O que foi bem feito? <span class="opt">(opcional)</span></label>
+      <textarea id="elogio" placeholder="Um elogio, um agradecimento..."></textarea>
+      <label>O que podemos melhorar? <span class="opt">(opcional)</span></label>
+      <textarea id="melhoria" placeholder="Sugestões, reclamações, ideias..."></textarea>
+    </section>
+    <button class="send" type="submit">Enviar avaliação</button>
+    <a class="alt" href="#" id="emailAlt">Prefiro enviar por e-mail</a>
+  </form>
+  <section class="card" id="ok">
+    <div class="big">✅</div>
+    <h2>Obrigado pela avaliação!</h2>
+    <p>Sua resposta foi preparada para envio à equipe de T.I.<br>É só confirmar o envio na tela que abriu.</p>
+  </section>
+</main>
+<footer>Pesquisa de satisfação da equipe de T.I. — suas respostas ajudam a melhorar o atendimento nas unidades.</footer>
+<script>
+"use strict";
+var PERGUNTAS = [
+  ["rapidez", "Rapidez no atendimento", "Tempo de resposta e de chegada até você"],
+  ["resolucao", "Resolução do problema", "O problema foi resolvido de verdade?"],
+  ["comunicacao", "Comunicação", "Clareza ao explicar o que estava acontecendo"],
+  ["cordialidade", "Cordialidade e comportamento", "Educação, paciência e respeito durante o atendimento"],
+  ["postura", "Postura profissional", "Comportamento durante a visita à unidade (visitas preventivas e atendimentos presenciais)"],
+  ["organizacao", "Organização", "Cuidado com o local, equipamentos e limpeza ao terminar"],
+  ["geral", "Satisfação geral", "No conjunto, como você avalia nosso atendimento?"]
+];
+var estado = { unidade:"", tipo:"", tecnico:"", nps:null, notas:{} };
+var perguntasEl = document.getElementById("perguntas");
+PERGUNTAS.forEach(function(p){
+  var div = document.createElement("div"); div.className = "q";
+  div.innerHTML = "<p>" + p[1] + "<small>" + p[2] + "</small></p>";
+  var stars = document.createElement("div"); stars.className = "stars";
+  for(var i=1;i<=5;i++){
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "star"; b.textContent = "★";
+      b.setAttribute("aria-label", n + " estrela(s) — " + p[1]);
+      b.onclick = function(){
+        estado.notas[p[0]] = n;
+        Array.prototype.forEach.call(stars.children, function(s, idx){ s.classList.toggle("on", idx < n); });
+      };
+      stars.appendChild(b);
+    })(i);
+  }
+  div.appendChild(stars);
+  perguntasEl.appendChild(div);
+});
+function chips(id, campo){
+  var el = document.getElementById(id);
+  Array.prototype.forEach.call(el.children, function(c){
+    c.onclick = function(){
+      Array.prototype.forEach.call(el.children, function(x){ x.classList.remove("sel"); });
+      c.classList.add("sel");
+      estado[campo] = c.textContent.trim();
+    };
+  });
+}
+chips("unidade","unidade"); chips("tipo","tipo"); chips("tecnico","tecnico");
+var npsEl = document.getElementById("nps");
+for(var n=0;n<=10;n++){
+  (function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = v;
+    b.onclick = function(){
+      estado.nps = v;
+      Array.prototype.forEach.call(npsEl.children, function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel");
+    };
+    npsEl.appendChild(b);
+  })(n);
+}
+function montarTexto(){
+  var nome = document.getElementById("nome").value.trim();
+  var setor = document.getElementById("setor").value.trim();
+  var elogio = document.getElementById("elogio").value.trim();
+  var melhoria = document.getElementById("melhoria").value.trim();
+  var linhas = ["*Pesquisa de Satisfação — T.I.*", ""];
+  linhas.push("Unidade: " + estado.unidade);
+  if(nome) linhas.push("Nome: " + nome);
+  if(setor) linhas.push("Setor: " + setor);
+  linhas.push("Avaliando: " + estado.tipo);
+  if(estado.tecnico) linhas.push("Atendido por: " + estado.tecnico);
+  linhas.push("");
+  PERGUNTAS.forEach(function(p){
+    var nota = estado.notas[p[0]];
+    linhas.push(p[1] + ": " + (nota ? nota + "/5 " + "★".repeat(nota) : "não avaliado"));
+  });
+  linhas.push("");
+  linhas.push("Recomendação (0 a 10): " + (estado.nps === null ? "não avaliado" : estado.nps));
+  if(elogio){ linhas.push(""); linhas.push("O que foi bem feito: " + elogio); }
+  if(melhoria){ linhas.push(""); linhas.push("O que melhorar: " + melhoria); }
+  return linhas.join("\n");
+}
+function validar(){
+  var faltando = [];
+  if(!estado.unidade) faltando.push("a unidade");
+  if(!estado.tipo) faltando.push("o que você está avaliando");
+  if(!estado.notas.geral) faltando.push("a satisfação geral (estrelas)");
+  var err = document.getElementById("err");
+  if(faltando.length){
+    err.textContent = "Falta preencher: " + faltando.join(", ") + ".";
+    err.style.display = "block";
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+    return false;
+  }
+  err.style.display = "none";
+  return true;
+}
+function concluir(){
+  document.getElementById("form").style.display = "none";
+  document.getElementById("ok").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!validar()) return;
+  var texto = encodeURIComponent(montarTexto());
+  window.open("https://wa.me/5582994107877?text=" + texto, "_blank");
+  concluir();
+});
+document.getElementById("emailAlt").addEventListener("click", function(e){
+  e.preventDefault();
+  if(!validar()) return;
+  var assunto = encodeURIComponent("Pesquisa de Satisfação — T.I. (" + estado.unidade + ")");
+  var corpo = encodeURIComponent(montarTexto().replace(/\*/g, ""));
+  window.location.href = "mailto:ti@grupocevar.com?subject=" + assunto + "&body=" + corpo;
+  concluir();
+});
+</script>
+</body>
+</html>
