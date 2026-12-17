@@ -440,7 +440,7 @@
   table.costs tbody tr:nth-child(even) td{background:#FAFBFC}
   .empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
   .empty-state svg{opacity:.55;filter:grayscale(.4)}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 9";display:block;text-align:center;
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 10";display:block;text-align:center;
     margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -514,7 +514,7 @@
   .sessao-chip{background:var(--inset);border-color:var(--line);color:var(--cream)}
   .sessao-chip::before{background:var(--accent)}
   main{max-width:1120px;padding:26px 24px 52px}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 9";border-top-color:var(--line);color:var(--faint)}
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 10";border-top-color:var(--line);color:var(--faint)}
 
   /* cartões */
   .card{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
@@ -700,6 +700,8 @@
   .tl-date{color:var(--muted)} .tl-body p{color:var(--muted)}
   .step-card{background:linear-gradient(180deg,var(--panel2),var(--card));border-color:var(--line);border-radius:20px;box-shadow:var(--shadow)}
   .step-card h4{color:var(--cream)} .step-card p{color:var(--muted)}
+  .btn-voltar{margin:0 0 18px;min-height:44px;padding:10px 20px;font-size:13.5px}
+  .btn-voltar:focus-visible{outline:none;box-shadow:var(--ring);border-color:rgba(94,234,212,.55)}
 
   /* login / modo / modal / toast */
   .login-box{background:linear-gradient(180deg,var(--panel2),var(--card));border-color:var(--line);border-radius:22px;box-shadow:var(--shadow)}
@@ -1519,7 +1521,16 @@ function showView(nome){
   atualizarBadgeModo();
   atualizarSessao();
   if(nome === "inicio"){ atualizarInicio(); }
-  if(nome === "painel"){ renderPainel(); atualizarKpis(true); buscarCentral(); atualizarBarraAcesso(); }
+  if(nome === "painel"){
+    /* Chegar ao painel pelo menu substitui o estado do detalhe,
+       para o próximo "voltar" não reabrir a solicitação anterior. */
+    if(typeof detalheHistoricoAtivo !== "undefined" && detalheHistoricoAtivo &&
+       window.history && window.history.state && window.history.state.fichaView === "detalhe"){
+      try { window.history.replaceState({fichaView:"painel"}, "", window.location.pathname + window.location.search); } catch(e){}
+      detalheHistoricoAtivo = false;
+    }
+    renderPainel(); atualizarKpis(true); buscarCentral(); atualizarBarraAcesso();
+  }
   window.scrollTo(0,0);
 }
 
@@ -1932,13 +1943,69 @@ function importarLinks(){
 
 /* ---- detalhe ---- */
 var editandoAnalise = false;
-function abrirDetalhe(id){
+/* Contexto do painel ao abrir o detalhe: voltar restaura a visão
+   (Lista/Kanban salva), busca/filtros (ficam no DOM) e a rolagem. */
+var painelScrollY = null;
+var detalheHistoricoAtivo = false;
+function abrirDetalhe(id, opcoes){
+  opcoes = opcoes || {};
+  var painel = $("view-painel");
+  if(painel && !painel.classList.contains("hidden")){
+    painelScrollY = window.scrollY || window.pageYOffset || 0;
+  }
   currentId = id;
   editandoEtapa1 = false;
   editandoAnalise = false;
   renderDetalhe();
   showView("detalhe");
+  /* Botão voltar do navegador: empilha um estado do detalhe para o
+     "voltar" cair no painel, sem tocar no formato #s= dos links. */
+  if(!opcoes.semHistorico && window.history && window.history.pushState){
+    try {
+      window.history.pushState({fichaView:"detalhe", id:id}, "",
+        window.location.pathname + window.location.search);
+      detalheHistoricoAtivo = true;
+    } catch(e){ detalheHistoricoAtivo = false; }
+  } else if(opcoes.semHistorico){
+    detalheHistoricoAtivo = true;
+  }
 }
+function mostrarPainelRestaurando(){
+  detalheHistoricoAtivo = false;
+  if(window.location.hash && window.location.hash.indexOf("#s=") === 0 &&
+     window.history && window.history.replaceState){
+    try {
+      window.history.replaceState({fichaView:"painel"}, "",
+        window.location.pathname + window.location.search);
+    } catch(e){}
+  }
+  showView("painel");
+  if(painelScrollY !== null){
+    var y = painelScrollY;
+    painelScrollY = null;
+    requestAnimationFrame(function(){ window.scrollTo(0, y); });
+  }
+}
+function voltarAoPainel(){
+  var estado = window.history ? window.history.state : null;
+  if(detalheHistoricoAtivo && estado && estado.fichaView === "detalhe"){
+    window.history.back(); /* popstate mostra o painel restaurando o contexto */
+    return;
+  }
+  mostrarPainelRestaurando();
+}
+window.addEventListener("popstate", function(event){
+  var estado = event.state;
+  if(estado && estado.fichaView === "detalhe" && estado.id){
+    abrirDetalhe(estado.id, {semHistorico:true});
+    return;
+  }
+  /* Estado do painel, estado inicial (null) ou qualquer outro:
+     se o detalhe está aberto, voltar significa painel. */
+  if(!$("view-detalhe").classList.contains("hidden")){
+    mostrarPainelRestaurando();
+  }
+});
 function etapaIndex(req){
   if(req.direcao || req.status === "Aprovada" || req.status === "Não aprovada" || req.status === "Atendida por estoque") return 4; /* concluída: 3 etapas feitas */
   if(req.status === "Devolvida para ajuste") return 2;
@@ -2132,11 +2199,14 @@ async function confirmarExclusao(event){
   save();
   fecharModalExcluir();
   if(currentId === req.id) currentId = null;
-  if(window.location.hash && window.location.hash.indexOf("#s=") === 0 &&
-     window.history && window.history.replaceState){
-    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  if(window.history && window.history.replaceState &&
+     ((window.location.hash && window.location.hash.indexOf("#s=") === 0) || doDetalhe)){
+    try {
+      window.history.replaceState({fichaView:"painel"}, "",
+        window.location.pathname + window.location.search);
+    } catch(e){}
   }
-  if(doDetalhe){ showView("painel"); }
+  if(doDetalhe){ detalheHistoricoAtivo = false; painelScrollY = null; showView("painel"); }
   else { renderPainel(); atualizarKpis(false); }
   atualizarInicio();
   toast("Solicitação " + codigo + " excluída.");
@@ -2203,7 +2273,9 @@ function bloquearAcesso(){
 }
 function renderDetalhe(){
   var req = getReq(currentId);
-  if(!req){ $("detalhe-card").innerHTML = '<div class="card"><p>Solicitação não encontrada.</p></div>'; return; }
+  if(!req){ $("detalhe-card").innerHTML = '<div class="card">' +
+    '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoPainel()">← Voltar ao painel</button>' +
+    '<p>Solicitação não encontrada.</p></div>'; return; }
   var idx = etapaIndex(req);
   var passos = ["Solicitação","Análise da T.I.","Análise da Gestão"];
   var progresso = Math.round((Math.min(idx - 1, 2) / 2) * 100);
@@ -2214,7 +2286,9 @@ function renderDetalhe(){
       return '<div class="step ' + cls + '"><span class="step-dot">' + marca + '</span><span class="step-label">' + p + '</span></div>';
     }).join("") + '</div>';
 
-  var h = '<div class="card detail-head"><div class="detail-title"><div>' +
+  var h = '<div class="card detail-head">' +
+    '<button class="btn small secondary btn-voltar" type="button" onclick="voltarAoPainel()">← Voltar ao painel</button>' +
+    '<div class="detail-title"><div>' +
     '<h2>Solicitação ' + esc(req.numero) + '</h2>' +
     '<p class="muted">' + esc(req.equipamento) + ' · ' + esc(req.unidade) + ' · ' + esc(req.lider) + ' · ' + fmtData(req.data) +
     (req.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</p></div>' +
@@ -2592,7 +2666,10 @@ document.addEventListener("DOMContentLoaded", function(){
         }
         currentId = req.id;
         if(window.history && window.history.replaceState){
-          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          try {
+            window.history.replaceState({fichaView:"painel"}, "",
+              window.location.pathname + window.location.search);
+          } catch(e){}
         }
         abrirDetalhe(req.id);
         return;
