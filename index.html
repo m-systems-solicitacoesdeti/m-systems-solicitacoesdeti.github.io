@@ -576,7 +576,7 @@
       <div>
         <h2 id="page-title">Início</h2>
         <p id="page-subtitle">Escolha como você quer entrar.</p>
-        <span id="modo-badge" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
+        <span id="modo-badge" class="modo-badge modo-local">Modo local — T.I. notificada automaticamente</span>
       </div>
       <div class="topbar-acoes">
       <span id="sessao-chip" class="sessao-chip hidden" aria-live="polite"></span>
@@ -598,7 +598,7 @@
       <span class="home-logo"><img id="home-logo" alt="Solicitação de Equipamento"></span>
       <h2>Solicitação de Equipamento</h2>
       <p>Escolha o seu acesso para continuar. Líderes fazem a solicitação sem login; cada etapa de análise entra com o seu usuário e senha.</p>
-      <span id="modo-badge-home" class="modo-badge modo-local">Modo local — envie o link por e-mail</span>
+      <span id="modo-badge-home" class="modo-badge modo-local">Modo local — T.I. notificada automaticamente</span>
     </div>
     <div class="access-grid">
       <button class="access-card" type="button" onclick="showView('nova')">
@@ -652,7 +652,7 @@
       <p class="muted">Preencha os campos abaixo. Os campos com <span style="color:#C62F2F">*</span> são obrigatórios.</p>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="#2F5D7A"/></svg>
-        <div id="nota-modo"><strong>Sem login:</strong> depois de enviar, copie o link da solicitação e envie para a T.I. por e-mail para ela avançar. Este sistema não tem servidor central: a solicitação só chega à T.I. quando você compartilha o link.</div>
+        <div id="nota-modo"><strong>Sem login:</strong> ao finalizar, a T.I. é notificada automaticamente por e-mail, com os dados e o link da solicitação. Você não precisa enviar nada.</div>
       </div>
       <div id="form-erros" class="error" role="alert"></div>
 
@@ -731,14 +731,9 @@
         <div class="ok-ico">✓</div>
         <h3>Solicitação enviada com sucesso!</h3>
         <p class="muted" style="margin:0">Solicitação <span class="conf-num" id="conf-numero"></span></p>
-        <p>Status: <strong>Aguardando Análise da T.I.</strong> — agora envie o link abaixo para a T.I. (David) por e-mail, para a solicitação avançar para a análise.</p>
-        <div class="linkbox">
-          <input type="text" id="conf-link" readonly aria-label="Link da solicitação">
-          <button class="btn small" type="button" onclick="copiarTexto(document.getElementById('conf-link').value,'Link copiado!')">Copiar link</button>
-        </div>
-        <button class="btn" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>
-        <button class="btn btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>
-        <button class="btn ghost" type="button" onclick="abrirDetalhe(currentId)">Ver solicitação</button>
+        <p>Status: <strong>Aguardando Análise da T.I.</strong></p>
+        <p class="muted">A T.I. foi notificada automaticamente e dará andamento à análise. Guarde o código acima para acompanhar a solicitação.</p>
+        <button class="btn" type="button" onclick="abrirDetalhe(currentId)">Ver solicitação</button>
         <button class="btn ghost" type="button" onclick="showView('inicio')">Voltar ao início</button>
       </div>
     </div>
@@ -826,7 +821,7 @@
       </div>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        <div><strong>O link é o que faz a solicitação andar.</strong> Este sistema é hospedado numa página estática e <strong>não tem servidor central</strong> (o líder entra sem login; Análise da T.I., Análise da Gestão e Direção têm login próprio): o que o líder preenche fica salvo no aparelho dele. Para a solicitação chegar à T.I., o líder precisa <strong>enviar o link da solicitação para a T.I. por e-mail</strong> (botão na confirmação e no detalhe). Quem abre o link vê a solicitação, ela fica salva no aparelho dele e ele pode avançar a próxima etapa. O mesmo vale da Análise da T.I. para a Análise da Gestão, e da Gestão para a Direção. Depois de cada etapa, envie o link atualizado para a próxima pessoa.</div>
+        <div><strong>A T.I. é notificada automaticamente.</strong> Ao finalizar a solicitação, o líder não precisa enviar nada: a T.I. recebe um e-mail automático com os dados e o link da solicitação. Nas etapas seguintes (Análise da T.I. → Análise da Gestão → Direção), o repasse continua pelo link atualizado disponível no detalhe da solicitação — depois de cada etapa, envie esse link para a próxima pessoa.</div>
       </div>
       <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
     </div>
@@ -1080,13 +1075,13 @@ function atualizarBadgeModo(){
       badge.textContent = "Banco central ativo";
       badge.className = "modo-badge modo-central";
     } else {
-      badge.textContent = "Modo local — envie o link por e-mail";
+      badge.textContent = "Modo local — T.I. notificada automaticamente";
       badge.className = "modo-badge modo-local";
     }
   });
   var nota = $("nota-modo");
   if(nota && centralAtivo()){
-    nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central e aparece automaticamente no painel da T.I. Você também pode copiar o link e enviar para a T.I. por e-mail.";
+    nota.innerHTML = "<strong>Sem login:</strong> ao enviar, a solicitação é salva no banco central, aparece automaticamente no painel da T.I. e a T.I. é notificada por e-mail.";
   }
 }
 function logHist(req, etapa, responsavel, acao){
@@ -1250,7 +1245,7 @@ function showView(nome){
   var titulos = {
     inicio: ["Início", "Escolha como você quer entrar."],
     acesso: ["Acesso restrito", "Faça login para continuar."],
-    nova: ["Nova solicitação", "Preencha a ficha e envie o link para a T.I."],
+    nova: ["Nova solicitação", "Preencha a ficha — ao finalizar, a T.I. é notificada automaticamente."],
     painel: ["Painel de solicitações", "Acompanhe o status de cada solicitação neste aparelho."],
     como: ["Como funciona", "O fluxo da ficha, do líder até a direção."],
     detalhe: ["Detalhe da solicitação", "Etapas, custos, análise da gestão e histórico."]
@@ -1483,10 +1478,9 @@ function salvarNova(event){
   currentId = req.id;
   $("f-numero").value = req.numero;
   $("conf-numero").textContent = req.numero;
-  $("conf-link").value = shareLink(req);
   $("confirmacao").classList.remove("hidden");
   $("confirmacao").scrollIntoView({behavior:"smooth"});
-  toast("Solicitação " + req.numero + " criada. Envie o link para a T.I.");
+  toast("Solicitação " + req.numero + " enviada com sucesso! A T.I. foi notificada.");
   return false;
 }
 

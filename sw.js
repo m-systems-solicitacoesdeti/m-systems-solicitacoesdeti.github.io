@@ -7,7 +7,7 @@
    Ao publicar uma versão nova do app, incremente a versão do cache abaixo. */
 "use strict";
 
-var CACHE = "ficha-equipamento-v3";
+var CACHE = "ficha-equipamento-v4";
 var PRECACHE = [
   "./",
   "./index.html",
