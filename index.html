@@ -108,8 +108,27 @@
   .card h3{margin:0;color:var(--navy-deep);font-size:15.5px;font-weight:750}
   .muted{color:var(--muted);font-size:13.5px}
   .hidden{display:none !important}
-  .error{color:var(--bad);font-size:13.5px;font-weight:600;margin-top:8px}
+  .error{color:#8C1D1D;font-size:14.5px;font-weight:650;margin:16px 0 4px;line-height:1.55;
+    background:linear-gradient(135deg,#FDECEC,#FBE0E0);border:1.5px solid #E8A0A0;border-left:6px solid var(--bad);
+    border-radius:14px;padding:15px 17px;box-shadow:0 12px 26px -16px rgba(198,47,47,.55)}
   .error:empty{display:none}
+  .error .erro-titulo{display:flex;align-items:flex-start;gap:10px;font-size:15.5px;font-weight:800;color:#8C1D1D}
+  .error .erro-ico{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;margin-top:1px}
+  .error .erro-sub{display:block;margin:5px 0 0 34px;font-weight:600;color:#A33A3A;font-size:13.5px}
+  /* validação visível: campo faltante destacado em vermelho */
+  .field-invalid{border-color:var(--bad) !important;background:#FFF5F5 !important;
+    box-shadow:0 0 0 4px rgba(198,47,47,.16) !important}
+  label.label-invalid{color:var(--bad) !important}
+  .choice.choice-invalid{border:1.5px solid var(--bad);background:#FFF5F5;border-radius:16px;
+    padding:11px;box-shadow:0 0 0 4px rgba(198,47,47,.13)}
+  .choice.choice-invalid label{border-color:#E8A0A0}
+  .campo-erro{display:flex;align-items:center;gap:7px;color:var(--bad);font-size:13px;font-weight:750;margin:7px 0 0;line-height:1.4}
+  .campo-erro::before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:var(--bad);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+  @keyframes shakeX{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}
+    30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .shake{animation:shakeX .45s ease both}
   .note{display:flex;gap:12px;background:linear-gradient(135deg,#EAF2FA,#F2F8FC);border:1px solid #CBE0F2;border-radius:15px;padding:15px 17px;font-size:13.5px;margin:16px 0 6px;color:#274A66;line-height:1.6}
   .note svg{flex:none;margin-top:1px}
   .note strong{color:var(--navy)}
@@ -498,7 +517,8 @@
   @media print{
     body{background:#fff}
     body::before{display:none}
-    .sidebar,.topbar,.bottom-nav,main,#toast-wrap,.modal-backdrop,.no-print{display:none !important}
+    .sidebar,.topbar,.bottom-nav,main,#toast-wrap,.modal-backdrop,.no-print,.error,.campo-erro{display:none !important}
+    .field-invalid,.choice.choice-invalid{border-color:transparent !important;background:none !important;box-shadow:none !important}
     .content{margin:0}
     #print-area{display:block !important;color:#000;font-size:12px;padding:0}
     #print-area h1{font-size:18px;color:#16324F;margin:0}
@@ -636,7 +656,7 @@
       </div>
       <div id="form-erros" class="error" role="alert"></div>
 
-      <form id="form-nova" onsubmit="return salvarNova(event)">
+      <form id="form-nova" novalidate onsubmit="return salvarNova(event)">
         <div class="form-section">
           <div class="form-section-head"><span class="fs-num">1</span><h3>Quem solicita</h3></div>
           <div class="row">
@@ -843,7 +863,7 @@
     <h3 id="modal-excluir-titulo">Excluir solicitação</h3>
     <p class="modal-aviso" id="modal-excluir-aviso">A exclusão é <strong>definitiva e não pode ser desfeita</strong>. Somente o usuário da <strong>Análise da T.I.</strong> pode excluir — confirme com usuário e senha.</p>
     <div class="modal-resumo" id="modal-excluir-resumo"></div>
-    <form onsubmit="confirmarExclusao(event)">
+    <form novalidate onsubmit="confirmarExclusao(event)">
       <label for="excl-user">Usuário</label>
       <input type="text" id="excl-user" autocomplete="username" required>
       <label for="excl-pass">Senha</label>
@@ -1271,11 +1291,144 @@ function initFormNova(){
 }
 function limparFormNova(){
   $("form-nova").reset();
+  limparValidacao($("form-nova"));
+  $("form-erros").innerHTML = "";
   $("confirmacao").classList.add("hidden");
   $("f-equip-outro-wrap").classList.add("hidden");
   $("f-urgencia-wrap").classList.add("hidden");
   initFormNova();
 }
+
+/* ---- validação visível: banner + campo destacado em vermelho ---- */
+function grupoChoice(nome){
+  var r = document.querySelector('input[name="' + nome + '"]');
+  return r ? r.closest(".choice") : null;
+}
+function rotuloDoCampo(el){
+  if(!el) return "";
+  var lab = el.id ? document.querySelector('label[for="' + el.id + '"]') : null;
+  if(!lab && el.classList && el.classList.contains("choice")){
+    var prev = el.previousElementSibling;
+    if(prev && prev.tagName === "LABEL") lab = prev;
+  }
+  return lab ? lab.textContent.replace(/\*/g, "").trim() : "";
+}
+function limparValidacao(escopo){
+  if(!escopo) return;
+  escopo.querySelectorAll(".campo-erro").forEach(function(e){ e.remove(); });
+  escopo.querySelectorAll(".field-invalid").forEach(function(e){
+    e.classList.remove("field-invalid"); e.removeAttribute("aria-invalid"); e.removeAttribute("aria-describedby");
+  });
+  escopo.querySelectorAll(".choice-invalid").forEach(function(e){ e.classList.remove("choice-invalid"); });
+  escopo.querySelectorAll(".label-invalid").forEach(function(e){ e.classList.remove("label-invalid"); });
+}
+function atualizarBannerErros(banner, escopo){
+  if(!banner) return;
+  var restantes = [];
+  escopo.querySelectorAll(".campo-erro").forEach(function(e){
+    if(e.dataset.rotulo) restantes.push(e.dataset.rotulo);
+  });
+  if(!restantes.length){ banner.innerHTML = ""; return; }
+  banner.innerHTML = '<span class="erro-titulo"><span class="erro-ico">!</span><span>Faltou preencher: ' +
+    restantes.map(esc).join(", ") + '</span></span>' +
+    '<span class="erro-sub">Confira ' + (restantes.length === 1 ? "o campo destacado" : "os " + restantes.length + " campos destacados") +
+    ' em vermelho abaixo e preencha para continuar.</span>';
+}
+function campoPreenchido(item){
+  if(item.grupo){
+    return !!document.querySelector('input[name="' + item.grupo + '"]:checked');
+  }
+  var el = item.alvo;
+  if(!el) return true;
+  var v = (el.value || "").trim();
+  if(!v) return false;
+  if(item.minimo != null){
+    var n = parseFloat(String(v).replace(",", "."));
+    return !isNaN(n) && n >= item.minimo;
+  }
+  return true;
+}
+function mostrarErrosValidacao(banner, escopo, itens){
+  limparValidacao(escopo);
+  if(!itens.length){ if(banner) banner.innerHTML = ""; return true; }
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  itens.forEach(function(item, i){
+    var alvo = item.grupo ? grupoChoice(item.grupo) : item.alvo;
+    if(!alvo) return;
+    item._alvo = alvo;
+    var rotulo = item.rotulo || rotuloDoCampo(alvo);
+    item._rotulo = rotulo;
+    var msg = document.createElement("p");
+    msg.className = "campo-erro";
+    msg.id = "erro-campo-" + (alvo.id || item.grupo || i);
+    msg.dataset.rotulo = rotulo;
+    msg.textContent = item.msg || ("Preencha este campo: " + rotulo + ".");
+    alvo.insertAdjacentElement("afterend", msg);
+    var lab = alvo.id ? document.querySelector('label[for="' + alvo.id + '"]') : null;
+    if(!lab && alvo.previousElementSibling && alvo.previousElementSibling.tagName === "LABEL")
+      lab = alvo.previousElementSibling;
+    if(lab) lab.classList.add("label-invalid");
+    if(item.grupo){
+      alvo.classList.add("choice-invalid");
+      alvo.querySelectorAll('input[name="' + item.grupo + '"]').forEach(function(r){
+        r.setAttribute("aria-invalid", "true"); r.setAttribute("aria-describedby", msg.id);
+      });
+    } else {
+      alvo.classList.add("field-invalid");
+      alvo.setAttribute("aria-invalid", "true");
+      alvo.setAttribute("aria-describedby", msg.id);
+    }
+    if(!reduz){
+      alvo.classList.remove("shake"); void alvo.offsetWidth; alvo.classList.add("shake");
+      setTimeout(function(){ alvo.classList.remove("shake"); }, 550);
+    }
+    /* limpa o erro assim que a pessoa preenche */
+    var ouvintes = item.grupo
+      ? Array.prototype.slice.call(document.querySelectorAll('input[name="' + item.grupo + '"]'))
+      : [alvo];
+    ouvintes.forEach(function(el){
+      if(el.dataset.valBound) return;
+      el.dataset.valBound = "1";
+      ["input", "change"].forEach(function(ev){
+        el.addEventListener(ev, function(){
+          var atual = el._valItem;
+          if(atual && campoPreenchido(atual)){
+            var a = atual._alvo;
+            if(a){
+              a.classList.remove("field-invalid", "choice-invalid");
+              a.removeAttribute("aria-invalid"); a.removeAttribute("aria-describedby");
+              a.querySelectorAll && a.querySelectorAll("input").forEach(function(r){
+                r.removeAttribute("aria-invalid"); r.removeAttribute("aria-describedby");
+              });
+              var l = a.id ? document.querySelector('label[for="' + a.id + '"]') : null;
+              if(!l && a.previousElementSibling && a.previousElementSibling.tagName === "LABEL")
+                l = a.previousElementSibling;
+              if(l) l.classList.remove("label-invalid");
+              var m = a.nextElementSibling;
+              if(m && m.classList.contains("campo-erro")) m.remove();
+            }
+            atualizarBannerErros(atual._banner, atual._escopo);
+          }
+        });
+      });
+    });
+    ouvintes.forEach(function(el){ el._valItem = item; });
+    item._banner = banner; item._escopo = escopo;
+  });
+  atualizarBannerErros(banner, escopo);
+  var rotulos = itens.map(function(i){ return i._rotulo; }).filter(Boolean);
+  toast("Faltou preencher: " + rotulos.join(", ") + ".", "erro");
+  var primeiro = itens[0]._alvo;
+  if(primeiro){
+    primeiro.scrollIntoView({behavior: reduz ? "auto" : "smooth", block: "center"});
+    var focar = itens[0].grupo
+      ? document.querySelector('input[name="' + itens[0].grupo + '"]')
+      : primeiro;
+    setTimeout(function(){ try{ focar.focus({preventScroll: true}); }catch(e){ focar.focus(); } }, reduz ? 50 : 450);
+  }
+  return false;
+}
+
 function salvarNova(event){
   event.preventDefault();
   var erros = [];
@@ -1294,22 +1447,22 @@ function salvarNova(event){
   var urgencia = $("f-urgencia").value.trim();
   var dataNec = $("f-data-nec").value;
 
-  if(!data) erros.push("Informe a data.");
-  if(!unidade) erros.push("Selecione a unidade / setor.");
-  if(!lider) erros.push("Informe o líder solicitante.");
-  if(!equip) erros.push("Selecione o equipamento.");
-  if(equip === "Outro" && !equipOutro) erros.push("Informe qual é o equipamento (Outro).");
-  if(!qtd || qtd < 1) erros.push("Informe a quantidade (mínimo 1).");
-  if(!motivo) erros.push("Selecione o motivo.");
-  if(!descricao) erros.push("Descreva o que precisa e por quê.");
-  if(!prio) erros.push("Selecione a prioridade.");
-  if(prio === "Urgente" && !urgencia) erros.push("Prioridade urgente: informe o porquê.");
-  if(!dataNec) erros.push("Informe a data necessária.");
+  if(!data) erros.push({rotulo:"Data", alvo:$("f-data"), msg:"Informe a data da solicitação."});
+  if(!unidade) erros.push({rotulo:"Unidade / setor", alvo:$("f-unidade"), msg:"Selecione a unidade / setor."});
+  if(!lider) erros.push({rotulo:"Líder solicitante", alvo:$("f-lider"), msg:"Informe o nome do líder solicitante."});
+  if(!equip) erros.push({rotulo:"Equipamento", grupo:"equip", msg:"Selecione o equipamento."});
+  if(equip === "Outro" && !equipOutro) erros.push({rotulo:"Qual equipamento?", alvo:$("f-equip-outro"), msg:"Informe qual é o equipamento."});
+  if(!qtd || qtd < 1) erros.push({rotulo:"Quantidade", alvo:$("f-qtd"), minimo:1, msg:"Informe a quantidade (mínimo 1)."});
+  if(!motivo) erros.push({rotulo:"Motivo", grupo:"motivo", msg:"Selecione o motivo da solicitação."});
+  if(!descricao) erros.push({rotulo:"O que precisa e por quê?", alvo:$("f-descricao"), msg:"Descreva o que precisa e por quê."});
+  if(!prio) erros.push({rotulo:"Prioridade", grupo:"prio", msg:"Selecione a prioridade."});
+  if(prio === "Urgente" && !urgencia) erros.push({rotulo:"Se urgente, por quê?", alvo:$("f-urgencia"), msg:"Prioridade urgente: informe o porquê."});
+  if(!dataNec) erros.push({rotulo:"Data necessária", alvo:$("f-data-nec"), msg:"Informe a data necessária."});
 
   if(erros.length){
-    $("form-erros").innerHTML = erros.map(esc).join("<br>");
-    return false;
+    return mostrarErrosValidacao($("form-erros"), $("form-nova"), erros);
   }
+  limparValidacao($("form-nova"));
   $("form-erros").innerHTML = "";
 
   var req = {
@@ -1537,7 +1690,7 @@ function loginForm(role, contexto){
   var a = ACESSOS[role];
   var pre = contexto === "acesso" ? "acesso-" : "login-";
   var ctx = contexto === "acesso" ? ", 'acesso'" : "";
-  return '<form class="login-box" onsubmit="tentarLogin(\'' + role + '\', event' + ctx + ')">' +
+  return '<form class="login-box" novalidate onsubmit="tentarLogin(\'' + role + '\', event' + ctx + ')">' +
     '<div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>' +
     '<h4>Área restrita</h4><p>' + a.titulo + '<br>' +
     (contexto === "acesso" ? "Faça login para ver as solicitações desta etapa." : "Faça login para preencher esta etapa.") + '</p>' +
@@ -1558,6 +1711,13 @@ async function tentarLogin(role, event, contexto){
   var user = document.getElementById(pre + role + "-user").value.trim().toLowerCase();
   var pass = document.getElementById(pre + role + "-pass").value;
   var erro = document.getElementById(pre + role + "-erro");
+  if(!user || !pass){
+    var itensLogin = [];
+    if(!user) itensLogin.push({rotulo:"Usuário", alvo:document.getElementById(pre + role + "-user"), msg:"Informe o usuário."});
+    if(!pass) itensLogin.push({rotulo:"Senha", alvo:document.getElementById(pre + role + "-pass"), msg:"Informe a senha."});
+    if(erro){ erro.textContent = "Faltou preencher: " + itensLogin.map(function(i){ return i.rotulo; }).join(", ") + "."; erro.style.display = "block"; }
+    return mostrarErrosValidacao(null, event.target, itensLogin);
+  }
   try {
     var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user + ":" + pass));
     var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
@@ -1624,6 +1784,15 @@ async function confirmarExclusao(event){
   if(!req){ fecharModalExcluir(); toast("Solicitação não encontrada.", "erro"); return; }
   var user = $("excl-user").value.trim().toLowerCase();
   var pass = $("excl-pass").value;
+  if(!user || !pass){
+    var itensExcl = [];
+    if(!user) itensExcl.push({rotulo:"Usuário", alvo:$("excl-user"), msg:"Informe o usuário da T.I."});
+    if(!pass) itensExcl.push({rotulo:"Senha", alvo:$("excl-pass"), msg:"Informe a senha."});
+    $("excl-erro").textContent = "Faltou preencher: " + itensExcl.map(function(i){ return i.rotulo; }).join(", ") + ". Somente o usuário da T.I. pode excluir solicitações.";
+    $("excl-erro").style.display = "block";
+    mostrarErrosValidacao(null, event.target, itensExcl);
+    return;
+  }
   var autorizado = false;
   try {
     var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user + ":" + pass));
@@ -1890,7 +2059,7 @@ function analiseResumo(a){
 
 function etapa2Form(a){
   a = a || {};
-  return '<form onsubmit="return salvarEtapa2(event)">' +
+  return '<form novalidate onsubmit="return salvarEtapa2(event)">' +
     '<div class="row"><div><label>Necessidade validada? *</label><div class="choice">' +
     '<label><input type="radio" name="d2-validada" value="Sim"' + (a.validada==="Sim"?" checked":"") + '> Sim</label>' +
     '<label><input type="radio" name="d2-validada" value="Pendente"' + (a.validada==="Pendente"?" checked":"") + '> Pendente</label></div></div>' +
@@ -1942,10 +2111,12 @@ function salvarEtapa2(event){
   var validada = radioVal("d2-validada");
   var alternativa = radioVal("d2-alt");
   var erros = [];
-  if(!validada) erros.push("Informe se a necessidade foi validada.");
-  if(!alternativa) erros.push("Selecione a alternativa (estoque / remanejamento, reparo ou compra).");
-  if(alternativa === "Compra" && (!num($("d2-custo-unit").value) || !num($("d2-qtd-comprar").value))) erros.push("Para compra, informe a quantidade e o custo médio unitário.");
-  if(erros.length){ $("d2-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  if(!validada) erros.push({rotulo:"Necessidade validada?", grupo:"d2-validada", msg:"Informe se a necessidade foi validada."});
+  if(!alternativa) erros.push({rotulo:"Alternativa", grupo:"d2-alt", msg:"Selecione a alternativa (estoque / remanejamento, reparo ou compra)."});
+  if(alternativa === "Compra" && !num($("d2-qtd-comprar").value)) erros.push({rotulo:"Qtd. a comprar", alvo:$("d2-qtd-comprar"), minimo:1, msg:"Para compra, informe a quantidade a comprar."});
+  if(alternativa === "Compra" && !num($("d2-custo-unit").value)) erros.push({rotulo:"Custo médio unitário (R$)", alvo:$("d2-custo-unit"), minimo:0.01, msg:"Para compra, informe o custo médio unitário."});
+  if(erros.length){ return mostrarErrosValidacao($("d2-erros"), $("d2-erros").closest("form"), erros); }
+  limparValidacao($("d2-erros").closest("form")); $("d2-erros").innerHTML = "";
   var qtd = num($("d2-qtd-comprar").value);
   var unit = num($("d2-custo-unit").value);
   var frete = num($("d2-frete").value);
@@ -1971,7 +2142,7 @@ function salvarEtapa2(event){
   return false;
 }
 function etapa3Form(){
-  return '<form onsubmit="return salvarEtapa3(event)">' +
+  return '<form novalidate onsubmit="return salvarEtapa3(event)">' +
     '<label>Decisão *</label><div class="choice">' +
     ["Encaminhar à direção","Devolver para ajuste","Atender por estoque / remanejamento"].map(function(o){
       return '<label><input type="radio" name="d3-dec" value="' + o + '"> ' + o + '</label>';
@@ -1990,10 +2161,11 @@ function salvarEtapa3(event){
   var nome = $("d3-nome").value.trim();
   var data = $("d3-data").value;
   var erros = [];
-  if(!decisao) erros.push("Selecione a decisão.");
-  if(!nome) erros.push("Informe quem validou.");
-  if(!data) erros.push("Informe a data.");
-  if(erros.length){ $("d3-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  if(!decisao) erros.push({rotulo:"Decisão", grupo:"d3-dec", msg:"Selecione a decisão."});
+  if(!nome) erros.push({rotulo:"Validado por", alvo:$("d3-nome"), msg:"Informe quem validou."});
+  if(!data) erros.push({rotulo:"Data", alvo:$("d3-data"), msg:"Informe a data."});
+  if(erros.length){ return mostrarErrosValidacao($("d3-erros"), $("d3-erros").closest("form"), erros); }
+  limparValidacao($("d3-erros").closest("form")); $("d3-erros").innerHTML = "";
   req.validacao = {decisao: decisao, observacao: $("d3-obs").value.trim(), nome: nome, data: data};
   if(decisao === "Encaminhar à direção") req.status = "Aguardando direção";
   else if(decisao === "Devolver para ajuste") req.status = "Devolvida para ajuste";
@@ -2004,7 +2176,7 @@ function salvarEtapa3(event){
   return false;
 }
 function direcaoForm(){
-  return '<form onsubmit="return salvarDirecao(event)">' +
+  return '<form novalidate onsubmit="return salvarDirecao(event)">' +
     '<label>Decisão da direção *</label><div class="choice">' +
     '<label><input type="radio" name="dd-dec" value="Aprovado"> Aprovado</label>' +
     '<label><input type="radio" name="dd-dec" value="Não aprovado"> Não aprovado</label></div>' +
@@ -2019,9 +2191,10 @@ function salvarDirecao(event){
   var decisao = radioVal("dd-dec");
   var data = $("dd-data").value;
   var erros = [];
-  if(!decisao) erros.push("Selecione a decisão da direção.");
-  if(!data) erros.push("Informe a data.");
-  if(erros.length){ $("dd-erros").innerHTML = erros.map(esc).join("<br>"); return false; }
+  if(!decisao) erros.push({rotulo:"Decisão da direção", grupo:"dd-dec", msg:"Selecione a decisão da direção."});
+  if(!data) erros.push({rotulo:"Data", alvo:$("dd-data"), msg:"Informe a data."});
+  if(erros.length){ return mostrarErrosValidacao($("dd-erros"), $("dd-erros").closest("form"), erros); }
+  limparValidacao($("dd-erros").closest("form")); $("dd-erros").innerHTML = "";
   req.direcao = {decisao: decisao, observacao: $("dd-obs").value.trim(), data: data};
   req.status = decisao === "Aprovado" ? "Aprovada" : "Não aprovada";
   logHist(req, "Direção", "Direção", "Decisão da direção: " + decisao + ".");
