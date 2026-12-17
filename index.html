@@ -890,6 +890,12 @@
    ============================================================ */
 var SUPABASE_URL = "";
 var SUPABASE_ANON_KEY = "";
+/* Notificação automática por e-mail: ao criar uma solicitação nova,
+   a T.I. recebe um aviso (quem solicitou e o quê) via FormSubmit.
+   ATENÇÃO: no primeiro envio, o FormSubmit manda um e-mail de
+   ativação para ti@grupocevar.com — é preciso clicar em ativar
+   nesse e-mail para as notificações começarem a chegar. */
+var NOTIFICACAO_EMAIL = "ti@grupocevar.com";
 var LS_KEY = "fichaEquipamento.requests.v1";
 var LS_SEQ = "fichaEquipamento.seq.v1";
 var requests = [];
@@ -1129,7 +1135,40 @@ function compartilharEmail(id){
     "Status atual: " + rotuloStatus(req.status) + "\n\n" +
     "Abra o link abaixo para ver a solicitação e avançar a etapa:\n" + shareLink(req) + "\n\n" +
     "Depois de concluir a etapa, envie o link atualizado por e-mail para a próxima pessoa.";
-  window.location.href = "mailto:?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+  window.location.href = "mailto:" + NOTIFICACAO_EMAIL + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+}
+/* Aviso automático para a T.I. quando uma solicitação NOVA é criada.
+   Somente notificação: não bloqueia a tela de confirmação, não mostra
+   erro para o líder e não altera o fluxo (link/e-mail continuam iguais).
+   No primeiro envio o FormSubmit pede ativação pelo e-mail da T.I. */
+function notificarNovaSolicitacao(req){
+  try{
+    if(window.location.protocol !== "https:") return;
+    var descricao = (req.descricao || "");
+    if(descricao.length > 500) descricao = descricao.slice(0, 500) + "…";
+    var dados = {
+      _subject: "Nova solicitação de equipamento — " + req.numero + " (" + req.unidade + ")",
+      _template: "table",
+      _captcha: "false",
+      "Código": req.numero,
+      "Solicitante": req.lider,
+      "Unidade": req.unidade,
+      "Equipamento": req.equipamento,
+      "Quantidade": req.quantidade,
+      "Prioridade": req.prioridade + (req.urgenciaMotivo ? " — " + req.urgenciaMotivo : ""),
+      "Motivo": req.motivo,
+      "Descrição": descricao,
+      "Data da solicitação": fmtData(req.data),
+      "Data necessária": fmtData(req.dataNecessaria),
+      "Link da solicitação": shareLink(req)
+    };
+    fetch("https://formsubmit.co/ajax/" + NOTIFICACAO_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(dados),
+      keepalive: true
+    }).catch(function(){});
+  }catch(e){}
 }
 
 
@@ -1287,6 +1326,7 @@ function salvarNova(event){
   };
   logHist(req, "Solicitação", lider, "Solicitação criada e enviada para a T.I.");
   upsertReq(req);
+  notificarNovaSolicitacao(req);
   currentId = req.id;
   $("f-numero").value = req.numero;
   $("conf-numero").textContent = req.numero;
