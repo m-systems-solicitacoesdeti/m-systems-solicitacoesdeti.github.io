@@ -2071,7 +2071,8 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     }catch(e){ /* link inválido: ignora e abre a página normal */ }
   }
-  showView("inicio");
+  var abaInicial = new URLSearchParams(window.location.search).get("aba");
+  showView(["nova", "painel", "como"].indexOf(abaInicial) >= 0 ? abaInicial : "inicio");
 });
 </script>
 <script>
