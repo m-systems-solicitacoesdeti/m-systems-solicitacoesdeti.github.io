@@ -161,8 +161,6 @@
   .btn.secondary:hover{background:var(--bg);border-color:#A8B2BE}
   .btn.ghost{background:var(--bg);color:var(--text);border:1px solid transparent}
   .btn.ghost:hover{background:#ECEEF1}
-  .btn.btn-whats{background:#1E8449;border-color:#1E8449}
-  .btn.btn-whats:hover{background:#176B3A;border-color:#176B3A}
   .btn.danger{background:var(--bad);border-color:var(--bad)}
   .btn.danger:hover{background:#93201A;border-color:#93201A}
   .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -174,7 +172,7 @@
   .home-hero h2{margin:0 0 6px;font-size:22px;font-weight:600;color:var(--text)}
   .home-hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:640px}
   .home-hero .modo-badge{margin-top:14px}
-  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .access-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .access-card{position:relative;text-align:left;font-family:inherit;background:#fff;
     border:1px solid var(--line);border-radius:var(--radius);padding:22px;cursor:pointer}
   .access-card::after{content:"→";position:absolute;right:20px;bottom:18px;font-size:18px;color:var(--faint)}
@@ -182,7 +180,7 @@
   .access-card:hover::after,.access-card:focus-visible::after{color:var(--accent)}
   .access-ico{width:44px;height:44px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
     margin-bottom:14px;background:#EEF1F4;color:var(--muted)}
-  .access-sol,.access-ti,.access-gestao,.access-dir{background:#EEF1F4;color:var(--muted)}
+  .access-sol,.access-ti,.access-gestao{background:#EEF1F4;color:var(--muted)}
   .access-card h3{margin:0 0 5px;font-size:16px;font-weight:600;color:var(--text)}
   .access-card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55;max-width:92%}
   .access-hint{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
@@ -204,18 +202,15 @@
     display:flex;align-items:center;justify-content:center}
   .okbox h3{margin:14px 0 5px;color:var(--text);font-size:18px;font-weight:600}
   .okbox .conf-num{font-size:26px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-  .linkbox{display:flex;gap:8px;margin-top:14px}
-  .linkbox input{flex:1;background:#fff;font-size:13px;min-width:0}
-  .linkbox .btn{margin-top:0;flex:none}
 
   /* ---------- painel / KPIs / filtros ---------- */
-  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
   .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
   .kpi-chip{display:none}
   .kpi-num{font-size:28px;font-weight:700;color:var(--text);line-height:1.1;font-variant-numeric:tabular-nums}
   .kpi-label{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.4;
     text-transform:uppercase;letter-spacing:.6px}
-  .chip-total,.chip-ti,.chip-paulo,.chip-dir,.chip-ok{background:#EEF1F4;color:var(--muted)}
+  .chip-total,.chip-ti,.chip-paulo,.chip-ok{background:#EEF1F4;color:var(--muted)}
   .status-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
   .status-pill{border:1px solid var(--line-strong);background:#fff;color:var(--muted);min-height:40px;padding:8px 15px;
     border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
@@ -234,7 +229,6 @@
   .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
   .st-ti{background:#E4EDF7;color:#17457E}
   .st-paulo{background:var(--warn-bg);color:#6E4E00}
-  .st-dir{background:var(--violet-bg);color:var(--violet)}
   .st-ok{background:var(--ok-bg);color:var(--ok)}
   .st-bad{background:var(--bad-bg);color:var(--bad)}
   .st-dev{background:var(--orange-bg);color:var(--orange)}
@@ -270,13 +264,11 @@
   .step.now .step-dot{background:#fff;border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px rgba(20,80,160,.16)}
   .step-label{display:block;margin-top:8px;font-size:12px;font-weight:500;color:var(--muted);line-height:1.35;padding:0 4px}
   .step.done .step-label,.step.now .step-label{color:var(--text);font-weight:600}
-  .share-bar{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-  .share-bar .linkbox{margin-top:0}
-  .share-actions{display:flex;gap:4px;flex-wrap:wrap}
-  .share-hint{margin:10px 0 0}
   .stage-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
   .stage-num{width:40px;height:40px;border-radius:50%;background:#EEF1F4;color:var(--muted);font-weight:600;font-size:15px;
     display:flex;align-items:center;justify-content:center;flex:none}
+  .detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .detail-actions .btn{margin-top:0}
   .stage-card.now{border-color:var(--accent)}
   .stage-card.now .stage-num{background:#fff;border:2px solid var(--accent);color:var(--accent)}
   .stage-card.done .stage-num{background:var(--accent);color:#fff}
@@ -364,7 +356,7 @@
   }
 
   /* ---------- responsivo ---------- */
-  @media (max-width:1100px){.kpi-row{grid-template-columns:repeat(3,1fr)}.steps-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:1100px){.kpi-row{grid-template-columns:repeat(2,1fr)}.steps-grid{grid-template-columns:1fr}.access-grid{grid-template-columns:1fr}}
   @media (max-width:1020px) and (min-width:861px){
     .sidebar{width:220px;padding:18px 12px 14px}
     .content{margin-left:220px}
@@ -390,8 +382,6 @@
     .access-card{padding:20px}
     .home-hero h2{font-size:20px}
     .step-label{font-size:10.5px}
-    .linkbox{flex-direction:column}
-    .linkbox .btn{justify-content:center}
     .req-card{padding:15px 16px;gap:11px}
     .btn-excluir{padding:8px 11px}
     .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -450,7 +440,7 @@
   table.costs tbody tr:nth-child(even) td{background:#FAFBFC}
   .empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
   .empty-state svg{opacity:.55;filter:grayscale(.4)}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 5";display:block;text-align:center;
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 7";display:block;text-align:center;
     margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -524,7 +514,7 @@
   .sessao-chip{background:var(--inset);border-color:var(--line);color:var(--cream)}
   .sessao-chip::before{background:var(--accent)}
   main{max-width:1120px;padding:26px 24px 52px}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 6";border-top-color:var(--line);color:var(--faint)}
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 7";border-top-color:var(--line);color:var(--faint)}
 
   /* cartões */
   .card{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
@@ -574,8 +564,6 @@
   .btn.secondary:hover{background:rgba(243,234,217,.08);border-color:rgba(243,234,217,.45)}
   .btn.ghost{background:rgba(243,234,217,.07);color:var(--cream);border:1px solid transparent;box-shadow:none}
   .btn.ghost:hover{background:rgba(243,234,217,.13)}
-  .btn.btn-whats{background:#128C5E;border-color:#128C5E;color:#fff}
-  .btn.btn-whats:hover{background:#0E7A50;border-color:#0E7A50}
   .btn.danger{background:#D63A2C;border-color:#D63A2C;color:#fff}
   .btn.danger:hover{background:#B92E21;border-color:#B92E21}
 
@@ -597,7 +585,6 @@
   .access-sol{background:rgba(255,255,255,.18);color:#fff}
   .access-ti{background:rgba(45,212,191,.15);color:var(--accent)}
   .access-gestao{background:rgba(251,191,36,.15);color:var(--warn)}
-  .access-dir{background:rgba(167,139,250,.18);color:var(--violet)}
   .access-card h3{color:var(--cream);font-size:17px;font-weight:700}
   .access-card p{color:var(--muted)}
   .access-hint{background:rgba(243,234,217,.08);color:var(--muted);border-color:var(--line)}
@@ -611,7 +598,6 @@
     border-radius:22px;box-shadow:var(--shadow)}
   .okbox .ok-ico{background:var(--teal-deep)}
   .okbox h3{color:var(--cream)} .okbox .conf-num{color:var(--cream);font-size:30px;font-weight:800}
-  .linkbox input{background:var(--inset)}
 
   /* painel */
   .kpi{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);border-radius:20px;
@@ -630,7 +616,6 @@
   .badge{padding:5px 12px}
   .st-ti{background:rgba(96,165,250,.16);color:#93C5FD}
   .st-paulo{background:var(--warn-bg);color:var(--warn)}
-  .st-dir{background:var(--violet-bg);color:var(--violet)}
   .st-ok{background:var(--ok-bg);color:var(--ok)}
   .st-bad{background:var(--bad-bg);color:var(--bad)}
   .st-dev{background:var(--orange-bg);color:var(--orange)}
@@ -661,7 +646,6 @@
   .step.now .step-dot{background:var(--cream);border-color:var(--cream);color:#2A211C;box-shadow:0 0 0 4px rgba(243,234,217,.18)}
   .step-label{color:var(--muted)}
   .step.done .step-label,.step.now .step-label{color:var(--cream)}
-  .share-bar{background:var(--inset);border-color:var(--line);border-radius:18px}
   .stage-num{background:rgba(243,234,217,.09);color:var(--muted)}
   .stage-card.now{border-color:rgba(94,234,212,.55)}
   .stage-card.now .stage-num{background:var(--cream);border-color:var(--cream);color:#2A211C}
@@ -779,10 +763,9 @@
     <ol class="flow-steps" aria-label="Etapas da solicitação">
       <li class="flow-step"><span class="flow-num" aria-hidden="true">1</span><span class="flow-text"><span class="flow-name">Solicitação</span><span class="flow-who">Líder</span></span></li>
       <li class="flow-step"><span class="flow-num" aria-hidden="true">2</span><span class="flow-text"><span class="flow-name">Análise da T.I.</span><span class="flow-who">David</span></span></li>
-      <li class="flow-step"><span class="flow-num" aria-hidden="true">3</span><span class="flow-text"><span class="flow-name">Análise da Gestão</span><span class="flow-who">Paulo Júnior</span></span></li>
-      <li class="flow-step flow-step-final"><span class="flow-num" aria-hidden="true">4</span><span class="flow-text"><span class="flow-name">Direção</span><span class="flow-who">Decisão final</span></span></li>
+      <li class="flow-step flow-step-final"><span class="flow-num" aria-hidden="true">3</span><span class="flow-text"><span class="flow-name">Análise da Gestão</span><span class="flow-who">Paulo Júnior · aprovação final</span></span></li>
     </ol>
-    <p class="flow-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>A compra depende da aprovação da direção.</span></p>
+    <p class="flow-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>A compra depende da aprovação final, validada com a direção.</span></p>
   </div>
 </aside>
 
@@ -834,14 +817,7 @@
         <span class="access-badge hidden" id="badge-paulo"></span>
         <span class="access-ico access-gestao"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="m9.5 14 2 2 3.5-4"/></svg></span>
         <h3>Análise da Gestão</h3>
-        <p>Validação da gestão: encaminhar à direção, devolver para ajuste ou atender por estoque.</p>
-        <span class="access-hint">Requer login</span>
-      </button>
-      <button class="access-card" type="button" onclick="acessarEtapa('direcao')">
-        <span class="access-badge hidden" id="badge-direcao"></span>
-        <span class="access-ico access-dir"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
-        <h3>Direção</h3>
-        <p>Decisão final da solicitação. A compra depende desta aprovação.</p>
+        <p>Validação e aprovação final: Paulo Júnior registra a decisão validada com a direção.</p>
         <span class="access-hint">Requer login</span>
       </button>
     </div>
@@ -965,7 +941,6 @@
       <div class="kpi"><div class="kpi-chip chip-total"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="kpi-num" id="kpi-total">0</div><div class="kpi-label">Total de solicitações</div></div>
       <div class="kpi"><div class="kpi-chip chip-ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="kpi-num" id="kpi-ti">0</div><div class="kpi-label">Aguardando Análise da T.I.</div></div>
       <div class="kpi"><div class="kpi-chip chip-paulo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="m15.5 11.5 2 2 3.5-4"/></svg></div><div class="kpi-num" id="kpi-paulo">0</div><div class="kpi-label">Aguardando Análise da Gestão</div></div>
-      <div class="kpi"><div class="kpi-chip chip-dir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/></svg></div><div class="kpi-num" id="kpi-dir">0</div><div class="kpi-label">Aguardando Direção</div></div>
       <div class="kpi"><div class="kpi-chip chip-ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg></div><div class="kpi-num" id="kpi-aprovadas">0</div><div class="kpi-label">Aprovadas</div></div>
     </div>
 
@@ -976,7 +951,6 @@
         <button class="status-pill active" data-status="" type="button" onclick="setStatusFilter(this,'')">Todas</button>
         <button class="status-pill" data-status="Aguardando T.I." type="button" onclick="setStatusFilter(this,'Aguardando T.I.')">Aguardando Análise da T.I.</button>
         <button class="status-pill" data-status="Aguardando Paulo" type="button" onclick="setStatusFilter(this,'Aguardando Paulo')">Aguardando Análise da Gestão</button>
-        <button class="status-pill" data-status="Aguardando direção" type="button" onclick="setStatusFilter(this,'Aguardando direção')">Aguardando Direção</button>
         <button class="status-pill" data-status="Aprovada" type="button" onclick="setStatusFilter(this,'Aprovada')">Aprovadas</button>
         <button class="status-pill" data-status="Devolvida para ajuste" type="button" onclick="setStatusFilter(this,'Devolvida para ajuste')">Devolvidas</button>
         <button class="status-pill" data-status="Atendida por estoque" type="button" onclick="setStatusFilter(this,'Atendida por estoque')">Por estoque</button>
@@ -985,7 +959,7 @@
       <div class="filters">
         <select id="flt-status" class="hidden" onchange="renderPainel()" aria-hidden="true" tabindex="-1">
           <option value="">Todos os status</option>
-          <option>Aguardando T.I.</option><option>Aguardando Paulo</option><option>Aguardando direção</option>
+          <option>Aguardando T.I.</option><option>Aguardando Paulo</option>
           <option>Devolvida para ajuste</option><option>Atendida por estoque</option><option>Aprovada</option><option>Não aprovada</option>
         </select>
         <select id="flt-unidade" onchange="renderPainel()" aria-label="Filtrar por unidade">
@@ -1028,16 +1002,15 @@
   <section id="view-como" class="hidden">
     <div class="card">
       <h2>Como funciona</h2>
-      <p class="muted">Uma ficha por equipamento, em quatro passos — cada pessoa faz a sua etapa e passa o link para a próxima.</p>
+      <p class="muted">Uma ficha por equipamento, em três passos. A cada etapa, a próxima pessoa é notificada automaticamente por e-mail.</p>
       <div class="steps-grid">
         <div class="step-card"><span class="stage-num">1</span><h4>Solicitação — o líder</h4><p>Preenche o que precisa, o motivo, a prioridade e a data necessária, e envia.</p></div>
         <div class="step-card"><span class="stage-num">2</span><h4>Análise da T.I. — David</h4><p>Valida a necessidade, consulta o estoque, define a alternativa e lança os custos. O investimento total é calculado automaticamente.</p></div>
-        <div class="step-card"><span class="stage-num">3</span><h4>Análise da Gestão — Paulo Júnior</h4><p>Decide: encaminhar à direção, devolver para ajuste ou atender por estoque / remanejamento. A assinatura dele autoriza o encaminhamento.</p></div>
-        <div class="step-card"><span class="stage-num">4</span><h4>Direção</h4><p>Registra a decisão final — Aprovado ou Não aprovado. <strong>A compra depende da aprovação da direção.</strong></p></div>
+        <div class="step-card"><span class="stage-num">3</span><h4>Análise da Gestão e aprovação final — Paulo Júnior</h4><p>Registra a decisão validada com a direção: aprovado, não aprovado, devolver para ajuste ou atender por estoque / remanejamento. <strong>A compra depende da aprovação final.</strong></p></div>
       </div>
       <div class="note">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        <div><strong>A T.I. é notificada automaticamente.</strong> Ao finalizar a solicitação, o líder não precisa enviar nada: a T.I. recebe um e-mail automático com os dados e o link da solicitação. Nas etapas seguintes (Análise da T.I. → Análise da Gestão → Direção), o repasse continua pelo link atualizado disponível no detalhe da solicitação — depois de cada etapa, envie esse link para a próxima pessoa.</div>
+        <div><strong>Notificação automática em todas as etapas.</strong> Ao finalizar a solicitação, a T.I. recebe um e-mail automático. Quando a T.I. conclui a análise, Paulo Júnior é notificado por e-mail para a Análise da Gestão. Quando ele registra a decisão final, a T.I. recebe o retorno automaticamente. Ninguém precisa copiar ou enviar link.</div>
       </div>
       <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
     </div>
@@ -1121,18 +1094,22 @@
    ============================================================ */
 var SUPABASE_URL = "";
 var SUPABASE_ANON_KEY = "";
-/* Notificação automática por e-mail: ao criar uma solicitação nova,
-   a T.I. recebe um aviso (quem solicitou e o quê) via FormSubmit.
+/* Notificações automáticas por e-mail via FormSubmit:
+   - nova solicitação -> T.I.;
+   - análise da T.I. concluída -> Paulo Júnior (cópia _cc pelo
+     endereço já ativado da T.I., sem ativação separada);
+   - decisão da Gestão -> T.I.
    ATENÇÃO: no primeiro envio, o FormSubmit manda um e-mail de
    ativação para ti@grupocevar.com — é preciso clicar em ativar
    nesse e-mail para as notificações começarem a chegar. */
 var NOTIFICACAO_EMAIL = "ti@grupocevar.com";
+var GESTAO_EMAIL = "paulojunior@grupocevar.com";
 var LS_KEY = "fichaEquipamento.requests.v1";
 var LS_SEQ = "fichaEquipamento.seq.v1";
 var requests = [];
 var currentId = null;
 var editandoEtapa1 = false;
-var acessoAtual = null; /* etapa pela qual a pessoa entrou (ti/paulo/direcao) */
+var acessoAtual = null; /* etapa pela qual a pessoa entrou (ti/paulo) */
 
 function $(id){ return document.getElementById(id); }
 function esc(s){
@@ -1307,7 +1284,7 @@ function logHist(req, etapa, responsavel, acao){
 function statusClasse(s){
   if(s === "Aguardando T.I.") return "st-ti";
   if(s === "Aguardando Paulo") return "st-paulo";
-  if(s === "Aguardando direção") return "st-dir";
+  if(s === "Aguardando direção") return "st-paulo"; /* legado: agora é a Gestão que finaliza */
   if(s === "Aprovada") return "st-ok";
   if(s === "Não aprovada") return "st-bad";
   if(s === "Devolvida para ajuste") return "st-dev";
@@ -1317,7 +1294,7 @@ function statusClasse(s){
 function rotuloStatus(s){
   if(s === "Aguardando T.I.") return "Aguardando Análise da T.I.";
   if(s === "Aguardando Paulo") return "Aguardando Análise da Gestão";
-  if(s === "Aguardando direção") return "Aguardando Direção";
+  if(s === "Aguardando direção") return "Aguardando Análise da Gestão"; /* legado */
   return s;
 }
 function statusBadge(s){ return '<span class="badge ' + statusClasse(s) + '">' + esc(rotuloStatus(s)) + "</span>"; }
@@ -1337,62 +1314,13 @@ function shareLink(req){
   var base = window.location.href.split("#")[0];
   return base + "#s=" + encodeReq(req);
 }
-function copiarTexto(texto, msg){
-  function done(){ toast(msg || "Copiado!"); }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texto).then(done, function(){ fallback(); });
-  } else { fallback(); }
-  function fallback(){
-    var ta = document.createElement("textarea");
-    ta.value = texto; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(e){ toast("Não foi possível copiar. Copie o link manualmente.", "erro"); }
-    document.body.removeChild(ta);
-  }
-}
-function compartilharWhatsApp(id){
-  var req = getReq(id); if(!req) return;
-  var texto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento +
-    " (" + req.unidade + ") — Status: " + rotuloStatus(req.status) + ". Link: " + shareLink(req);
-  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
-}
-function compartilharEmail(id){
-  var req = getReq(id); if(!req) return;
-  var assunto = "Solicitação de equipamento — código " + req.numero + " — " + req.equipamento + " (" + req.unidade + ")";
-  var corpo = "Olá,\n\nSegue a solicitação de equipamento para a próxima etapa.\n\n" +
-    "Código: " + req.numero + "\n" +
-    "Equipamento: " + req.equipamento + "\n" +
-    "Unidade / setor: " + req.unidade + "\n" +
-    "Líder solicitante: " + req.lider + "\n" +
-    "Status atual: " + rotuloStatus(req.status) + "\n\n" +
-    "Abra o link abaixo para ver a solicitação e avançar a etapa:\n" + shareLink(req) + "\n\n" +
-    "Depois de concluir a etapa, envie o link atualizado por e-mail para a próxima pessoa.";
-  window.location.href = "mailto:" + NOTIFICACAO_EMAIL + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
-}
-/* Aviso automático para a T.I. quando uma solicitação NOVA é criada.
-   Somente notificação: não bloqueia a tela de confirmação, não mostra
-   erro para o líder e não altera o fluxo (link/e-mail continuam iguais).
-   No primeiro envio o FormSubmit pede ativação pelo e-mail da T.I. */
-function notificarNovaSolicitacao(req){
+/* Avisos automáticos por e-mail (FormSubmit). Somente notificação:
+   nunca bloqueiam a tela, nunca mostram erro e são disparados uma
+   única vez por transição de etapa (nunca em importação, edição da
+   solicitação, exclusão ou login). O link completo vai no e-mail. */
+function enviarNotificacao(dados){
   try{
     if(window.location.protocol !== "https:") return;
-    var descricao = (req.descricao || "");
-    if(descricao.length > 500) descricao = descricao.slice(0, 500) + "…";
-    var dados = {
-      _subject: "Nova solicitação de equipamento — " + req.numero + " (" + req.unidade + ")",
-      _template: "table",
-      _captcha: "false",
-      "Código": req.numero,
-      "Solicitante": req.lider,
-      "Unidade": req.unidade,
-      "Equipamento": req.equipamento,
-      "Quantidade": req.quantidade,
-      "Prioridade": req.prioridade + (req.urgenciaMotivo ? " — " + req.urgenciaMotivo : ""),
-      "Motivo": req.motivo,
-      "Descrição": descricao,
-      "Data da solicitação": fmtData(req.data),
-      "Data necessária": fmtData(req.dataNecessaria),
-      "Link da solicitação": shareLink(req)
-    };
     fetch("https://formsubmit.co/ajax/" + NOTIFICACAO_EMAIL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -1400,6 +1328,64 @@ function notificarNovaSolicitacao(req){
       keepalive: true
     }).catch(function(){});
   }catch(e){}
+}
+function camposBaseNotificacao(req){
+  return {
+    _template: "table",
+    _captcha: "false",
+    "Código": req.numero,
+    "Equipamento": req.equipamento,
+    "Unidade": req.unidade,
+    "Solicitante": req.lider,
+    "Quantidade": req.quantidade,
+    "Prioridade": req.prioridade + (req.urgenciaMotivo ? " — " + req.urgenciaMotivo : ""),
+    "Status": rotuloStatus(req.status),
+    "Link da solicitação": shareLink(req)
+  };
+}
+function notificarNovaSolicitacao(req){
+  var descricao = (req.descricao || "");
+  if(descricao.length > 500) descricao = descricao.slice(0, 500) + "…";
+  var dados = camposBaseNotificacao(req);
+  dados._subject = "Nova solicitação de equipamento — " + req.numero + " (" + req.unidade + ")";
+  dados["Motivo"] = req.motivo;
+  dados["Descrição"] = descricao;
+  dados["Data da solicitação"] = fmtData(req.data);
+  dados["Data necessária"] = fmtData(req.dataNecessaria);
+  enviarNotificacao(dados);
+}
+function resumoAnaliseTI(req){
+  var a = req.analise || {};
+  var partes = [];
+  if(a.alternativa) partes.push("Alternativa: " + a.alternativa);
+  if(a.parecer) partes.push("Parecer: " + (a.parecer.length > 500 ? a.parecer.slice(0, 500) + "…" : a.parecer));
+  if(a.fornecedores) partes.push("Fornecedores / base: " + a.fornecedores);
+  if(a.investimentoTotal != null) partes.push("Investimento total estimado: " + fmtBRL(a.investimentoTotal));
+  if(a.prazo) partes.push("Prazo de entrega: " + a.prazo);
+  return partes.join(" | ") || "—";
+}
+function notificarGestao(req){
+  var dados = camposBaseNotificacao(req);
+  dados._subject = "Solicitação aguardando sua análise — " + req.numero + " (" + req.unidade + ")";
+  dados._cc = GESTAO_EMAIL;
+  dados["Resumo da cotação / parecer da T.I."] = resumoAnaliseTI(req);
+  dados["Instrução"] = "Paulo Júnior, acesse o link, entre em Análise da Gestão e registre a decisão validada com a direção.";
+  enviarNotificacao(dados);
+}
+function notificarDecisaoGestao(req){
+  var v = req.validacao || {};
+  var dados = camposBaseNotificacao(req);
+  if(req.status === "Aprovada") dados._subject = "Solicitação " + req.numero + " aprovada pela Gestão";
+  else if(req.status === "Não aprovada") dados._subject = "Solicitação " + req.numero + " não aprovada pela Gestão";
+  else if(req.status === "Devolvida para ajuste") dados._subject = "Solicitação " + req.numero + " devolvida para ajuste pela Gestão";
+  else if(req.status === "Atendida por estoque") dados._subject = "Solicitação " + req.numero + " atendida por estoque pela Gestão";
+  else dados._subject = "Solicitação " + req.numero + " atualizada pela Gestão";
+  dados["Decisão da Gestão"] = v.decisao || "—";
+  dados["Observação"] = v.observacao || "—";
+  dados["Registrado por"] = v.nome || "Paulo Júnior";
+  dados["Data da decisão"] = fmtData(v.data);
+  dados["Resumo da cotação / parecer da T.I."] = resumoAnaliseTI(req);
+  enviarNotificacao(dados);
 }
 
 
@@ -1436,8 +1422,7 @@ function atualizarKpis(animar){
   var dados = [
     ["kpi-total", requests.length],
     ["kpi-ti", contarStatus("Aguardando T.I.")],
-    ["kpi-paulo", contarStatus("Aguardando Paulo")],
-    ["kpi-dir", contarStatus("Aguardando direção")],
+    ["kpi-paulo", contarStatus("Aguardando Paulo") + contarStatus("Aguardando direção")],
     ["kpi-aprovadas", contarStatus("Aprovada")]
   ];
   var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1463,7 +1448,7 @@ function showView(nome){
     acesso: ["Acesso restrito", "Faça login para continuar."],
     nova: ["Nova solicitação", "Preencha a ficha — ao finalizar, a T.I. é notificada automaticamente."],
     painel: ["Painel de solicitações", "Acompanhe o status de cada solicitação neste aparelho."],
-    como: ["Como funciona", "O fluxo da ficha, do líder até a direção."],
+    como: ["Como funciona", "O fluxo da ficha, do líder até a aprovação final."],
     detalhe: ["Detalhe da solicitação", "Etapas, custos, análise da gestão e histórico."]
   };
   ["inicio","acesso","nova","painel","como","detalhe"].forEach(function(v){
@@ -1708,7 +1693,9 @@ function renderPainel(){
   var busca = ($("flt-busca").value || "").toLowerCase();
   var lista = requests.slice().sort(function(a,b){ return (b.data||"").localeCompare(a.data||"") || (b.numero||"").localeCompare(a.numero||""); });
   lista = lista.filter(function(r){
-    if(st && r.status !== st) return false;
+    if(st === "Aguardando Paulo"){
+      if(r.status !== "Aguardando Paulo" && r.status !== "Aguardando direção") return false;
+    } else if(st && r.status !== st) return false;
     if(un && r.unidade !== un) return false;
     if(pr && r.prioridade !== pr) return false;
     if(busca){
@@ -1835,13 +1822,10 @@ function abrirDetalhe(id){
   showView("detalhe");
 }
 function etapaIndex(req){
-  if(req.direcao) return 4;
-  if(req.status === "Aprovada" || req.status === "Não aprovada") return 4;
-  if(req.validacao) return 3;
-  if(req.status === "Aguardando direção" || req.status === "Atendida por estoque" || req.status === "Devolvida para ajuste") return 3;
-  if(req.analise) return 2;
-  if(req.status === "Aguardando Paulo") return 2;
-  return 1;
+  if(req.direcao || req.status === "Aprovada" || req.status === "Não aprovada" || req.status === "Atendida por estoque") return 4; /* concluída: 3 etapas feitas */
+  if(req.status === "Devolvida para ajuste") return 2;
+  if(req.analise || req.status === "Aguardando Paulo" || req.status === "Aguardando direção") return 3;
+  return 2;
 }
 function kvTable(rows){
   return '<table class="kv">' + rows.map(function(r){
@@ -1852,8 +1836,7 @@ function kvTable(rows){
 /* Acesso restrito por etapa (trava de tela; site estatico, sem servidor) */
 var ACESSOS = {
   ti:      { nome: "Análise da T.I.", status: "Aguardando T.I.", titulo: "Análise da T.I. — David", hash: "eb2c82f01184a6fab6b92928c3f5e8a667fb460eb96fc352a63e3ac397511aed" },
-  paulo:   { nome: "Análise da Gestão", status: "Aguardando Paulo", titulo: "Análise da Gestão — Paulo Júnior", hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" },
-  direcao: { nome: "Direção", status: "Aguardando direção", titulo: "Direção", hash: "cd8ee4aec85135a3f6408c44ad101f418bf784b3dab4908bea5d21dfa09a7f6c" }
+  paulo:   { nome: "Análise da Gestão", status: "Aguardando Paulo", titulo: "Análise da Gestão — Paulo Júnior", hash: "61bb6e1fe28f616e3d5821e78723d15c8c0024d644d23d6e7c578283dd9b45d9" }
 };
 function desbloqueado(role){
   try { return sessionStorage.getItem("fichaEquipamento.unlock." + role) === "1"; } catch(e){ return false; }
@@ -1865,7 +1848,7 @@ function bloquear(role){
 }
 /* Sessao: mostra quem esta logado e o botao Sair (bloqueia tudo) */
 function acessosLogados(){
-  return ["ti","paulo","direcao"].filter(function(role){ return desbloqueado(role); });
+  return ["ti","paulo"].filter(function(role){ return desbloqueado(role); });
 }
 function atualizarSessao(){
   var logados = acessosLogados();
@@ -1885,7 +1868,7 @@ function atualizarSessao(){
   if(btnTopo) btnTopo.classList.toggle("hidden", logados.length === 0);
 }
 function sairDoSistema(){
-  ["ti","paulo","direcao"].forEach(function(role){
+  ["ti","paulo"].forEach(function(role){
     try { sessionStorage.removeItem("fichaEquipamento.unlock." + role); } catch(e){}
   });
   acessoAtual = null;
@@ -2042,10 +2025,10 @@ function atualizarInicio(){
   var img = $("home-logo");
   var logoSide = document.querySelector(".logo-card img");
   if(img && logoSide && !img.getAttribute("src")) img.src = logoSide.src;
-  ["ti", "paulo", "direcao"].forEach(function(role){
+  ["ti", "paulo"].forEach(function(role){
     var badge = $("badge-" + role);
     if(!badge) return;
-    var n = contarStatus(ACESSOS[role].status);
+    var n = contarStatus(ACESSOS[role].status) + (role === "paulo" ? contarStatus("Aguardando direção") : 0);
     badge.textContent = n + (n === 1 ? " aguardando" : " aguardando");
     badge.classList.toggle("hidden", n === 0);
   });
@@ -2093,8 +2076,8 @@ function renderDetalhe(){
   var req = getReq(currentId);
   if(!req){ $("detalhe-card").innerHTML = '<div class="card"><p>Solicitação não encontrada.</p></div>'; return; }
   var idx = etapaIndex(req);
-  var passos = ["Solicitação","Análise da T.I.","Análise da Gestão","Direção"];
-  var progresso = Math.round(((idx - 1) / 3) * 100);
+  var passos = ["Solicitação","Análise da T.I.","Análise da Gestão"];
+  var progresso = Math.round((Math.min(idx - 1, 2) / 2) * 100);
   var stepper = '<div class="stepper" style="--progress:' + progresso + '%"><div class="stepper-track"><div class="stepper-fill"></div></div>' +
     passos.map(function(p, i){
       var cls = i + 1 < idx ? "done" : (i + 1 === idx ? "now" : "");
@@ -2107,15 +2090,10 @@ function renderDetalhe(){
     '<p class="muted">' + esc(req.equipamento) + ' · ' + esc(req.unidade) + ' · ' + esc(req.lider) + ' · ' + fmtData(req.data) +
     (req.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</p></div>' +
     statusBadge(req.status) + '</div>' + stepper +
-    '<div class="share-bar"><div class="linkbox"><input type="text" id="det-link" readonly value="' + esc(shareLink(req)) + '" aria-label="Link da solicitação">' +
-    '<button class="btn small" type="button" onclick="copiarTexto(document.getElementById(\'det-link\').value,\'Link copiado!\')">Copiar link</button></div>' +
-    '<div class="share-actions"><button class="btn small" type="button" onclick="compartilharEmail(currentId)">Enviar por e-mail</button>' +
-    '<button class="btn small btn-whats" type="button" onclick="compartilharWhatsApp(currentId)">Enviar pelo WhatsApp</button>' +
-    '<button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button>' +
+    '<div class="detail-actions"><button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button>' +
     '<button class="btn small danger" type="button" onclick="pedirExclusao(currentId)" aria-label="Excluir solicitação ' + esc(req.numero) + '">' +
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
-    'Excluir solicitação</button></div>' +
-    '<p class="muted share-hint">Depois de cada etapa, envie este link atualizado para a próxima pessoa — é ele que faz a solicitação andar.</p></div></div>';
+    'Excluir solicitação</button></div></div>';
 
   function stageCard(num, titulo, responsavel, corpo){
     var estado = num < idx ? "done" : (num === idx ? "now" : "");
@@ -2147,7 +2125,7 @@ function renderDetalhe(){
   var corpo2;
   if(req.analise && !editandoAnalise){
     corpo2 = analiseResumo(req.analise);
-    if(req.status === "Aguardando Paulo"){
+    if(req.status === "Aguardando Paulo" || req.status === "Aguardando direção" || req.status === "Devolvida para ajuste"){
       corpo2 += '<button class="btn small secondary" type="button" onclick="editandoAnalise=true;renderDetalhe()">Editar análise</button>';
     }
   } else if(!desbloqueado("ti")){
@@ -2159,37 +2137,56 @@ function renderDetalhe(){
   }
   h += stageCard(2, "Análise da T.I.", "David — análise técnica e custos", corpo2);
 
-  /* Etapa 3 */
+  /* Etapa 3: Gestão e aprovação final (Paulo Júnior pela direção).
+     Legado: solicitação "Aguardando direção" ou com validação
+     "Encaminhar à direção" volta para o Paulo finalizar aqui;
+     decisão antiga da direção continua sendo exibida. */
   var corpo3;
-  if(req.validacao){
-    corpo3 = kvTable([
-      ["Decisão", req.validacao.decisao], ["Observação", req.validacao.observacao || "—"],
-      ["Validado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
+  var gestaoPendente = req.analise && !req.direcao &&
+    (req.status === "Aguardando Paulo" || req.status === "Aguardando direção" ||
+     (req.validacao && req.validacao.decisao === "Encaminhar à direção" &&
+      req.status !== "Aprovada" && req.status !== "Não aprovada"));
+  if(req.direcao){
+    corpo3 = "";
+    if(req.validacao){
+      corpo3 += kvTable([
+        ["Validação da Gestão", req.validacao.decisao], ["Observação da Gestão", req.validacao.observacao || "—"],
+        ["Validado por", req.validacao.nome], ["Data da validação", fmtData(req.validacao.data)]
+      ]);
+    }
+    corpo3 += kvTable([
+      ["Decisão final registrada", req.direcao.decisao], ["Observação", req.direcao.observacao || "—"],
+      ["Data", fmtData(req.direcao.data)]
     ]);
-  } else if(req.analise && !desbloqueado("paulo")){
-    corpo3 = loginForm("paulo");
-  } else if(req.analise){
-    corpo3 = lockRow("paulo") + etapa3Form();
+  } else if(gestaoPendente && !desbloqueado("paulo")){
+    corpo3 = "";
+    if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
+      corpo3 += kvTable([
+        ["Validação anterior da Gestão", req.validacao.decisao],
+        ["Observação", req.validacao.observacao || "—"],
+        ["Validado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
+      ]) + '<p class="muted">Falta registrar a aprovação final validada com a direção.</p>';
+    }
+    corpo3 += loginForm("paulo");
+  } else if(gestaoPendente){
+    corpo3 = "";
+    if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
+      corpo3 += kvTable([
+        ["Validação anterior da Gestão", req.validacao.decisao],
+        ["Observação", req.validacao.observacao || "—"],
+        ["Validado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
+      ]);
+    }
+    corpo3 += lockRow("paulo") + etapa3Form(req);
+  } else if(req.validacao){
+    corpo3 = kvTable([
+      ["Decisão final", req.validacao.decisao], ["Observação", req.validacao.observacao || "—"],
+      ["Registrado por", req.validacao.nome], ["Data", fmtData(req.validacao.data)]
+    ]);
   } else {
     corpo3 = '<p class="muted">Aguardando a Análise da T.I. para liberar a Análise da Gestão.</p>';
   }
-  h += stageCard(3, "Análise da Gestão", "Paulo Júnior", corpo3);
-
-  /* Direção */
-  var corpo4;
-  if(req.direcao){
-    corpo4 = kvTable([
-      ["Decisão da direção", req.direcao.decisao], ["Observação", req.direcao.observacao || "—"],
-      ["Data", fmtData(req.direcao.data)]
-    ]);
-  } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção" && !desbloqueado("direcao")){
-    corpo4 = loginForm("direcao");
-  } else if(req.validacao && req.validacao.decisao === "Encaminhar à direção"){
-    corpo4 = lockRow("direcao") + direcaoForm();
-  } else {
-    corpo4 = '<p class="muted">A decisão da direção só é registrada depois que a Análise da Gestão encaminha a solicitação.</p>';
-  }
-  h += stageCard(4, "Direção", "Decisão final — a compra depende desta aprovação", corpo4);
+  h += stageCard(3, "Análise da Gestão e aprovação final", "Paulo Júnior, decisão validada com a direção", corpo3);
 
   /* Histórico */
   var corpoH;
@@ -2347,22 +2344,26 @@ function salvarEtapa2(event){
   req.status = "Aguardando Paulo";
   logHist(req, "Análise da T.I.", "David", "Análise concluída (" + alternativa + "); investimento total " + fmtBRL(req.analise.investimentoTotal) + ". Enviado para a Análise da Gestão.");
   upsertReq(req);
+  notificarGestao(req);
   editandoAnalise = false;
   renderDetalhe();
+  toast("Análise salva. Paulo Júnior foi notificado por e-mail.");
   return false;
 }
-function etapa3Form(){
+function etapa3Form(req){
+  var v = (req && req.validacao) || {};
   return '<form novalidate onsubmit="return salvarEtapa3(event)">' +
-    '<label>Decisão *</label><div class="choice">' +
-    ["Encaminhar à direção","Devolver para ajuste","Atender por estoque / remanejamento"].map(function(o){
+    '<p class="muted">Registre aqui a decisão validada com a direção.</p>' +
+    '<label>Decisão final *</label><div class="choice">' +
+    ["Aprovado","Não aprovado","Devolver para ajuste","Atender por estoque / remanejamento"].map(function(o){
       return '<label><input type="radio" name="d3-dec" value="' + o + '"> ' + o + '</label>';
     }).join("") + '</div>' +
-    '<label>Observação</label><textarea id="d3-obs"></textarea>' +
-    '<div class="row"><div><label>Validado por *</label><input type="text" id="d3-nome" value="Paulo Júnior"></div>' +
+    '<label>Observação</label><textarea id="d3-obs">' + esc(v.observacao || "") + '</textarea>' +
+    '<div class="row"><div><label>Registrado por *</label><input type="text" id="d3-nome" value="' + esc(v.nome || "Paulo Júnior") + '"></div>' +
     '<div><label>Data *</label><input type="date" id="d3-data" value="' + hojeISO() + '"></div></div>' +
     '<div id="d3-erros" class="error"></div>' +
-    '<button class="btn" type="submit">Salvar análise da gestão</button></form>' +
-    '<p class="muted">A assinatura de Paulo Júnior autoriza o encaminhamento à direção; a compra depende da aprovação da direção.</p>';
+    '<button class="btn" type="submit">Registrar decisão final</button></form>' +
+    '<p class="muted">Ao registrar, a T.I. é notificada automaticamente por e-mail. A compra depende da aprovação final.</p>';
 }
 function salvarEtapa3(event){
   event.preventDefault();
@@ -2377,42 +2378,17 @@ function salvarEtapa3(event){
   if(erros.length){ return mostrarErrosValidacao($("d3-erros"), $("d3-erros").closest("form"), erros); }
   limparValidacao($("d3-erros").closest("form")); $("d3-erros").innerHTML = "";
   req.validacao = {decisao: decisao, observacao: $("d3-obs").value.trim(), nome: nome, data: data};
-  if(decisao === "Encaminhar à direção") req.status = "Aguardando direção";
+  if(decisao === "Aprovado") req.status = "Aprovada";
+  else if(decisao === "Não aprovado") req.status = "Não aprovada";
   else if(decisao === "Devolver para ajuste") req.status = "Devolvida para ajuste";
   else req.status = "Atendida por estoque";
-  logHist(req, "Análise da Gestão", nome, "Decisão: " + decisao + ".");
+  logHist(req, "Análise da Gestão", nome, "Decisão final validada com a direção: " + decisao + ".");
   upsertReq(req);
+  notificarDecisaoGestao(req);
   renderDetalhe();
+  toast("Decisão registrada. A T.I. foi notificada por e-mail.");
   return false;
 }
-function direcaoForm(){
-  return '<form novalidate onsubmit="return salvarDirecao(event)">' +
-    '<label>Decisão da direção *</label><div class="choice">' +
-    '<label><input type="radio" name="dd-dec" value="Aprovado"> Aprovado</label>' +
-    '<label><input type="radio" name="dd-dec" value="Não aprovado"> Não aprovado</label></div>' +
-    '<label>Observação</label><textarea id="dd-obs"></textarea>' +
-    '<label>Data *</label><input type="date" id="dd-data" value="' + hojeISO() + '">' +
-    '<div id="dd-erros" class="error"></div>' +
-    '<button class="btn" type="submit">Registrar decisão da direção</button></form>';
-}
-function salvarDirecao(event){
-  event.preventDefault();
-  var req = getReq(currentId); if(!req) return false;
-  var decisao = radioVal("dd-dec");
-  var data = $("dd-data").value;
-  var erros = [];
-  if(!decisao) erros.push({rotulo:"Decisão da direção", grupo:"dd-dec", msg:"Selecione a decisão da direção."});
-  if(!data) erros.push({rotulo:"Data", alvo:$("dd-data"), msg:"Informe a data."});
-  if(erros.length){ return mostrarErrosValidacao($("dd-erros"), $("dd-erros").closest("form"), erros); }
-  limparValidacao($("dd-erros").closest("form")); $("dd-erros").innerHTML = "";
-  req.direcao = {decisao: decisao, observacao: $("dd-obs").value.trim(), data: data};
-  req.status = decisao === "Aprovado" ? "Aprovada" : "Não aprovada";
-  logHist(req, "Direção", "Direção", "Decisão da direção: " + decisao + ".");
-  upsertReq(req);
-  renderDetalhe();
-  return false;
-}
-
 /* ---- impressão ---- */
 function imprimirFicha(){
   var req = getReq(currentId); if(!req) return;
@@ -2422,7 +2398,7 @@ function imprimirFicha(){
   var total = a.investimentoTotal != null ? a.investimentoTotal : ((Number(a.qtdComprar)||0)*(Number(a.custoUnitario)||0) + (Number(a.frete)||0));
   function row(k, val){ return "<tr><th>" + esc(k) + "</th><td>" + esc(val == null || val === "" ? "—" : val) + "</td></tr>"; }
   var html = "<h1>SOLICITAÇÃO DE EQUIPAMENTO</h1><p>T.I. · Uma ficha por equipamento</p>" +
-    "<p><strong>Código da solicitação: " + esc(req.numero) + "</strong> · Status: " + esc(req.status) + "</p>" +
+    "<p><strong>Código da solicitação: " + esc(req.numero) + "</strong> · Status: " + esc(rotuloStatus(req.status)) + "</p>" +
     "<h2>1. Solicitação — líder</h2><table>" +
     row("Data", fmtData(req.data)) + row("Código da solicitação", req.numero) + row("Unidade / setor", req.unidade) +
     row("Líder solicitante", req.lider) + row("Usuário / local", req.usuario) +
@@ -2445,12 +2421,12 @@ function imprimirFicha(){
     row("Fornecedores / base", a.fornecedores) + row("Orçamentos anexos", a.orcamentos) +
     row("Prazo de entrega", a.prazo) + row("Validade", a.validade) +
     row("Investimento informado ao líder em", a.informadoLider ? a.informadoLider + (a.informadoData ? " — " + fmtData(a.informadoData) : "") : "") + "</table>" +
-    "<h2>3. Validação — Paulo Júnior</h2><table>" +
-    row("Decisão", v.decisao) + row("Observação", v.observacao) +
-    row("Validado por", v.nome) + row("Data", fmtData(v.data)) + "</table>" +
-    "<h2>Direção</h2><table>" +
-    row("Decisão da direção", d.decisao) + row("Observação", d.observacao) + row("Data", fmtData(d.data)) + "</table>" +
-    "<p class=\"foot\">A assinatura de Paulo Júnior autoriza o encaminhamento à direção; a compra depende da aprovação da direção.</p>";
+    "<h2>3. Análise da Gestão e aprovação final — Paulo Júnior</h2><table>" +
+    row("Decisão final", d.decisao || v.decisao) +
+    row("Observação", d.observacao || v.observacao) +
+    row("Registrado por", v.nome || (d.decisao ? "Direção" : "")) +
+    row("Data", fmtData(d.data || v.data)) + "</table>" +
+    "<p class=\"foot\">Paulo Júnior registra a decisão validada com a direção; a compra depende da aprovação final.</p>";
   $("print-area").innerHTML = html;
   window.print();
 }
