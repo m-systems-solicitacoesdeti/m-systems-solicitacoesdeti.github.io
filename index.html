@@ -440,7 +440,7 @@
   table.costs tbody tr:nth-child(even) td{background:#FAFBFC}
   .empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
   .empty-state svg{opacity:.55;filter:grayscale(.4)}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 7";display:block;text-align:center;
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 9";display:block;text-align:center;
     margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -514,7 +514,7 @@
   .sessao-chip{background:var(--inset);border-color:var(--line);color:var(--cream)}
   .sessao-chip::before{background:var(--accent)}
   main{max-width:1120px;padding:26px 24px 52px}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 7";border-top-color:var(--line);color:var(--faint)}
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 9";border-top-color:var(--line);color:var(--faint)}
 
   /* cartões */
   .card{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
@@ -631,6 +631,45 @@
   .req-arrow{color:var(--faint)} .req-card:hover .req-arrow{color:var(--accent)}
   .empty-state{background:var(--card);border:1px dashed var(--line-strong);border-radius:22px}
   .empty-state h3{color:var(--cream)} .empty-state p{color:var(--muted)}
+
+  /* painel: alternância Lista | Kanban */
+  .painel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .view-toggle{display:inline-flex;background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:5px;flex:none}
+  .view-toggle button{background:transparent;border:none;color:var(--muted);border-radius:999px;
+    font:inherit;font-size:13.5px;font-weight:600;padding:8px 18px;cursor:pointer;transition:background .15s,color .15s}
+  .view-toggle button:hover{color:var(--cream)}
+  .view-toggle button.active{background:var(--cream);color:#2A211C}
+  .view-toggle button:focus-visible{outline:none;box-shadow:var(--ring)}
+  /* kanban: 3 colunas; rolagem horizontal contida no celular */
+  .kanban{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:14px;max-width:100%;
+    overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+  .kcol{background:rgba(36,27,22,.55);border:1px solid var(--line);border-radius:18px;padding:14px;
+    scroll-snap-align:start;min-width:280px}
+  .kcol-head{padding:2px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .kcol-title{display:flex;align-items:center;gap:9px;color:var(--cream);font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .kcol-count{background:rgba(243,234,217,.1);color:var(--cream);border-radius:999px;padding:2px 10px;
+    font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kcol-sub{color:var(--muted);font-size:12px;margin-top:4px}
+  .kcol-gestao{border-color:rgba(94,234,212,.55);background:linear-gradient(180deg,rgba(16,147,126,.16),rgba(36,27,22,.55) 150px)}
+  .kcol-gestao .kcol-title{color:var(--accent)}
+  .kcol-gestao .kcol-count{background:rgba(45,212,191,.2);color:var(--accent)}
+  .kcard{display:block;background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
+    border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transition:transform .16s,border-color .16s}
+  .kcard:hover,.kcard:focus-visible{transform:translateY(-2px);border-color:rgba(94,234,212,.55);outline:none}
+  .kcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .kcard-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600;
+    color:var(--muted);background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .kcard-equip{color:var(--cream);font-weight:700;font-size:15px;margin-top:9px;line-height:1.35}
+  .kcard-meta{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.5}
+  .kcard-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .kcard-date{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+  .kprio{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.3px}
+  .kprio-normal{background:rgba(243,234,217,.08);color:var(--muted)}
+  .kprio-urgente{background:var(--bad-bg);color:#FF8A7A}
+  .kempty{border:1px dashed var(--line-strong);border-radius:14px;color:var(--muted);
+    font-size:13px;text-align:center;padding:22px 14px;margin-top:10px}
+  @media (prefers-reduced-motion:reduce){.kcard{transition:none}.kcard:hover{transform:none}}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
     #lista .req-card{border-bottom:1px solid var(--line);background:transparent;box-shadow:none;border-radius:0}
@@ -945,9 +984,17 @@
     </div>
 
     <div class="card">
-      <h2>Solicitações</h2>
-      <p class="muted">Solicitações salvas neste aparelho e as abertas por link. Clique numa solicitação para ver o detalhe e avançar as etapas.</p>
-      <div class="status-pills" style="margin-top:16px">
+      <div class="painel-head">
+        <div>
+          <h2>Solicitações</h2>
+          <p class="muted">Solicitações salvas neste aparelho e as abertas por link. Clique numa solicitação para ver o detalhe e avançar as etapas.</p>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Modo de visualização do painel">
+          <button type="button" id="view-lista" onclick="setPanelView('lista')" aria-pressed="true">Lista</button>
+          <button type="button" id="view-kanban" onclick="setPanelView('kanban')" aria-pressed="false">Kanban</button>
+        </div>
+      </div>
+      <div class="status-pills" id="status-pills" style="margin-top:16px">
         <button class="status-pill active" data-status="" type="button" onclick="setStatusFilter(this,'')">Todas</button>
         <button class="status-pill" data-status="Aguardando T.I." type="button" onclick="setStatusFilter(this,'Aguardando T.I.')">Aguardando Análise da T.I.</button>
         <button class="status-pill" data-status="Aguardando Paulo" type="button" onclick="setStatusFilter(this,'Aguardando Paulo')">Aguardando Análise da Gestão</button>
@@ -977,9 +1024,10 @@
         </div>
       </div>
       <div id="lista" style="margin-top:18px"></div>
+      <div id="kanban" class="kanban hidden" style="margin-top:18px"></div>
     </div>
 
-    <div class="card">
+    <div class="card ti-admin-only hidden" id="painel-importar-links">
       <h3>Importar links de solicitações</h3>
       <p class="muted">Cole aqui um ou vários links de solicitação de uma vez — pode colar os e-mails recebidos inteiros, que o sistema encontra os links sozinho. Solicitações que já estão no painel não são duplicadas.</p>
       <label for="import-links">Links das solicitações</label>
@@ -989,7 +1037,7 @@
       <p class="import-resultado" id="import-links-resultado" role="status"></p>
     </div>
 
-    <div class="card">
+    <div class="card ti-admin-only hidden" id="painel-backup">
       <h3>Backup das solicitações</h3>
       <p class="muted">Exportar/importar serve para fazer backup ou passar as solicitações para outro aparelho.</p>
       <button class="btn secondary" type="button" onclick="exportarJSON()">Exportar tudo (JSON)</button>
@@ -1012,7 +1060,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5D7A" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
         <div><strong>Notificação automática em todas as etapas.</strong> Ao finalizar a solicitação, a T.I. recebe um e-mail automático. Quando a T.I. conclui a análise, Paulo Júnior é notificado por e-mail para a Análise da Gestão. Quando ele registra a decisão final, a T.I. recebe o retorno automaticamente. Ninguém precisa copiar ou enviar link.</div>
       </div>
-      <p class="muted">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
+      <p class="muted ti-admin-only hidden">Dica: use “Exportar tudo (JSON)” no Painel para fazer backup das solicitações deste aparelho.</p>
     </div>
   </section>
 
@@ -1686,22 +1734,92 @@ function salvarNova(event){
 }
 
 /* ---- painel ---- */
+/* Visão do painel: Lista ou Kanban. Padrão Kanban para a Gestão
+   (Paulo), Lista para os demais; a escolha do usuário fica salva
+   e passa a valer sobre o padrão. */
+var PANEL_VIEW_KEY = "fichaEquipamento.panelView.v1";
+function panelViewAtual(){
+  try {
+    var salva = localStorage.getItem(PANEL_VIEW_KEY);
+    if(salva === "lista" || salva === "kanban") return salva;
+  } catch(e){}
+  return desbloqueado("paulo") ? "kanban" : "lista";
+}
+function setPanelView(view){
+  try { localStorage.setItem(PANEL_VIEW_KEY, view); } catch(e){}
+  renderPainel();
+  atualizarBarraAcesso();
+}
+function syncPanelView(view){
+  var bl = $("view-lista"), bk = $("view-kanban");
+  if(bl){ bl.classList.toggle("active", view === "lista"); bl.setAttribute("aria-pressed", view === "lista" ? "true" : "false"); }
+  if(bk){ bk.classList.toggle("active", view === "kanban"); bk.setAttribute("aria-pressed", view === "kanban" ? "true" : "false"); }
+  var pills = $("status-pills");
+  if(pills) pills.classList.toggle("hidden", view === "kanban"); /* no Kanban as colunas são o filtro */
+  var lista = $("lista"), kanban = $("kanban");
+  if(lista) lista.classList.toggle("hidden", view === "kanban");
+  if(kanban) kanban.classList.toggle("hidden", view !== "kanban");
+}
+/* Coluna do Kanban por status (legado "Aguardando direção" cai na
+   Gestão; "Devolvida para ajuste" volta para a T.I.). Sem arrastar:
+   etapa só muda pelos formulários de análise/decisão. */
+function colunaKanban(r){
+  if(r.status === "Aguardando Paulo" || r.status === "Aguardando direção") return "gestao";
+  if(r.status === "Aprovada" || r.status === "Não aprovada" || r.status === "Atendida por estoque") return "concluidas";
+  return "ti";
+}
+function kanbanCard(r, coluna){
+  var prio = r.prioridade === "Urgente"
+    ? '<span class="kprio kprio-urgente">URGENTE</span>'
+    : '<span class="kprio kprio-normal">' + esc(r.prioridade || "Normal") + '</span>';
+  var badge = (coluna === "concluidas" || r.status === "Devolvida para ajuste") ? statusBadge(r.status) : "";
+  return '<article class="kcard ' + statusClasse(r.status) + '" onclick="abrirDetalhe(\'' + esc(r.id) + '\')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')abrirDetalhe(\'' + esc(r.id) + '\')" aria-label="Abrir solicitação ' + esc(r.numero) + '">' +
+    '<div class="kcard-top"><span class="kcard-code">' + esc(r.numero) + '</span>' + prio + '</div>' +
+    '<div class="kcard-equip">' + esc(r.equipamento) + '</div>' +
+    '<div class="kcard-meta">' + esc(r.unidade) + ' · ' + esc(r.lider) + '</div>' +
+    '<div class="kcard-foot"><span class="kcard-date">' + fmtData(r.data) + '</span>' + badge + '</div></article>';
+}
+function renderKanban(lista){
+  var colunas = [
+    {id:"ti", titulo:"Aguardando T.I.", sub:"Análise e cotação · David", vazio:"Nenhuma solicitação aguardando a T.I."},
+    {id:"gestao", titulo:"Aguardando Gestão", sub:"Aprovação final · Paulo Júnior", vazio:"Nenhuma solicitação aguardando a Gestão."},
+    {id:"concluidas", titulo:"Concluídas", sub:"Decisão registrada", vazio:"Nenhuma solicitação concluída ainda."}
+  ];
+  $("kanban").innerHTML = colunas.map(function(col){
+    var itens = lista.filter(function(r){ return colunaKanban(r) === col.id; });
+    return '<div class="kcol' + (col.id === "gestao" ? " kcol-gestao" : "") + '">' +
+      '<div class="kcol-head"><div class="kcol-title">' + col.titulo +
+      '<span class="kcol-count">' + itens.length + '</span></div>' +
+      '<div class="kcol-sub">' + col.sub + '</div></div>' +
+      (itens.length ? itens.map(function(r){ return kanbanCard(r, col.id); }).join("")
+                    : '<div class="kempty">' + col.vazio + '</div>') +
+      '</div>';
+  }).join("");
+}
 function renderPainel(){
+  atualizarFerramentasTI();
   syncStatusPills();
   atualizarKpis(false);
+  var view = panelViewAtual();
+  syncPanelView(view);
   var st = $("flt-status").value, un = $("flt-unidade").value, pr = $("flt-prio").value;
   var busca = ($("flt-busca").value || "").toLowerCase();
-  var lista = requests.slice().sort(function(a,b){ return (b.data||"").localeCompare(a.data||"") || (b.numero||"").localeCompare(a.numero||""); });
-  lista = lista.filter(function(r){
-    if(st === "Aguardando Paulo"){
-      if(r.status !== "Aguardando Paulo" && r.status !== "Aguardando direção") return false;
-    } else if(st && r.status !== st) return false;
+  var ordenada = requests.slice().sort(function(a,b){ return (b.data||"").localeCompare(a.data||"") || (b.numero||"").localeCompare(a.numero||""); });
+  /* busca, unidade e prioridade valem nas duas visões */
+  var base = ordenada.filter(function(r){
     if(un && r.unidade !== un) return false;
     if(pr && r.prioridade !== pr) return false;
     if(busca){
       var hay = (r.numero + " " + r.equipamento + " " + r.lider + " " + r.unidade).toLowerCase();
       if(hay.indexOf(busca) === -1) return false;
     }
+    return true;
+  });
+  if(view === "kanban"){ renderKanban(base); return; } /* colunas são o filtro de status */
+  var lista = base.filter(function(r){
+    if(st === "Aguardando Paulo"){
+      if(r.status !== "Aguardando Paulo" && r.status !== "Aguardando direção") return false;
+    } else if(st && r.status !== st) return false;
     return true;
   });
   if(!lista.length){
@@ -1850,7 +1968,16 @@ function bloquear(role){
 function acessosLogados(){
   return ["ti","paulo"].filter(function(role){ return desbloqueado(role); });
 }
+/* Ferramentas administrativas do painel (importar links, backup):
+   somente com a etapa da T.I. desbloqueada na sessao (David).
+   Ocultas para Gestao/Paulo, lideres e qualquer outra sessao. */
+function atualizarFerramentasTI(){
+  var mostrar = desbloqueado("ti");
+  var els = document.querySelectorAll(".ti-admin-only");
+  for(var i=0;i<els.length;i++){ els[i].classList.toggle("hidden", !mostrar); }
+}
 function atualizarSessao(){
+  atualizarFerramentasTI();
   var logados = acessosLogados();
   var nomes = logados.map(function(role){ return ACESSOS[role].nome; }).join(" · ");
   var caixa = $("sessao-box");
@@ -2055,8 +2182,10 @@ function atualizarBarraAcesso(){
   if(!acessoAtual){ barra.classList.add("hidden"); return; }
   var a = ACESSOS[acessoAtual];
   var filtrado = $("flt-status") && $("flt-status").value === a.status;
-  $("painel-acesso-texto").innerHTML = "Acesso: <strong>" + a.nome + "</strong> — " +
-    (filtrado ? "mostrando as solicitações aguardando esta etapa." : "mostrando todas as solicitações (filtro limpo).");
+  var detalhe = panelViewAtual() === "kanban"
+    ? "visão Kanban, organizada por etapa."
+    : (filtrado ? "mostrando as solicitações aguardando esta etapa." : "mostrando todas as solicitações (filtro limpo).");
+  $("painel-acesso-texto").innerHTML = "Acesso: <strong>" + a.nome + "</strong> — " + detalhe;
   barra.classList.remove("hidden");
 }
 function limparFiltroAcesso(){
