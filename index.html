@@ -440,7 +440,7 @@
   table.costs tbody tr:nth-child(even) td{background:#FAFBFC}
   .empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);background:#fff}
   .empty-state svg{opacity:.55;filter:grayscale(.4)}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 10";display:block;text-align:center;
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 11";display:block;text-align:center;
     margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
   @media (min-width:861px){
     #lista:has(.req-card){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -514,7 +514,7 @@
   .sessao-chip{background:var(--inset);border-color:var(--line);color:var(--cream)}
   .sessao-chip::before{background:var(--accent)}
   main{max-width:1120px;padding:26px 24px 52px}
-  main::after{content:"Solicitação de Equipamento · T.I. — versão 10";border-top-color:var(--line);color:var(--faint)}
+  main::after{content:"Solicitação de Equipamento · T.I. — versão 11";border-top-color:var(--line);color:var(--faint)}
 
   /* cartões */
   .card{background:linear-gradient(180deg,var(--panel2),var(--card));border:1px solid var(--line);
@@ -754,13 +754,37 @@
     #toast-wrap{bottom:calc(96px + env(safe-area-inset-bottom))}
   }
 
+
+  /* ---------- cotações estruturadas (análise da T.I.) ---------- */
+  .produto-img-preview{width:110px;height:110px;object-fit:contain;border:1px solid var(--line);
+    border-radius:14px;background:rgba(255,255,255,.06);display:block;margin:6px 0}
+  .cotacao-box{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;
+    background:rgba(255,255,255,.025)}
+  .cotacao-box h4{margin:0 0 4px;font-size:15px}
+  .cotacao-total{font-weight:700;margin:10px 0 0}
+  .menor-badge{display:inline-block;background:#12805C;color:#fff;border-radius:999px;
+    padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.4px;margin-left:8px;vertical-align:middle}
+  .cotacao-acoes{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .export-hint{font-size:12px;color:var(--muted);align-self:center}
+
+
+  .anexo-box{border:1.5px solid rgba(94,234,212,.45);border-radius:16px;padding:16px;margin:14px 0;
+    background:rgba(14,124,107,.14)}
+  .anexo-box h4{margin:0 0 4px;font-size:15px}
+  .anexo-info{font-weight:600;margin:10px 0}
+  .anexo-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .anexo-card .anexo-txt{flex:1;min-width:220px}
+  .anexo-card h3{margin:0 0 2px}
+  .anexo-card p{margin:0;color:var(--muted);font-size:13px}
+
   /* ---------- impressão: ficha limpa em papel ---------- */
   #print-area{display:none}
   @media print{
     body{background:#fff}
     .sidebar,.topbar,.bottom-nav,main,#toast-wrap,.modal-backdrop,.no-print,.error,.campo-erro{display:none !important}
     .field-invalid,.choice.choice-invalid{border-color:transparent !important;background:none !important;box-shadow:none !important}
-    .content{margin:0}
+    .content{display:none !important;margin:0;min-height:0}
     #print-area{display:block !important;color:#000;font-size:12px;padding:0}
     #print-area h1{font-size:18px;color:#16324F;margin:0}
     #print-area h2{font-size:13px;color:#16324F;border-bottom:1px solid #16324F;padding-bottom:3px;margin:14px 0 6px}
@@ -768,6 +792,51 @@
     #print-area th,#print-area td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}
     #print-area th{background:#EAF0F5;width:30%}
     #print-area .foot{font-style:italic;font-size:11px;margin-top:12px}
+
+    @page{size:A4;margin:8mm}
+    #print-area.cotacao-doc{font-family:Arial,Helvetica,sans-serif;color:#1c2b38;font-size:11.5px;line-height:1.35;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #print-area.cotacao-doc .cot-head{background:#143653;color:#fff;border-radius:10px;padding:10px 16px 11px}
+    #print-area.cotacao-doc .cot-kicker{color:#9fc7e8;font-size:11px;letter-spacing:3px;font-weight:700}
+    #print-area.cotacao-doc .cot-head h1{color:#fff;font-size:25px;margin:2px 0 1px;line-height:1.12}
+    #print-area.cotacao-doc .cot-head p{margin:0;color:#cfe2f2;font-size:13px}
+    #print-area.cotacao-doc h2{color:#163a5a;font-size:14.5px;border-bottom:2.5px solid #163a5a;
+      padding-bottom:2px;margin:8px 0 0}
+    #print-area.cotacao-doc .cot-card{background:#f4f7fa;border:1px solid #b9c6d2;border-radius:9px;
+      padding:8px 12px;margin-top:4px}
+    #print-area.cotacao-doc .cot-prod{display:flex;gap:16px}
+    #print-area.cotacao-doc .cot-prod img{width:76px;height:76px;object-fit:contain;flex:none;background:#fff;border-radius:6px}
+    #print-area.cotacao-doc .cot-sem-img{width:76px;height:76px;flex:none;background:#e8eef4;border:1px dashed #9db2c4;
+      border-radius:6px;color:#5b7186;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10.5px}
+    #print-area.cotacao-doc .cot-prod-nome{font-size:15px;font-weight:800;color:#163a5a;margin:1px 0 7px}
+    #print-area.cotacao-doc .cot-campos{display:grid;grid-template-columns:165px 1fr;row-gap:3px;column-gap:12px}
+    #print-area.cotacao-doc .cot-campos dt{font-weight:700;color:#43586b;margin:0}
+    #print-area.cotacao-doc .cot-campos dd{margin:0}
+    #print-area.cotacao-doc .cot-desc{background:#eaf1f8;border:1px solid #9db8d2;border-radius:9px;
+      padding:7px 12px;margin-top:4px;font-size:12px}
+    #print-area.cotacao-doc table.cot-tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11.5px;margin-top:0}
+    #print-area.cotacao-doc table.cot-tab th,#print-area.cotacao-doc table.cot-tab td{
+      border:1px solid #c3cedb;padding:4px 7px;text-align:left;vertical-align:top}
+    #print-area.cotacao-doc table.cot-tab th.rotulo{background:#e8eef4;color:#163a5a;width:17%;font-size:11.5px}
+    #print-area.cotacao-doc table.cot-tab th.cot-h{color:#fff;font-size:12.5px}
+    #print-area.cotacao-doc table.cot-tab th.cot-h0{background:#173a56}
+    #print-area.cotacao-doc table.cot-tab th.cot-h1{background:#1d4e9e}
+    #print-area.cotacao-doc table.cot-tab th.cot-h2{background:#b85c00}
+    #print-area.cotacao-doc table.cot-tab th.cot-h3{background:#0e7490}
+    #print-area.cotacao-doc .cot-preco{font-size:15px;font-weight:800;color:#163a5a}
+    #print-area.cotacao-doc .cot-obs{font-size:11px;color:#33475c}
+    #print-area.cotacao-doc tr.cot-verde td,#print-area.cotacao-doc tr.cot-verde th{background:#e5f6ec}
+    #print-area.cotacao-doc tr.cot-verde td{color:#116b35;font-weight:800;font-size:13px}
+    #print-area.cotacao-doc tr.cot-verde th{color:#116b35}
+    #print-area.cotacao-doc .cot-badge{display:inline-block;background:#12805c;color:#fff;border-radius:4px;
+      padding:1px 7px;font-size:9.5px;font-weight:800;letter-spacing:.4px;margin-top:2px}
+    #print-area.cotacao-doc a{color:#1d4ed8;text-decoration:underline;word-break:break-all}
+    #print-area.cotacao-doc .cot-conclusao{background:#eafbf1;border:1px solid #62d69a;border-radius:9px;
+      padding:8px 12px;margin-top:6px;font-size:11.5px;color:#123524}
+    #print-area.cotacao-doc .cot-links{margin-top:5px;font-size:11px;line-height:1.55}
+    #print-area.cotacao-doc .cot-foot{border-top:1px solid #c3cedb;margin-top:9px;padding-top:6px;
+      color:#7a8794;font-size:10px;line-height:1.45}
+    #print-area.cotacao-doc tr{page-break-inside:avoid}
   }
 </style>
 </head>
@@ -1179,6 +1248,7 @@ function fmtBRL(n){
   return "R$ " + n.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 }
 function num(v){
+  if(typeof v === "number") return isNaN(v) ? 0 : v;
   if(v === "" || v == null) return 0;
   var n = parseFloat(String(v).replace(/\./g,"").replace(",","."));
   return isNaN(n) ? 0 : n;
@@ -1419,6 +1489,11 @@ function notificarGestao(req){
   dados._subject = "Solicitação aguardando sua análise — " + req.numero + " (" + req.unidade + ")";
   dados._cc = GESTAO_EMAIL;
   dados["Resumo da cotação / parecer da T.I."] = resumoAnaliseTI(req);
+  var anexoEmail = anexoDaAnalise(req.analise);
+  if(anexoEmail){
+    dados["Cotação em PDF"] = "Anexada no sistema: " + anexoEmail.nome + " (" + fmtTamanho(anexoEmail.tamanho) +
+      "). Abra o link da solicitação e clique em Abrir PDF no cartão Cotação anexada pela T.I.";
+  }
   dados["Instrução"] = "Paulo Júnior, acesse o link, entre em Análise da Gestão e registre a decisão validada com a direção.";
   enviarNotificacao(dados);
 }
@@ -2294,6 +2369,7 @@ function renderDetalhe(){
     (req.prioridade === "Urgente" ? ' · <span class="urg">URGENTE</span>' : "") + '</p></div>' +
     statusBadge(req.status) + '</div>' + stepper +
     '<div class="detail-actions"><button class="btn small ghost" type="button" onclick="imprimirFicha()">Imprimir ficha</button>' +
+    botaoExportarCotacao(req) +
     '<button class="btn small danger" type="button" onclick="pedirExclusao(currentId)" aria-label="Excluir solicitação ' + esc(req.numero) + '">' +
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>' +
     'Excluir solicitação</button></div></div>';
@@ -2303,6 +2379,8 @@ function renderDetalhe(){
     return '<div class="card stage-card ' + estado + '"><div class="stage-head"><span class="stage-num">' +
       (num < idx ? "✓" : num) + '</span><div><h3>' + titulo + '</h3><p>' + responsavel + '</p></div></div>' + corpo + '</div>';
   }
+
+  h += cartaoAnexoCotacao(req);
 
   /* Etapa 1 */
   var corpo1;
@@ -2327,16 +2405,16 @@ function renderDetalhe(){
   /* Etapa 2 */
   var corpo2;
   if(req.analise && !editandoAnalise){
-    corpo2 = analiseResumo(req.analise);
+    corpo2 = analiseResumo(req.analise, req);
     if(req.status === "Aguardando Paulo" || req.status === "Aguardando direção" || req.status === "Devolvida para ajuste"){
       corpo2 += '<button class="btn small secondary" type="button" onclick="editandoAnalise=true;renderDetalhe()">Editar análise</button>';
     }
   } else if(!desbloqueado("ti")){
     corpo2 = loginForm("ti");
   } else if(editandoAnalise && req.analise){
-    corpo2 = lockRow("ti") + etapa2Form(req.analise);
+    corpo2 = lockRow("ti") + etapa2Form(req.analise, req);
   } else {
-    corpo2 = lockRow("ti") + etapa2Form(null);
+    corpo2 = lockRow("ti") + etapa2Form(null, req);
   }
   h += stageCard(2, "Análise da T.I.", "David — análise técnica e custos", corpo2);
 
@@ -2445,7 +2523,191 @@ function salvarEtapa1(){
   editandoEtapa1 = false;
   renderDetalhe();
 }
-function analiseResumo(a){
+
+/* ---- cotações estruturadas da análise da T.I. ---- */
+var cotacoesForm = [];
+var produtoImagemForm = "";
+function cotacaoVazia(){
+  return {fornecedor:"", preco:"", obs:"", pagamento:"Pix ou cartão", frete:"0",
+    parcelamento:"", prazo:"", link:""};
+}
+function normalizarCotacao(c){
+  c = c || {};
+  return {
+    fornecedor: String(c.fornecedor || "").trim(),
+    preco: num(c.preco), obs: String(c.obs || "").trim(),
+    pagamento: String(c.pagamento || "").trim(), frete: num(c.frete),
+    parcelamento: String(c.parcelamento || "").trim(),
+    prazo: String(c.prazo || "").trim(), link: String(c.link || "").trim()
+  };
+}
+function cotacoesDaAnalise(a){
+  a = a || {};
+  if(Array.isArray(a.cotacoes) && a.cotacoes.length){
+    return a.cotacoes.map(normalizarCotacao).filter(function(c){ return c.fornecedor || c.preco > 0; }).slice(0,3);
+  }
+  /* legado: custo unitário + frete total + fornecedores em texto livre */
+  if(num(a.custoUnitario) > 0 || a.fornecedores){
+    var qtd = num(a.qtdComprar) || 1;
+    return [normalizarCotacao({
+      fornecedor: a.fornecedores || "", preco: a.custoUnitario,
+      frete: qtd > 0 ? (num(a.frete) / qtd) : num(a.frete),
+      prazo: a.prazo || "", pagamento: "Pix ou cartão"
+    })];
+  }
+  return [];
+}
+function totalCotacao(c, qtd){ return (num(c.preco) + num(c.frete)) * (num(qtd) || 0); }
+function menorCotacao(cots, qtd){
+  var melhor = null;
+  (cots || []).forEach(function(c, i){
+    if(!(num(c.preco) > 0)) return;
+    var total = totalCotacao(c, qtd);
+    if(!melhor || total < melhor.total){
+      melhor = {cotacao:c, indice:i, total:total, unitario:num(c.preco) + num(c.frete)};
+    }
+  });
+  return melhor;
+}
+function urlSegura(u){
+  u = String(u || "").trim();
+  return /^https?:\/\/[^\s]+$/i.test(u) ? u : "";
+}
+function imagemSegura(src){
+  src = String(src || "").trim();
+  if(/^data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(src)) return src;
+  return urlSegura(src);
+}
+function semTravessao(t){ return String(t == null ? "" : t).replace(/\s*—\s*/g, ", "); }
+function coletarCotacoesForm(){
+  var boxes = document.querySelectorAll(".cotacao-box");
+  if(!boxes.length) return cotacoesForm.slice();
+  var lista = [];
+  boxes.forEach(function(box){
+    var i = box.getAttribute("data-i");
+    function val(campo){ var el = $("cot-" + i + "-" + campo); return el ? el.value : ""; }
+    lista.push({
+      fornecedor: val("fornecedor"), preco: val("preco"), obs: val("obs"),
+      pagamento: val("pagamento"), frete: val("frete"),
+      parcelamento: val("parcelamento"), prazo: val("prazo"), link: val("link")
+    });
+  });
+  cotacoesForm = lista;
+  return lista;
+}
+function cotacaoBoxHtml(c, i, total){
+  function campo(rotulo, nome, valor, tipo, extra){
+    return '<div><label>' + rotulo + '</label><input type="' + (tipo || "text") + '" id="cot-' + i + '-' + nome +
+      '" value="' + esc(valor == null ? "" : valor) + '" oninput="atualizarTotaisCotacoes()"' + (extra || "") + '></div>';
+  }
+  return '<div class="cotacao-box" data-i="' + i + '"><h4>Cotação ' + (i + 1) +
+    '<span class="menor-badge hidden" id="cot-' + i + '-badge">MENOR TOTAL</span></h4>' +
+    '<div class="row">' + campo("Fornecedor *", "fornecedor", c.fornecedor) +
+    campo("Preço unitário (R$) *", "preco", c.preco, "text", ' inputmode="decimal"') + '</div>' +
+    '<div class="row">' + campo("Observação do preço (cupom, desconto)", "obs", c.obs) +
+    campo("Forma de pagamento", "pagamento", c.pagamento) + '</div>' +
+    '<div class="row">' + campo("Frete por unidade (R$, 0 = grátis)", "frete", c.frete, "text", ' inputmode="decimal"') +
+    campo("Parcelamento", "parcelamento", c.parcelamento) + '</div>' +
+    '<div class="row">' + campo("Prazo de entrega", "prazo", c.prazo) +
+    campo("Link do anúncio", "link", c.link, "url", ' placeholder="https://..."') + '</div>' +
+    '<p class="cotacao-total" id="cot-' + i + '-total"></p>' +
+    (total > 1 ? '<button class="btn small ghost" type="button" onclick="removerCotacao(' + i + ')">Remover esta cotação</button>' : '') +
+    '</div>';
+}
+function renderCotacoesForm(){
+  var wrap = $("d2-cotacoes");
+  if(!wrap) return;
+  if(!cotacoesForm.length) cotacoesForm = [cotacaoVazia()];
+  wrap.innerHTML = cotacoesForm.map(function(c, i){ return cotacaoBoxHtml(c, i, cotacoesForm.length); }).join("");
+  var btn = $("d2-add-cotacao");
+  if(btn) btn.disabled = cotacoesForm.length >= 3;
+  atualizarTotaisCotacoes();
+}
+function adicionarCotacao(){
+  coletarCotacoesForm();
+  if(cotacoesForm.length >= 3){ toast("São no máximo 3 cotações.", "erro"); return; }
+  cotacoesForm.push(cotacaoVazia());
+  renderCotacoesForm();
+}
+function removerCotacao(i){
+  coletarCotacoesForm();
+  if(cotacoesForm.length <= 1) return;
+  cotacoesForm.splice(i, 1);
+  renderCotacoesForm();
+}
+function atualizarTotaisCotacoes(){
+  var qtd = num($("d2-qtd-comprar") ? $("d2-qtd-comprar").value : 0);
+  var cots = coletarCotacoesForm().map(normalizarCotacao);
+  var menor = menorCotacao(cots, qtd);
+  cots.forEach(function(c, i){
+    var el = $("cot-" + i + "-total");
+    if(el){
+      el.textContent = num(c.preco) > 0
+        ? "Custo total por unidade: " + fmtBRL(num(c.preco) + num(c.frete)) +
+          (qtd > 0 ? " · Total de " + qtd + (qtd === 1 ? " unidade: " : " unidades: ") + fmtBRL(totalCotacao(c, qtd)) : "")
+        : "";
+    }
+    var badge = $("cot-" + i + "-badge");
+    if(badge) badge.classList.toggle("hidden", !(menor && menor.indice === i && cots.length > 1));
+  });
+  var totalEl = $("d2-total");
+  if(totalEl) totalEl.textContent = menor ? fmtBRL(menor.total) : "—";
+}
+function atualizarPreviewImagem(){
+  var img = $("d2-produto-img-preview");
+  var vazio = $("d2-produto-img-vazio");
+  var src = imagemSegura(produtoImagemForm);
+  if(img){ img.src = src || ""; img.classList.toggle("hidden", !src); }
+  if(vazio) vazio.classList.toggle("hidden", !!src);
+}
+function usarUrlImagem(){
+  var el = $("d2-produto-img-url");
+  produtoImagemForm = el ? el.value.trim() : "";
+  atualizarPreviewImagem();
+}
+function removerImagemProduto(){
+  produtoImagemForm = "";
+  var url = $("d2-produto-img-url"); if(url) url.value = "";
+  var file = $("d2-produto-img-file"); if(file) file.value = "";
+  atualizarPreviewImagem();
+}
+function processarImagemProduto(input){
+  var file = input && input.files && input.files[0];
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast("Selecione um arquivo de imagem.", "erro"); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 480, qualidade = 0.72, dataUrl = "";
+      for(var tentativa = 0; tentativa < 6; tentativa++){
+        var escala = Math.min(1, max / Math.max(img.width, img.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * escala));
+        canvas.height = Math.max(1, Math.round(img.height * escala));
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataUrl = canvas.toDataURL("image/jpeg", qualidade);
+        if(dataUrl.length <= 300 * 1024) break;
+        max = Math.round(max * 0.75); qualidade = Math.max(0.45, qualidade - 0.1);
+      }
+      if(dataUrl.length > 300 * 1024){
+        toast("Imagem muito grande mesmo após reduzir. Tente outra imagem ou informe a URL.", "erro");
+        return;
+      }
+      produtoImagemForm = dataUrl;
+      var url = $("d2-produto-img-url"); if(url) url.value = "";
+      atualizarPreviewImagem();
+      toast("Imagem do produto adicionada (" + Math.round(dataUrl.length / 1024) + " KB).");
+    };
+    img.onerror = function(){ toast("Não foi possível ler essa imagem.", "erro"); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function analiseResumo(a, req){
   var total = (Number(a.qtdComprar)||0) * (Number(a.custoUnitario)||0) + (Number(a.frete)||0);
   var h = kvTable([
     ["Necessidade validada?", a.validada], ["Data", fmtData(a.data)],
@@ -2464,11 +2726,36 @@ function analiseResumo(a){
       ["Prazo de entrega", a.prazo || "—"], ["Validade", a.validade || "—"],
       ["Investimento informado ao líder em", a.informadoLider + (a.informadoData ? " — " + fmtData(a.informadoData) : "")]
     ]);
+  var cotsResumo = cotacoesDaAnalise(a);
+  if(cotsResumo.length){
+    var qtdResumo = num(a.qtdComprar) || (req ? num(req.quantidade) : 0);
+    var menorResumo = menorCotacao(cotsResumo, qtdResumo);
+    var imgResumo = imagemSegura(a.produtoImagem);
+    h += '<h3>Cotações</h3>' +
+      (imgResumo ? '<img class="produto-img-preview" src="' + esc(imgResumo) + '" alt="Imagem do produto">' : '') +
+      kvTable([
+        ["Produto", a.produtoNome || (req ? req.equipamento : "—")],
+        ["Local do faturamento", a.localFaturamento || (req ? req.unidade : "—")],
+        ["NCM", a.ncm || "—"], ["CEST", a.cest || "—"]
+      ]) +
+      '<table class="costs"><tr><th>Cotação</th><th>Preço unitário</th><th>Frete/un.</th><th>Total</th></tr>' +
+      cotsResumo.map(function(c, i){
+        return '<tr><td>' + esc(c.fornecedor || ("Cotação " + (i + 1))) +
+          (menorResumo && menorResumo.indice === i && cotsResumo.length > 1 ? '<span class="menor-badge">MENOR TOTAL</span>' : '') +
+          '</td><td>' + fmtBRL(c.preco) + '</td><td>' + (num(c.frete) > 0 ? fmtBRL(c.frete) : "Grátis") +
+          '</td><td>' + fmtBRL(totalCotacao(c, qtdResumo)) + '</td></tr>';
+      }).join("") + '</table>';
+  }
   return h;
 }
 
-function etapa2Form(a){
-  a = a || {};
+function etapa2Form(a, req){
+  a = a || {}; req = req || {};
+  cotacoesForm = cotacoesDaAnalise(a);
+  if(!cotacoesForm.length) cotacoesForm = [cotacaoVazia()];
+  produtoImagemForm = a.produtoImagem || "";
+  anexoCotacaoForm = anexoDaAnalise(a);
+  var imgUrl = /^https?:\/\//i.test(produtoImagemForm) ? produtoImagemForm : "";
   return '<form novalidate onsubmit="return salvarEtapa2(event)">' +
     '<div class="row"><div><label>Necessidade validada? *</label><div class="choice">' +
     '<label><input type="radio" name="d2-validada" value="Sim"' + (a.validada==="Sim"?" checked":"") + '> Sim</label>' +
@@ -2482,38 +2769,52 @@ function etapa2Form(a){
     '<label>Alternativa *</label><div class="choice">' +
     ["Estoque / remanejamento","Reparo","Compra"].map(function(o){ return '<label><input type="radio" name="d2-alt" value="' + o + '"' + (a.alternativa===o?" checked":"") + '> ' + o + '</label>'; }).join("") + '</div>' +
     '<label>Encaminhamento</label><input type="text" id="d2-enc" value="' + esc(a.encaminhamento || "") + '">' +
-    '<h3>Custos</h3>' +
-    '<div class="row3">' +
-    '<div><label>Qtd. a comprar</label><input type="number" id="d2-qtd-comprar" min="0" step="1" value="' + esc(a.qtdComprar || "") + '" oninput="calcTotal()"></div>' +
-    '<div><label>Custo médio unitário (R$)</label><input type="text" id="d2-custo-unit" inputmode="decimal" value="' + esc(a.custoUnitario != null ? a.custoUnitario : "") + '" oninput="calcTotal()"></div>' +
-    '<div><label>Frete / instalação / acessórios (R$)</label><input type="text" id="d2-frete" inputmode="decimal" value="' + esc(a.frete != null ? a.frete : "") + '" oninput="calcTotal()"></div></div>' +
-    '<p class="total-line">Investimento total estimado: <span id="d2-total">—</span></p>' +
+    '<h3>Cotação para a direção</h3>' +
+    '<div class="anexo-box"><h4>Anexar PDF da cotação</h4>' +
+    '<p class="muted">Anexe aqui o PDF da cotação que você preparou. O Paulo recebe o aviso por e-mail e abre ou baixa o PDF na Análise da Gestão, para apresentar à direção. Limite de 1,5 MB.</p>' +
+    '<label>Arquivo PDF da cotação</label><input type="file" id="d2-anexo-file" accept="application/pdf,.pdf" onchange="processarAnexoCotacao(this)">' +
+    '<p class="anexo-info" id="d2-anexo-info"></p>' +
+    '<button class="btn small ghost hidden" type="button" id="d2-anexo-remover" onclick="removerAnexoCotacao()">Remover anexo</button>' +
+    '<div><label>Valor total da cotação anexada (R$)</label><input type="text" id="d2-anexo-total" inputmode="decimal" value="' + esc(a.anexoTotal != null ? a.anexoTotal : "") + '"></div></div>' +
+    '<h3>Ou gerar a cotação pelo sistema</h3>' +
+    '<p class="muted">Preenchendo produto e cotações abaixo, o sistema gera o PDF no layout de apresentação à direção pelo botão Exportar PDF da cotação. Com o PDF anexado acima, esta parte é opcional.</p>' +
+    '<label>Nome completo do produto</label><input type="text" id="d2-produto-nome" value="' + esc(a.produtoNome || req.equipamento || "") + '">' +
+    '<div class="row"><div><label>Imagem do produto (enviar arquivo)</label>' +
+    '<input type="file" id="d2-produto-img-file" accept="image/*" onchange="processarImagemProduto(this)"></div>' +
+    '<div><label>Ou URL da imagem</label><input type="url" id="d2-produto-img-url" placeholder="https://..." value="' + esc(imgUrl) + '" oninput="usarUrlImagem()"></div></div>' +
+    '<img id="d2-produto-img-preview" class="produto-img-preview' + (imagemSegura(produtoImagemForm) ? "" : " hidden") + '" src="' + esc(imagemSegura(produtoImagemForm)) + '" alt="Imagem do produto">' +
+    '<p class="muted' + (imagemSegura(produtoImagemForm) ? ' hidden' : '') + '" id="d2-produto-img-vazio">Sem imagem ainda. A imagem enviada é reduzida automaticamente para caber no link da solicitação.</p>' +
+    '<button class="btn small ghost" type="button" onclick="removerImagemProduto()">Remover imagem</button>' +
+    '<div class="row"><div><label>Local do faturamento</label><input type="text" id="d2-faturamento" value="' + esc(a.localFaturamento || req.unidade || "") + '"></div>' +
+    '<div><label>Detalhe da solicitação</label><input type="text" id="d2-detalhe" value="' + esc(a.detalheSolicitacao || req.motivo || "") + '"></div></div>' +
+    '<div class="row"><div><label>NCM</label><input type="text" id="d2-ncm" value="' + esc(a.ncm || "") + '"></div>' +
+    '<div><label>CEST</label><input type="text" id="d2-cest" value="' + esc(a.cest || "") + '"></div></div>' +
+    '<label>Descrição da solicitação para avaliação da direção</label><textarea id="d2-desc-direcao">' + esc(a.descricaoDirecao || req.descricao || "") + '</textarea>' +
+    '<h3>Cotações (até 3)</h3>' +
+    '<div><label>Qtd. a comprar</label><input type="number" id="d2-qtd-comprar" min="0" step="1" value="' + esc(a.qtdComprar || req.quantidade || "") + '" oninput="atualizarTotaisCotacoes()"></div>' +
+    '<div id="d2-cotacoes"></div>' +
+    '<div class="cotacao-acoes"><button class="btn small secondary" type="button" id="d2-add-cotacao" onclick="adicionarCotacao()">+ Adicionar cotação</button></div>' +
+    '<p class="total-line">Investimento total estimado (menor cotação): <span id="d2-total">—</span></p>' +
     '<div class="row"><div><label>Custos recorrentes (R$)</label><input type="text" id="d2-rec" inputmode="decimal" value="' + esc(a.custoRecorrente != null ? a.custoRecorrente : "") + '"></div>' +
     '<div><label>Periodicidade</label><input type="text" id="d2-period" placeholder="ex.: mensal" value="' + esc(a.periodicidade || "") + '"></div></div>' +
-    '<label>Fornecedores / base</label><input type="text" id="d2-forn" value="' + esc(a.fornecedores || "") + '">' +
-    '<div class="row"><div><label>Orçamentos anexos</label><div class="choice">' +
+    '<div class="row"><div><label>Outros orçamentos anexos</label><div class="choice">' +
     '<label><input type="radio" name="d2-orc" value="Sim"' + (a.orcamentos==="Sim"?" checked":"") + '> Sim</label>' +
     '<label><input type="radio" name="d2-orc" value="Não"' + (a.orcamentos==="Não"?" checked":"") + '> Não</label></div></div>' +
-    '<div><label>Prazo de entrega</label><input type="text" id="d2-prazo" value="' + esc(a.prazo || "") + '"></div></div>' +
-    '<div class="row"><div><label>Validade</label><input type="text" id="d2-validade" value="' + esc(a.validade || "") + '"></div>' +
-    '<div><label>Investimento informado ao líder em</label><div class="choice">' +
+    '<div><label>Validade</label><input type="text" id="d2-validade" value="' + esc(a.validade || "") + '"></div></div>' +
+    '<div class="row"><div><label>Investimento informado ao líder em</label><div class="choice">' +
     '<label><input type="radio" name="d2-inf" value="Sim"' + (a.informadoLider==="Sim"?" checked":"") + '> Sim</label>' +
-    '<label><input type="radio" name="d2-inf" value="Pendente"' + (a.informadoLider==="Pendente"?" checked":"") + '> Pendente</label></div></div></div>' +
-    '<label>Data em que foi informado ao líder</label><input type="date" id="d2-inf-data" value="' + esc(a.informadoData || "") + '">' +
+    '<label><input type="radio" name="d2-inf" value="Pendente"' + (a.informadoLider==="Pendente"?" checked":"") + '> Pendente</label></div></div>' +
+    '<div><label>Data em que foi informado ao líder</label><input type="date" id="d2-inf-data" value="' + esc(a.informadoData || "") + '"></div></div>' +
     '<div id="d2-erros" class="error"></div>' +
     '<button class="btn" type="submit">Salvar análise e enviar para a Gestão</button>' +
     (a.validada ? ' <button class="btn ghost" type="button" onclick="editandoAnalise=false;renderDetalhe()">Cancelar edição</button>' : '') +
     '</form>';
 }
-function calcTotal(){
-  var qtd = num($("d2-qtd-comprar") ? $("d2-qtd-comprar").value : 0);
-  var unit = num($("d2-custo-unit") ? $("d2-custo-unit").value : 0);
-  var frete = num($("d2-frete") ? $("d2-frete").value : 0);
-  var el = $("d2-total");
-  if(el) el.textContent = fmtBRL(qtd * unit + frete);
-}
+function calcTotal(){ atualizarTotaisCotacoes(); }
 function bindCalc(){
-  if($("d2-qtd-comprar")) calcTotal();
+  if($("d2-cotacoes")) renderCotacoesForm();
+  atualizarPreviewImagem();
+  atualizarAnexoForm();
 }
 function salvarEtapa2(event){
   event.preventDefault();
@@ -2523,25 +2824,57 @@ function salvarEtapa2(event){
   var erros = [];
   if(!validada) erros.push({rotulo:"Necessidade validada?", grupo:"d2-validada", msg:"Informe se a necessidade foi validada."});
   if(!alternativa) erros.push({rotulo:"Alternativa", grupo:"d2-alt", msg:"Selecione a alternativa (estoque / remanejamento, reparo ou compra)."});
-  if(alternativa === "Compra" && !num($("d2-qtd-comprar").value)) erros.push({rotulo:"Qtd. a comprar", alvo:$("d2-qtd-comprar"), minimo:1, msg:"Para compra, informe a quantidade a comprar."});
-  if(alternativa === "Compra" && !num($("d2-custo-unit").value)) erros.push({rotulo:"Custo médio unitário (R$)", alvo:$("d2-custo-unit"), minimo:0.01, msg:"Para compra, informe o custo médio unitário."});
+  var qtd = num($("d2-qtd-comprar").value);
+  var cotsBrutas = coletarCotacoesForm();
+  var cots = [];
+  cotsBrutas.forEach(function(c, i){
+    var forn = String(c.fornecedor || "").trim();
+    var preco = num(c.preco);
+    var vazia = !forn && !(preco > 0) && !String(c.link || "").trim();
+    if(vazia && (alternativa !== "Compra" || anexoCotacaoForm)) return;
+    if(alternativa === "Compra" || !vazia){
+      if(!forn) erros.push({rotulo:"Fornecedor da cotação " + (i + 1), alvo:$("cot-" + i + "-fornecedor"),
+        msg:"Informe o fornecedor da cotação " + (i + 1) + " ou remova esta cotação."});
+      if(!(preco > 0)) erros.push({rotulo:"Preço unitário da cotação " + (i + 1), alvo:$("cot-" + i + "-preco"), minimo:0.01,
+        msg:"Informe o preço unitário da cotação " + (i + 1) + "."});
+      if(String(c.link || "").trim() && !urlSegura(c.link))
+        erros.push({rotulo:"Link da cotação " + (i + 1), alvo:$("cot-" + i + "-link"),
+          msg:"O link da cotação " + (i + 1) + " precisa começar com http:// ou https://."});
+    }
+    if(forn || preco > 0) cots.push(normalizarCotacao(c));
+  });
+  if(alternativa === "Compra" && !qtd) erros.push({rotulo:"Qtd. a comprar", alvo:$("d2-qtd-comprar"), minimo:1, msg:"Para compra, informe a quantidade a comprar."});
+  if(alternativa === "Compra" && !cots.length && !anexoCotacaoForm && !erros.length)
+    erros.push({rotulo:"Cotação", alvo:$("d2-anexo-file"), msg:"Para compra, anexe o PDF da cotação ou informe pelo menos uma cotação abaixo."});
+  var imgUrl = $("d2-produto-img-url").value.trim();
+  if(imgUrl && !urlSegura(imgUrl))
+    erros.push({rotulo:"URL da imagem", alvo:$("d2-produto-img-url"), msg:"A URL da imagem precisa começar com http:// ou https://."});
   if(erros.length){ return mostrarErrosValidacao($("d2-erros"), $("d2-erros").closest("form"), erros); }
   limparValidacao($("d2-erros").closest("form")); $("d2-erros").innerHTML = "";
-  var qtd = num($("d2-qtd-comprar").value);
-  var unit = num($("d2-custo-unit").value);
-  var frete = num($("d2-frete").value);
+  var menor = menorCotacao(cots, qtd);
   req.analise = {
     validada: validada, data: $("d2-data").value,
     parecer: $("d2-parecer").value.trim(),
     estoque: $("d2-estoque").value, qtdDisponivel: $("d2-qtd-disp").value,
     localPatrimonio: $("d2-local").value.trim(),
     alternativa: alternativa, encaminhamento: $("d2-enc").value.trim(),
-    qtdComprar: qtd, custoUnitario: unit, frete: frete,
-    investimentoTotal: qtd * unit + frete,
+    produtoNome: $("d2-produto-nome").value.trim() || req.equipamento,
+    produtoImagem: imagemSegura(produtoImagemForm),
+    localFaturamento: $("d2-faturamento").value.trim() || req.unidade,
+    detalheSolicitacao: $("d2-detalhe").value.trim(),
+    ncm: $("d2-ncm").value.trim(), cest: $("d2-cest").value.trim(),
+    descricaoDirecao: $("d2-desc-direcao").value.trim(),
+    cotacoes: cots,
+    anexoCotacao: anexoCotacaoForm,
+    anexoTotal: num($("d2-anexo-total").value),
+    qtdComprar: qtd,
+    custoUnitario: menor ? num(menor.cotacao.preco) : (qtd > 0 ? num($("d2-anexo-total").value) / qtd : 0),
+    frete: menor ? num(menor.cotacao.frete) * qtd : 0,
+    investimentoTotal: menor ? menor.total : num($("d2-anexo-total").value),
     custoRecorrente: num($("d2-rec").value), periodicidade: $("d2-period").value.trim(),
-    fornecedores: $("d2-forn").value.trim(),
-    orcamentos: radioVal("d2-orc") || "Não",
-    prazo: $("d2-prazo").value.trim(), validade: $("d2-validade").value.trim(),
+    fornecedores: cots.map(function(c){ return c.fornecedor; }).filter(Boolean).join("; "),
+    orcamentos: anexoCotacaoForm ? "Sim" : (radioVal("d2-orc") || "Não"),
+    prazo: menor ? menor.cotacao.prazo : "", validade: $("d2-validade").value.trim(),
     informadoLider: radioVal("d2-inf") || "Pendente", informadoData: $("d2-inf-data").value
   };
   req.status = "Aguardando Paulo";
@@ -2556,6 +2889,11 @@ function salvarEtapa2(event){
 function etapa3Form(req){
   var v = (req && req.validacao) || {};
   return '<form novalidate onsubmit="return salvarEtapa3(event)">' +
+    (anexoDaAnalise(req.analise)
+      ? '<p class="muted">A cotação em PDF anexada pela T.I. está no cartão <strong>Cotação anexada pela T.I.</strong>, logo acima das etapas. Abra o PDF para apresentar à direção.</p>' +
+        '<p><button class="btn small" type="button" onclick="abrirAnexoCotacao()">Abrir PDF da cotação</button> ' +
+        '<button class="btn small secondary" type="button" onclick="baixarAnexoCotacao()">Baixar PDF</button></p>'
+      : '') +
     '<p class="muted">Registre aqui a decisão validada com a direção.</p>' +
     '<label>Decisão final *</label><div class="choice">' +
     ["Aprovado","Não aprovado","Devolver para ajuste","Atender por estoque / remanejamento"].map(function(o){
@@ -2592,6 +2930,254 @@ function salvarEtapa3(event){
   toast("Decisão registrada. A T.I. foi notificada por e-mail.");
   return false;
 }
+
+
+/* ---- anexo em PDF da cotação (caminho principal) ---- */
+var anexoCotacaoForm = null;
+var ANEXO_LIMITE = 1500 * 1024;
+function anexoDaAnalise(a){
+  var x = a && a.anexoCotacao;
+  if(!x || typeof x.dataUrl !== "string") return null;
+  if(x.dataUrl.indexOf("data:application/pdf;base64,") !== 0) return null;
+  return {nome: String(x.nome || "cotacao.pdf"), tamanho: num(x.tamanho), dataUrl: x.dataUrl};
+}
+function fmtTamanho(bytes){
+  bytes = num(bytes);
+  if(bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toLocaleString("pt-BR",{maximumFractionDigits:2}) + " MB";
+  return Math.max(1, Math.round(bytes / 1024)) + " KB";
+}
+function atualizarAnexoForm(){
+  var info = $("d2-anexo-info");
+  if(info){
+    info.textContent = anexoCotacaoForm
+      ? "PDF anexado: " + anexoCotacaoForm.nome + " (" + fmtTamanho(anexoCotacaoForm.tamanho) + ")"
+      : "Nenhum PDF anexado ainda.";
+  }
+  var remover = $("d2-anexo-remover");
+  if(remover) remover.classList.toggle("hidden", !anexoCotacaoForm);
+}
+function processarAnexoCotacao(input){
+  var file = input && input.files && input.files[0];
+  if(!file) return;
+  var ehPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+  if(!ehPdf){
+    toast("Anexe o arquivo da cotação em PDF.", "erro");
+    input.value = "";
+    return;
+  }
+  if(file.size > ANEXO_LIMITE){
+    toast("PDF muito grande (" + fmtTamanho(file.size) + "). O limite é 1,5 MB, porque o anexo viaja no link da solicitação. Comprima o PDF e tente de novo.", "erro");
+    input.value = "";
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(){
+    anexoCotacaoForm = {nome: file.name, tamanho: file.size, dataUrl: String(reader.result || "")};
+    atualizarAnexoForm();
+    if(file.size > 700 * 1024){
+      toast("PDF anexado (" + fmtTamanho(file.size) + "). Atenção: arquivos grandes deixam o link da solicitação pesado.");
+    } else {
+      toast("PDF da cotação anexado: " + file.name + " (" + fmtTamanho(file.size) + ").");
+    }
+  };
+  reader.onerror = function(){ toast("Não foi possível ler esse PDF.", "erro"); };
+  reader.readAsDataURL(file);
+}
+function removerAnexoCotacao(){
+  anexoCotacaoForm = null;
+  var input = $("d2-anexo-file"); if(input) input.value = "";
+  atualizarAnexoForm();
+}
+function blobDoAnexo(anexo){
+  var base64 = anexo.dataUrl.split(",")[1] || "";
+  var bin = atob(base64);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], {type: "application/pdf"});
+}
+function abrirAnexoCotacao(){
+  var req = getReq(currentId);
+  var anexo = req && anexoDaAnalise(req.analise);
+  if(!anexo){ toast("Nenhuma cotação em PDF anexada.", "erro"); return; }
+  var url = URL.createObjectURL(blobDoAnexo(anexo));
+  window.open(url, "_blank");
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+}
+function baixarAnexoCotacao(){
+  var req = getReq(currentId);
+  var anexo = req && anexoDaAnalise(req.analise);
+  if(!anexo){ toast("Nenhuma cotação em PDF anexada.", "erro"); return; }
+  var url = URL.createObjectURL(blobDoAnexo(anexo));
+  var a = document.createElement("a");
+  a.href = url; a.download = anexo.nome || "cotacao.pdf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+}
+function cartaoAnexoCotacao(req){
+  var anexo = req && anexoDaAnalise(req.analise);
+  if(!anexo) return "";
+  return '<div class="card anexo-card"><div class="anexo-txt"><h3>Cotação anexada pela T.I.</h3>' +
+    '<p>' + esc(anexo.nome) + ' · ' + fmtTamanho(anexo.tamanho) + ' · PDF para apresentação à direção</p></div>' +
+    '<button class="btn small" type="button" onclick="abrirAnexoCotacao()">Abrir PDF</button>' +
+    '<button class="btn small secondary" type="button" onclick="baixarAnexoCotacao()">Baixar PDF</button></div>';
+}
+
+/* ---- exportação da cotação em PDF (layout para a direção) ---- */
+function temCotacaoExportavel(req){
+  if(!req || !req.analise) return false;
+  return cotacoesDaAnalise(req.analise).some(function(c){ return num(c.preco) > 0; });
+}
+function botaoExportarCotacao(req){
+  if(temCotacaoExportavel(req)){
+    return '<button class="btn small secondary" type="button" onclick="exportarPdfCotacao()">Exportar PDF da cotação</button>';
+  }
+  if(desbloqueado("ti") || desbloqueado("paulo")){
+    return '<button class="btn small secondary" type="button" disabled title="Disponível após a Análise da T.I. com cotações">Exportar PDF da cotação</button>' +
+      '<span class="export-hint">Disponível após a Análise da T.I. com cotações.</span>';
+  }
+  return "";
+}
+function gerarConclusaoCotacao(req, cots, qtd){
+  var a = req.analise || {};
+  var menor = menorCotacao(cots, qtd);
+  if(!menor) return "";
+  var m = menor.cotacao;
+  var rotuloQtd = qtd === 1 ? "pela unidade" : "pelas " + qtd + " unidades";
+  var partes = [];
+  var inicio = "<strong>Menor custo total: " + esc(semTravessao(m.fornecedor)) + ", " + fmtBRL(menor.total) +
+    " " + rotuloQtd + "</strong> (" + fmtBRL(menor.unitario) + " por unidade)";
+  if(num(m.frete) > 0){
+    inicio += ", mesmo cobrando " + fmtBRL(m.frete) + " de frete por unidade, o preço unitário de " +
+      fmtBRL(m.preco) + (m.obs ? " (" + esc(semTravessao(m.obs)) + ")" : "") + " mantém " +
+      esc(semTravessao(m.fornecedor)) + " na frente";
+  } else {
+    inicio += ", com frete grátis";
+  }
+  partes.push(inicio + ".");
+  cots.forEach(function(c, i){
+    if(i === menor.indice) return;
+    var total = totalCotacao(c, qtd);
+    var dif = total - menor.total;
+    var frase = "A cotação de <strong>" + esc(semTravessao(c.fornecedor)) + "</strong> sai por <strong>" +
+      fmtBRL(total) + "</strong> (" + fmtBRL(num(c.preco) + num(c.frete)) + " por unidade)";
+    frase += dif > 0.004 ? ", " + fmtBRL(dif) + " a mais que a menor cotação" : ", empatando com a menor cotação";
+    if(c.parcelamento && /sem juros/i.test(c.parcelamento)){
+      frase += ", e pode ser comprada em <strong>" + esc(semTravessao(c.parcelamento)) + "</strong>" +
+        (qtd > 1 ? " por unidade" : "");
+    }
+    partes.push(frase + ".");
+  });
+  if(m.parcelamento){
+    partes.push("Na menor cotação, o parcelamento é <strong>" + esc(semTravessao(m.parcelamento)) + "</strong>" +
+      (qtd > 1 ? " por unidade" : "") + ".");
+  }
+  var faturamento = a.localFaturamento || req.unidade;
+  if(faturamento) partes.push("O faturamento é: " + esc(semTravessao(faturamento)) + ".");
+  var pagamentos = cots.map(function(c){ return c.pagamento; }).filter(Boolean);
+  var prazos = cots.map(function(c){ return c.prazo; }).filter(Boolean);
+  var mesmoPagamento = pagamentos.length === cots.length && pagamentos.every(function(x){ return x === pagamentos[0]; });
+  var mesmoPrazo = prazos.length === cots.length && prazos.every(function(x){ return x === prazos[0]; });
+  if(mesmoPagamento && mesmoPrazo){
+    partes.push((cots.length > 1 ? "Nas cotações" : "Na cotação") + ", pagamento por " +
+      esc(semTravessao(pagamentos[0].toLowerCase())) + " e prazo de entrega de " + esc(semTravessao(prazos[0])) + ".");
+  } else if(m.pagamento || m.prazo){
+    partes.push("Na menor cotação" +
+      (m.pagamento ? ", pagamento por " + esc(semTravessao(m.pagamento.toLowerCase())) : "") +
+      (m.prazo ? " e prazo de entrega de " + esc(semTravessao(m.prazo)) : "") + ".");
+  }
+  return semTravessao(partes.join(" "));
+}
+function gerarHtmlCotacao(req){
+  var a = req.analise || {};
+  var cots = cotacoesDaAnalise(a);
+  var qtd = num(a.qtdComprar) || num(req.quantidade) || 1;
+  var menor = menorCotacao(cots, qtd);
+  var produto = a.produtoNome || req.equipamento;
+  var img = imagemSegura(a.produtoImagem);
+  function txt(v){ return (v == null || v === "") ? "-" : esc(semTravessao(v)); }
+  function celulas(fn){ return cots.map(fn).join(""); }
+  var html = '<div class="cot-head"><div class="cot-kicker">COTAÇÃO DE COMPRA</div>' +
+    '<h1>' + txt(req.equipamento) + '</h1><p>' + txt(produto) + '</p></div>' +
+    '<h2>Produto e solicitação</h2><div class="cot-card"><div class="cot-prod">' +
+    (img ? '<img src="' + esc(img) + '" alt="Imagem do produto">'
+         : '<div class="cot-sem-img">Sem imagem do produto</div>') +
+    '<div><p class="cot-prod-nome">' + txt(produto) + '</p><dl class="cot-campos">' +
+    '<dt>Solicitante</dt><dd>' + txt(req.lider) + '</dd>' +
+    '<dt>Local do faturamento</dt><dd>' + txt(a.localFaturamento || req.unidade) + '</dd>' +
+    '<dt>Detalhe da solicitação</dt><dd>' + txt(a.detalheSolicitacao || req.motivo) + '</dd>' +
+    '<dt>Quantidade</dt><dd>' + qtd + (qtd === 1 ? ' unidade' : ' unidades') + '</dd>' +
+    '<dt>NCM</dt><dd>' + txt(a.ncm) + '</dd>' +
+    '<dt>CEST</dt><dd>' + txt(a.cest) + '</dd>' +
+    '</dl></div></div></div>' +
+    '<h2>Descrição da solicitação, para avaliação da direção</h2>' +
+    '<div class="cot-desc">' + txt(a.descricaoDirecao || req.descricao) + '</div>' +
+    '<h2>Comparação das cotações</h2><table class="cot-tab"><colgroup><col style="width:18%">' +
+    celulas(function(){ return '<col>'; }) + '</colgroup><tr><th class="cot-h cot-h0"></th>' +
+    celulas(function(c, i){
+      return '<th class="cot-h cot-h' + (i + 1) + '">Cotação ' + (i + 1) + ' - ' + txt(c.fornecedor) + '</th>';
+    }) + '</tr>' +
+    '<tr><th class="rotulo">Preço unitário</th>' + celulas(function(c){
+      return '<td><span class="cot-preco">' + fmtBRL(c.preco) + '</span>' +
+        (c.obs ? '<br><span class="cot-obs">' + txt(c.obs) + '</span>' : '') + '</td>';
+    }) + '</tr>' +
+    '<tr><th class="rotulo">Forma de pagamento</th>' + celulas(function(c){ return '<td>' + txt(c.pagamento) + '</td>'; }) + '</tr>' +
+    '<tr><th class="rotulo">Valor do frete (por unidade)</th>' + celulas(function(c){
+      return '<td>' + (num(c.frete) > 0 ? fmtBRL(c.frete) : 'Grátis') + '</td>';
+    }) + '</tr>' +
+    '<tr class="cot-verde"><th>Custo total por unidade (preço + frete)</th>' + celulas(function(c){
+      return '<td>' + fmtBRL(num(c.preco) + num(c.frete)) + '</td>';
+    }) + '</tr>' +
+    '<tr class="cot-verde"><th>Total ' + (qtd === 1 ? 'da unidade' : 'das ' + qtd + ' unidades') + '</th>' +
+    celulas(function(c, i){
+      return '<td>' + fmtBRL(totalCotacao(c, qtd)) +
+        (menor && menor.indice === i ? '<br><span class="cot-badge">MENOR TOTAL</span>' : '') + '</td>';
+    }) + '</tr>' +
+    '<tr><th class="rotulo">Parcelamento</th>' + celulas(function(c){
+      var p = txt(c.parcelamento);
+      return '<td>' + (/sem juros/i.test(c.parcelamento || "") ? '<strong>' + p + '</strong>' : p) + '</td>';
+    }) + '</tr>' +
+    '<tr><th class="rotulo">Prazo de entrega</th>' + celulas(function(c){ return '<td>' + txt(c.prazo) + '</td>'; }) + '</tr>' +
+    '<tr><th class="rotulo">Link de referência</th>' + celulas(function(c){
+      var u = urlSegura(c.link);
+      return '<td>' + (u ? '<a href="' + esc(u) + '">Ver anúncio em ' + txt(c.fornecedor) + '</a>' : '-') + '</td>';
+    }) + '</tr></table>' +
+    '<div class="cot-conclusao">' + gerarConclusaoCotacao(req, cots, qtd) + '</div>' +
+    '<h2>Links de referência</h2><div class="cot-links">' +
+    (cots.some(function(c){ return urlSegura(c.link); })
+      ? cots.map(function(c, i){
+          var u = urlSegura(c.link);
+          return u ? '<strong>Cotação ' + (i + 1) + ' - ' + txt(c.fornecedor) + ':</strong> ' +
+            '<a href="' + esc(u) + '">' + esc(u) + '</a>' : '';
+        }).filter(Boolean).join('<br>')
+      : 'Sem links informados.') +
+    '</div>' +
+    '<p class="cot-foot">Solicitação ' + txt(req.numero) + '. Cotação gerada automaticamente pelo sistema em ' +
+    fmtData(hojeISO()) + ', a partir da Análise da T.I. O custo total é preço + frete, calculado a partir dos valores das cotações.</p>';
+  return html;
+}
+function exportarPdfCotacao(){
+  var req = getReq(currentId);
+  if(!req || !temCotacaoExportavel(req)){
+    toast("A cotação fica disponível após a Análise da T.I. com cotações.", "erro");
+    return;
+  }
+  var area = $("print-area");
+  area.className = "cotacao-doc";
+  area.innerHTML = gerarHtmlCotacao(req);
+  var tituloOriginal = document.title;
+  var nome = String(req.equipamento || "equipamento").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  document.title = "Cotacao_" + req.numero + "_" + nome;
+  function restaurar(){
+    document.title = tituloOriginal;
+    window.removeEventListener("afterprint", restaurar);
+  }
+  window.addEventListener("afterprint", restaurar);
+  setTimeout(restaurar, 60000);
+  toast("Na janela de impressão, escolha Salvar como PDF.");
+  window.print();
+}
+
 /* ---- impressão ---- */
 function imprimirFicha(){
   var req = getReq(currentId); if(!req) return;
@@ -2630,6 +3216,7 @@ function imprimirFicha(){
     row("Registrado por", v.nome || (d.decisao ? "Direção" : "")) +
     row("Data", fmtData(d.data || v.data)) + "</table>" +
     "<p class=\"foot\">Paulo Júnior registra a decisão validada com a direção; a compra depende da aprovação final.</p>";
+  $("print-area").className = "";
   $("print-area").innerHTML = html;
   window.print();
 }
